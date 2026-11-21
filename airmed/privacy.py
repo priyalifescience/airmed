@@ -60,3 +60,57 @@ def _scrub(value, stats: dict, field: str = ""):
 def clean_record(record: dict, stats: dict) -> dict:
     check_fields(record.keys())
     return {k: _scrub(v, stats, k) for k, v in record.items()}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Names of sole traders and individual sponsors. Used where a source mixes company names with personal names in
+# one column (FDA DECRS registrants, EU orphan-designation sponsors). Cautious on purpose: a short company name
+# with no company word is also treated as personal and withheld.
+# a personal-looking name: optional title, 2-3 capitalised words, optional middle initial
+PERSON_NAME_RE = re.compile(r"^(?:(?:Dr|Mr|Mrs|Ms|Prof|Professor|Dott|Dottore|Doc)\.?\s+)*[A-Z][A-Za-z'\-]+(?:\s+[A-Z]\.?)?(?:\s+[A-Z][A-Za-z'\-]+){1,2}$")
+COMPANY_WORD_RE = re.compile(
+    r"\b(inc|incorporated|corporation|coproration|corp|llc|l\.l\.c|ltd|ltda|limited|teoranta|co|company|gmbh|mbh|"
+    r"sa|sau|spa|plc|pvt|private|bv|nv|ag|kg|kgaa|se|srl|sl|slu|sas|sarl|sam|oy|oyj|ab|as|aps|ad|kft|llp|lp|ulc|"
+    r"pte|bhd|kk|cie|lab|labs|laborato\w*|pharm\w*|industr\w*|group|international|manufactur\w*|products?|"
+    r"production\w*|health\w*|homecare|chemi\w*|scien\w*|technolog\w*|enterprises?|services?|cent(?:er|re)|"
+    r"universit\w*|hospital|clinic|bio\w*|medic\w*|cosmeti\w*|sante|beaute|parfums?|usa|america\w*|france|"
+    r"korea|denmark|austria|canada|flanders|global|holdings?|trading|solutions|nutrition|foods?|farms?|"
+    r"coop\w*|society|equity|feed\w*|mills?|gardens?|remed\w*|supply|suppliers|supplies|dba|analytic\w*|"
+    r"research|development|imaging|radio\w*|isotop\w*|gases?|oxygen|oxide|weld\w*|air|transfill|respiratory|"
+    r"pulmonary|container|pack\w*|prepack|ranch|steril\w*|therapeutics|systems|partners|associates|institute|"
+    r"foundation|natural|organics?|essentials?|brands?|beauty|skin\w*|care|wellness|distribut\w*|import\w*|"
+    r"export\w*|store|shop|nursery|dairy|plant|works|soapworks|ventures|resources|sales|specialt\w*|formul\w*|"
+    r"pets?|vet\w*|animal|agri\w*|seed|oils?|soaps?|candles?|herb\w*|botanic\w*|homeopath\w*|apothecary|drugs?|"
+    r"rx|dental|ophthalm\w*|optic\w*|derm\w*|aesthetic\w*|minerals?|marine|factors|lipids|polar|controle|"
+    r"quimica|sinteticas|resinas|protein|periclase|preserv\w*|isochem|omnichem|caulk|potent|unitypoint|"
+    r"home|historical|mirabel|monts|fontaine|amboise|segre|beuvry|leganes|leon|pau|ploermel|saumur|evreux|"
+    r"huningue|altkirch|dunkerque|heist|vrsac|vallee|provence|mabs?|summit|keystone|oak|star|xtra|plus)\b",
+    re.I)
+
+# geographic, legal-form and institution words that do not occur in personal names
+EXTRA_COMPANY_WORD_RE = re.compile(
+    r"\b(europe|european|belgium|belgique|ireland|deutschland|germany|nederland|netherlands|italia|italy|"
+    r"espana|spain|sverige|sweden|nordic|nordics|international|worldwide|rare|diseases?|fondazione|fundacion|"
+    r"fundacao|stiftung|stichting|ets|ae|asa|sprl|bvba|bv|dac|eesv|eood|sia|lda|ehf|oü|uab|doo|ooo|zrt|"
+    r"consult\w*|institut\w*|association|associazione|fund|umc|univers\w*|immun\w*|innovations?|clinical|"
+    r"trials?|accelerator|applications|developpement|development|pasteur|sanofi|viatris|upjohn|zoetis|"
+    r"recordati|cephalon|alexion|telix|avadel|ultimovacs|farmacon|aqualis|regulon|theraguix|satt|sayens|"
+    r"telethon|smart|anticancer|gauchers|schering|plough|msd|aventis|sp|vet\w*|onco\w*|gen\w*|thera\w*|"
+    r"vax\w*|cell\w*|cure\w*|rx)\b", re.I)
+
+
+def looks_personal(name: str) -> bool:
+    """True when a name looks like a person's: optional titles, 2-3 capitalised words, no company word."""
+    name = (name or "").strip()
+    if not name:
+        return False
+    if re.match(r"^(?:Dr|Prof|Professor|Mr|Mrs|Ms)\.?\s", name):
+        return not COMPANY_WORD_RE.search(name)
+    if not PERSON_NAME_RE.match(name) or COMPANY_WORD_RE.search(name) or EXTRA_COMPANY_WORD_RE.search(name):
+        return False
+    words = re.sub(r"^(?:(?:Dr|Mr|Mrs|Ms|Prof|Professor|Dott|Dottore|Doc)\.?\s+)*", "", name).split()
+    # brand-style spellings are companies, not people: an all-caps word of 2-5 letters (OSE, ERC, QRC, NH),
+    # or a capital after a lower-case letter inside a word (MeiraGTx, ReGenesys)
+    if any(re.fullmatch(r"[A-Z]{2,5}", w) or re.search(r"[a-z][A-Z]", w) for w in words):
+        return False
+    return True

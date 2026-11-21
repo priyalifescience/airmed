@@ -1,0 +1,238 @@
+{
+"count": 16,
+"rows": [
+{
+"MonthId": 201301,
+"FlowTypeId": 3,
+"GovRegionId": 7,
+"CountryId": 1,
+"CommoditySitc2Id": 54,
+"Value": 27453015.0,
+"NetMass": 1306531.0
+},
+{
+"MonthId": 201301,
+"FlowTypeId": 3,
+"GovRegionId": 12,
+"CountryId": 1,
+"CommoditySitc2Id": 54,
+"Value": 1018698.0,
+"NetMass": 71833.0
+},
+{
+"MonthId": 201301,
+"FlowTypeId": 4,
+"GovRegionId": 7,
+"CountryId": 1,
+"CommoditySitc2Id": 54,
+"Value": 14365571.0,
+"NetMass": 350205.0
+},
+{
+"MonthId": 201301,
+"FlowTypeId": 4,
+"GovRegionId": 12,
+"CountryId": 1,
+"CommoditySitc2Id": 54,
+"Value": 994967.0,
+"NetMass": 172548.0
+},
+{
+"MonthId": 201301,
+"FlowTypeId": 3,
+"GovRegionId": 7,
+"CountryId": 7,
+"CommoditySitc2Id": 54,
+"Value": 36903434.0,
+"NetMass": 584697.0
+},
+{
+"MonthId": 201301,
+"FlowTypeId": 3,
+"GovRegionId": 12,
+"CountryId": 7,
+"CommoditySitc2Id": 54,
+"Value": 6433242.0,
+"NetMass": 145013.0
+},
+{
+"MonthId": 201301,
+"FlowTypeId": 4,
+"GovRegionId": 7,
+"CountryId": 7,
+"CommoditySitc2Id": 54,
+"Value": 9240659.0,
+"NetMass": 193312.0
+},
+{
+"MonthId": 201301,
+"FlowTypeId": 4,
+"GovRegionId": 12,
+"CountryId": 7,
+"CommoditySitc2Id": 54,
+"Value": 10896371.0,
+"NetMass": 701313.0
+},
+{
+"MonthId": 202604,
+"FlowTypeId": 3,
+"GovRegionId": 7,
+"CountryId": 1,
+"CommoditySitc2Id": 54,
+"Value": 33950122.0,
+"NetMass": 304494.0
+},
+{
+"MonthId": 202604,
+"FlowTypeId": 3,
+"GovRegionId": 12,
+"CountryId": 1,
+"CommoditySitc2Id": 54,
+"Value": 3181733.0,
+"NetMass": 119478.0
+},
+{
+"MonthId": 202604,
+"FlowTypeId": 4,
+"GovRegionId": 7,
+"CountryId": 1,
+"CommoditySitc2Id": 54,
+"Value": 97318085.0,
+"NetMass": 185803.0
+},
+{
+"MonthId": 202604,
+"FlowTypeId": 4,
+"GovRegionId": 12,
+"CountryId": 1,
+"CommoditySitc2Id": 54,
+"Value": 2226479.0,
+"NetMass": 141443.0
+},
+{
+"MonthId": 202604,
+"FlowTypeId": 3,
+"GovRegionId": 7,
+"CountryId": 7,
+"CommoditySitc2Id": 54,
+"Value": 101511727.0,
+"NetMass": 1071344.0
+},
+{
+"MonthId": 202604,
+"FlowTypeId": 3,
+"GovRegionId": 12,
+"CountryId": 7,
+"CommoditySitc2Id": 54,
+"Value": 122020037.0,
+"NetMass": 350331.0
+},
+{
+"MonthId": 202604,
+"FlowTypeId": 4,
+"GovRegionId": 7,
+"CountryId": 7,
+"CommoditySitc2Id": 54,
+"Value": 78216414.0,
+"NetMass": 143180.0
+},
+{
+"MonthId": 202604,
+"FlowTypeId": 4,
+"GovRegionId": 12,
+"CountryId": 7,
+"CommoditySitc2Id": 54,
+"Value": 28554318.0,
+"NetMass": 1047182.0
+}
+],
+"Region": [
+{
+"RegionId": 7,
+"RegionCodeNumeric": "LO",
+"RegionGroupCodeAlpha": "EN",
+"RegionName": "London",
+"RegionGroupName": "England"
+},
+{
+"RegionId": 12,
+"RegionCodeNumeric": "NI",
+"RegionGroupCodeAlpha": "NI",
+"RegionName": "Northern Ireland",
+"RegionGroupName": "Northern Ireland"
+}
+],
+"Country": [
+{
+"CountryId": 1,
+"CountryCodeNumeric": "001",
+"RegionId": "001",
+"CountryName": "France",
+"CountryCodeAlpha": "FR",
+"Area1": "1",
+"Area2": "",
+"Area3": "",
+"Area4": "",
+"Area5": "",
+"Area1a": "European Union",
+"Area2a": "",
+"Area3a": "",
+"Area4a": "",
+"Area5a": ""
+},
+{
+"CountryId": 7,
+"CountryCodeNumeric": "007",
+"RegionId": "001",
+"CountryName": "Ireland",
+"CountryCodeAlpha": "IE",
+"Area1": "1",
+"Area2": "",
+"Area3": "",
+"Area4": "",
+"Area5": "",
+"Area1a": "European Union",
+"Area2a": "",
+"Area3a": "",
+"Area4a": "",
+"Area5a": ""
+}
+],
+"FlowType": [
+{
+"@odata.type": "#UktiApi.FlowType",
+"FlowTypeId": 1,
+"FlowTypeDescription": "EU Imports                                        "
+},
+{
+"@odata.type": "#UktiApi.FlowType",
+"FlowTypeId": 2,
+"FlowTypeDescription": "EU Exports                                        "
+},
+{
+"@odata.type": "#UktiApi.FlowType",
+"FlowTypeId": 3,
+"FlowTypeDescription": "Non-EU Imports                                    "
+},
+{
+"@odata.type": "#UktiApi.FlowType",
+"FlowTypeId": 4,
+"FlowTypeDescription": "Non-EU Exports                                    "
+}
+],
+"SITC": [
+{
+"CommoditySitcId": 54,
+"SitcCode": "54",
+"Sitc1Code": "5",
+"Sitc2Code": "54",
+"Sitc3Code": null,
+"Sitc4Code": null,
+"Sitc1Desc": "Chemicals & related products, nes",
+"Sitc2Desc": "Medicinal & pharmaceutical products",
+"Sitc3Desc": null,
+"Sitc4Desc": null,
+"SitcDesc": "Medicinal & pharmaceutical products"
+}
+]
+}

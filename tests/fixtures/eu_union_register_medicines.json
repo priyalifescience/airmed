@@ -1,0 +1,441 @@
+{
+"data": [
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/html/h1539.htm",
+"Type": "Human",
+"Category": "Centrally authorised",
+"Name": [
+{
+"LanguageCode": "EN",
+"Text": "Abecma"
+}
+],
+"AssociatedNames": [],
+"AssociatedOrphanDesignations": [
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/html/o1863.htm",
+"LinkDate": "2021-08-19",
+"ExtensionLength": null,
+"ExtensionDate": null,
+"EndDate": null
+}
+],
+"Status": "Active",
+"EUNumber": "EU/1/21/1539",
+"ActiveSubstance": [
+{
+"LanguageCode": "EN",
+"Text": "idecabtagene vicleucel"
+}
+],
+"Indication": [
+{
+"LanguageCode": "EN",
+"Text": "Abecma is indicated for the treatment of adult patients with relapsed and refractory multiple myeloma who have received at least two prior therapies, including an immunomodulatory agent, a proteasome inhibitor and an anti CD38 antibody and have demonstrated disease progression on the last therapy."
+}
+],
+"MAH": {
+"URI": "http://ec.europa.eu/health/documents/community-register/html/mh25776.htm",
+"Name": "Bristol-Myers Squibb Pharma EEIG",
+"Address": "Plaza 254, Blanchardstown Corporate Park 2, D15 T867, Dublin 15, Ireland"
+},
+"ATC": [
+{
+"Level": "2",
+"Code": "L01",
+"Description": "Antineoplastic agents"
+}
+],
+"EMALink": "https://www.ema.europa.eu/en/medicines/human/EPAR/abecma",
+"AuthorisationDate": "2021-08-18",
+"LastDecisionDate": "2026-09-03",
+"TotalProcedures": "20",
+"TotalDecisions": "11",
+"CurrentAnnexLink": [
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/2026/20260903170877/anx_170877_bg.pdf",
+"LanguageCode": "BG"
+}
+]
+},
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/html/h1880.htm",
+"Type": "Human",
+"Category": "Centrally authorised",
+"Name": [
+{
+"LanguageCode": "EN",
+"Text": "ABSIMKY"
+}
+],
+"AssociatedNames": [],
+"AssociatedOrphanDesignations": [],
+"Status": "Withdrawn",
+"EUNumber": "EU/1/24/1880",
+"ActiveSubstance": [
+{
+"LanguageCode": "EN",
+"Text": "Ustekinumab"
+}
+],
+"Indication": [
+{
+"LanguageCode": "EN",
+"Text": "Crohn’s Disease\r\nABSIMKY is indicated for the treatment of adult patients with moderately to severely active Crohn’s disease who have had an inadequate response with, lost response to, or were intolerant to either conventional therapy or a TNFα antagonist or have medical contraindications to such therapies.\r\n\r\nUlcerative colitis\r\nABSIMKY is indicated for the treatment of adult patients with moderately to severely active ulcerative colitis who have had an inadequate response with, lost response to, or were intolerant to either conventional therapy or a biologic or have medical contraindications to such therapies.\r\n\r\nPlaque psoriasis\r\nABSIMKY is indicated for the treatment of moderate to severe plaque psoriasis in adults who failed to respond to, or who have a contraindication to, or are intolerant to other systemic therapies including ciclosporin, methotrexate (MTX) or PUVA (psoralen and ultraviolet A).\r\n\r\nPaediatric plaque psoriasis\r\nABSIMKY is indicated for the treatment of moderate to severe plaque psoriasis in children and adolescent patients from the age of 6 years and older, who are inadequately controlled by, or are intolerant to, other systemic therapies or phototherapies.\r\n\r\nPsoriatic arthritis (PsA)\r\nABSIMKY, alone or in combination with MTX, is indicated for the treatment of active psoriatic arthritis in adult patients when the response to previous non-biological disease-modifying anti- rheumatic drug (DMARD) therapy has been inadequate."
+}
+],
+"MAH": {
+"URI": "http://ec.europa.eu/health/documents/community-register/html/mh26017.htm",
+"Name": "Accord Healthcare S.L.U.",
+"Address": "World Trade Center, Moll de Barcelona s/n, Edifici Est, 6a planta, 08039 Barcelona, España"
+},
+"ATC": [
+{
+"Level": "5",
+"Code": "L04AC05",
+"Description": "ustekinumab"
+}
+],
+"EMALink": "https://www.ema.europa.eu/en/medicines/human/EPAR/absimky",
+"AuthorisationDate": "2024-12-12",
+"LastDecisionDate": "2025-12-15",
+"TotalProcedures": "6",
+"TotalDecisions": "3",
+"CurrentAnnexLink": [
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/2025/20251212168232/anx_168232_bg.pdf",
+"LanguageCode": "BG"
+}
+]
+},
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/html/ho12061.htm",
+"Type": "Human",
+"Category": "Nationally authorised",
+"Name": [
+{
+"LanguageCode": "EN",
+"Text": "Betavert N and associated names"
+}
+],
+"AssociatedNames": [
+{
+"Text": "Vertimen"
+},
+{
+"Text": "Vertisan"
+}
+],
+"AssociatedOrphanDesignations": [],
+"Status": "Active",
+"EUNumber": null,
+"ActiveSubstance": [
+{
+"LanguageCode": "EN",
+"Text": "betahistine dihydrochloride"
+}
+],
+"Indication": [
+{
+"LanguageCode": "EN",
+"Text": "Betahistine is indicated for the treatment of Menière’s syndrome, symptoms of which may include vertigo (often associated with nausea and/or vomiting), tinnitus and hearing loss."
+}
+],
+"MAH": {
+"URI": "http://ec.europa.eu/health/documents/community-register/html/mh11258.htm",
+"Name": "Hennig Arzneimittel GmbH & Co. KG",
+"Address": "Liebigstraße 1-2, 65439 Flörsheim/Main, Deutschland"
+},
+"ATC": [
+{
+"Level": "5",
+"Code": "N07CA01",
+"Description": "betahistine"
+}
+],
+"EMALink": "https://www.ema.europa.eu/en/medicines/human/referrals/betavert-n",
+"AuthorisationDate": null,
+"LastDecisionDate": "2009-06-02",
+"TotalProcedures": "1",
+"TotalDecisions": "1",
+"CurrentAnnexLink": [
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/2009/2009060258589/anx_58589_bg.pdf",
+"LanguageCode": "BG"
+}
+]
+},
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/html/v088.htm",
+"Type": "Veterinary",
+"Category": "Centrally authorised",
+"Name": [
+{
+"LanguageCode": "EN",
+"Text": "Acticam"
+}
+],
+"AssociatedNames": [],
+"AssociatedOrphanDesignations": [],
+"Status": "Withdrawn",
+"EUNumber": "EU/2/08/088",
+"ActiveSubstance": [
+{
+"LanguageCode": "EN",
+"Text": "Meloxicam"
+}
+],
+"Indication": [
+{
+"LanguageCode": "EN",
+"Text": "Oral suspension: dogs: alleviation of inflammation and pain in both acute and chronic musculo-skeletal disorders.\r\nSolution for injection: dogs: alleviation of inflammation and pain in both acute and chronic musculo-skeletal disorders; reduction of post-operative pain and inflammation following orthopaedic and soft tissue surgery.\r\nSolution for injection: cats: reduction of postoperative pain after ovariohysterectomy and minor soft tissue surgery."
+}
+],
+"MAH": {
+"URI": "http://ec.europa.eu/health/documents/community-register/html/mh14579.htm",
+"Name": "Ecuphar NV",
+"Address": "Legeweg 157-i, 8020 Oostkamp, België"
+},
+"ATC": [
+{
+"Level": "5",
+"Code": "QM01AC06",
+"Description": "meloxicam"
+}
+],
+"EMALink": "https://www.ema.europa.eu/en/medicines/veterinary/EPAR/acticam",
+"AuthorisationDate": "2008-12-09",
+"LastDecisionDate": "2021-03-22",
+"TotalProcedures": "19",
+"TotalDecisions": "9",
+"CurrentAnnexLink": [
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/2021/20210319151237/anx_151237_bg.pdf",
+"LanguageCode": "BG"
+}
+]
+},
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/html/h159.htm",
+"Type": "Human",
+"Category": "Centrally authorised",
+"Name": [
+{
+"LanguageCode": "EN",
+"Text": "Allex"
+}
+],
+"AssociatedNames": [],
+"AssociatedOrphanDesignations": [],
+"Status": "Withdrawn",
+"EUNumber": "EU/1/00/159",
+"ActiveSubstance": [
+{
+"LanguageCode": "EN",
+"Text": "desloratadine"
+}
+],
+"Indication": [
+{
+"LanguageCode": "EN",
+"Text": "Symptoms associated with seasonal allergic rhinitis"
+}
+],
+"MAH": {
+"URI": "http://ec.europa.eu/health/documents/community-register/html/mh779.htm",
+"Name": "Schering-Plough Europe",
+"Address": "rue de Stalle, 73, 1180 Bruxelles, Belgique / Stallestraat, 73, 1180 Brussel/Bruxelles, Belgique/België"
+},
+"ATC": [
+{
+"Level": "5",
+"Code": "R06AX27",
+"Description": "desloratadine"
+}
+],
+"EMALink": "https://www.ema.europa.eu/en/medicines/human/EPAR/allex",
+"AuthorisationDate": "2001-01-15",
+"LastDecisionDate": "2004-03-10",
+"TotalProcedures": "17",
+"TotalDecisions": "14",
+"CurrentAnnexLink": [
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/2004/200402127533/anx_7533_da.pdf",
+"LanguageCode": "DA"
+}
+]
+},
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/html/o400.htm",
+"Type": "Orphan designation",
+"Category": "Centrally authorised",
+"Name": [
+{
+"LanguageCode": "EN",
+"Text": "EU/3/06/400"
+}
+],
+"AssociatedNames": [],
+"AssociatedOrphanDesignations": [],
+"Status": "Active",
+"EUNumber": "EU/3/06/400",
+"ActiveSubstance": [
+{
+"LanguageCode": "EN",
+"Text": "Metastable technetium 99 [99mTc] demogastrin 2"
+}
+],
+"Indication": [
+{
+"LanguageCode": "EN",
+"Text": "Diagnosis of medullary thyroid carcinoma"
+}
+],
+"MAH": {
+"URI": "http://ec.europa.eu/health/documents/community-register/html/mh18299.htm",
+"Name": "Biomedica Life Sciences SA",
+"Address": "2 Tenedou Street, 152 35 Vrilissia, Athens, Ελλάδα"
+},
+"ATC": [],
+"EMALink": "https://www.ema.europa.eu/en/medicines/human/orphan-designations/eu-3-06-400",
+"AuthorisationDate": "2006-08-28",
+"LastDecisionDate": "2006-08-28",
+"TotalProcedures": "2",
+"TotalDecisions": "1",
+"CurrentAnnexLink": []
+},
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/html/vo15001.htm",
+"Type": "Veterinary",
+"Category": "Nationally authorised",
+"Name": [
+{
+"LanguageCode": "EN",
+"Text": "APPM Respipharm"
+}
+],
+"AssociatedNames": [],
+"AssociatedOrphanDesignations": [],
+"Status": "Active",
+"EUNumber": null,
+"ActiveSubstance": [
+{
+"LanguageCode": "EN",
+"Text": null
+}
+],
+"Indication": [
+{
+"LanguageCode": "EN",
+"Text": "For active immunisation of sows and piglets from the age of 6 weeks against pleuropneumonia caused by Actinobacillus pleuropneumoniae and against secondary infection of Pasteurella multocida."
+}
+],
+"MAH": null,
+"ATC": [],
+"EMALink": "https://www.ema.europa.eu/en/medicines/veterinary/referrals/appm-respipharm",
+"AuthorisationDate": null,
+"LastDecisionDate": "2010-01-27",
+"TotalProcedures": "1",
+"TotalDecisions": "1",
+"CurrentAnnexLink": [
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/2010/2010012772070/anx_72070_bg.pdf",
+"LanguageCode": "BG"
+}
+]
+},
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/html/vo26547.htm",
+"Type": "Veterinary",
+"Category": "Nationally authorised",
+"Name": [
+{
+"LanguageCode": "EN",
+"Text": "Seresto and its associated name Foresto"
+}
+],
+"AssociatedNames": [
+{
+"Text": "Foresto"
+}
+],
+"AssociatedOrphanDesignations": [],
+"Status": "Active",
+"EUNumber": null,
+"ActiveSubstance": [
+{
+"LanguageCode": "EN",
+"Text": "imidacloprid/flumethrin"
+}
+],
+"Indication": [
+{
+"LanguageCode": "EN",
+"Text": "Reduction of the risk of infection with Leishmania infantum via transmission by sand flies for up to 8 months."
+}
+],
+"MAH": {
+"URI": "http://ec.europa.eu/health/documents/community-register/html/mh25274.htm",
+"Name": "Bayer Vital GmbH",
+"Address": "Kaiser-Wilhelm-Allee 70, 51373 Leverkusen"
+},
+"ATC": [
+{
+"Level": "5",
+"Code": "QP53AC55",
+"Description": "flumethrin, combinations"
+}
+],
+"EMALink": "https://www.ema.europa.eu/en/medicines/veterinary/referrals/seresto-and-its-associated-name-foresto",
+"AuthorisationDate": null,
+"LastDecisionDate": "2018-05-25",
+"TotalProcedures": "1",
+"TotalDecisions": "1",
+"CurrentAnnexLink": [
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/2018/20180525140463/anx_140463_bg.pdf",
+"LanguageCode": "BG"
+}
+]
+},
+{
+"URI": "http://ec.europa.eu/health/documents/community-register/html/o99999.htm",
+"Type": "Orphan designation",
+"Category": "Centrally authorised",
+"Name": [
+{
+"LanguageCode": "EN",
+"Text": "EU/3/99/9999"
+}
+],
+"AssociatedNames": [],
+"AssociatedOrphanDesignations": [],
+"Status": "Active",
+"EUNumber": "EU/3/99/9999",
+"ActiveSubstance": [
+{
+"LanguageCode": "EN",
+"Text": "examplinib"
+}
+],
+"Indication": [
+{
+"LanguageCode": "EN",
+"Text": "Treatment of example disease"
+}
+],
+"MAH": {
+"URI": "http://ec.europa.eu/health/documents/community-register/html/mh99999.htm",
+"Name": "Dr Jane Example",
+"Address": "1 Example Road, Exampletown, Ireland"
+},
+"ATC": [],
+"EMALink": null,
+"AuthorisationDate": "2020-01-01",
+"LastDecisionDate": "2020-01-01",
+"TotalProcedures": "1",
+"TotalDecisions": "1",
+"CurrentAnnexLink": []
+}
+]
+}
