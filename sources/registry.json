@@ -4909,6 +4909,127 @@
     "value": "Value as published; empty when Eurostat publishes no value (see flags)",
     "flags": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status"
    }
+  },
+  "oecd_pharma_consumption": {
+   "name": "OECD Health Statistics: pharmaceutical consumption in defined daily doses by ATC group and country",
+   "publisher": "OECD (Organisation for Economic Co-operation and Development), dataflow OECD.ELS.HD:HEALTH_PHMC@DF_PHMC_CONSUM",
+   "endpoint": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,HEALTH_PHMC@DF_PHMC_CONSUM,/",
+   "licence": "OECD Terms and Conditions (section on Data; last updated 1 July 2024), not CC BY 4.0 (the OECD applies CC BY 4.0 only to written content published from 1 July 2024). Permitted use: \"Except where additional restrictions apply as stated above, you can extract from, download, copy, adapt, print, distribute, share and embed Data for any purpose, even for commercial use.\" Credit to the OECD in its citation format, including \"accessed on (date)\", is required, and the same acknowledgment requirement must be included in any sub-licences. Series that the OECD's Sources and Methods attribute to commercial data vendors (IQVIA/IMS Health, Close-Up International, GERS) are not included.",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "attribution": "Source: OECD (2026), Pharmaceutical consumption (OECD Health Statistics, Pharmaceutical market), https://data-explorer.oecd.org (dataflow HEALTH_PHMC@DF_PHMC_CONSUM) (accessed on {retrieved_date}). Compiled into long format by Airmid Éireann, without the country series the OECD sources to commercial data vendors. Any reuse must keep this credit to the OECD.",
+   "licence_notes": [
+    "OECD Terms and Conditions (https://www.oecd.org/en/about/terms-conditions.html), not CC BY: \"You must give appropriate credit to the OECD by using the citation associated with the relevant Data, or, if no specific citation is available, you must cite the source information using the following format: OECD (year), (dataset name),(data source) DOI or URL (accessed on (date)). When sharing or licensing work created using the Data, you agree to include the same acknowledgment requirement in any sub-licenses that you grant, along with the requirement that any further sub-licensees do the same.\"",
+    "No restriction is stated in the dataflow metadata (checked 25 November 2026), but the OECD Sources and Methods for this indicator (https://webfs-els.oecd.org/files/Health-Statistics/HEALTH_PHMC_Pharmaceutical-Market/1_Total-pharmaceutical-consumption-by-DDDs.pdf) name commercial market-research databases as the source for some country series. Those country-years are left out by the collector (EXCLUDED in airmed/collectors/oecd_pharma_consumption.py): CHL all years (compiled in part from the IQVIA 'Private Market' database); PER all years (compiled in part from the Close-Up International database); TUR 2008-2012 (gathered via IMS Health (now IQVIA), Intercontinental Medical Statistics). Re-check the Sources and Methods at each OECD Health Statistics release (usually July) and update EXCLUDED."
+   ],
+   "fields_kept": [
+    "country_code",
+    "country",
+    "atc_code",
+    "atc_group",
+    "unit_code",
+    "unit",
+    "year",
+    "value",
+    "flags"
+   ],
+   "fields_never": [
+    "series the OECD Sources and Methods attribute to commercial data vendors (see licence_notes)"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "country_code": "ISO 3166-1 alpha-3 code as used by the OECD",
+    "country": "Country as labelled by the OECD",
+    "year": "Reference year",
+    "flags": "OECD observation status codes, ';'-joined: B break in series, D definition differs, E estimated, P provisional",
+    "atc_code": "ATC group as selected by the OECD (main groups A, B, C, G, H, J, M, N, R and selected 3-4 character groups such as A10, A10A, A10B, C10, J01, N06A); _T total, _O products not elsewhere classified (sales only)",
+    "atc_group": "ATC group label",
+    "unit_code": "DDD_10P3HB defined daily doses per 1,000 inhabitants per day",
+    "unit": "Unit label",
+    "value": "Value as published by the OECD; empty when the OECD publishes a flag without a value"
+   }
+  },
+  "oecd_pharma_sales": {
+   "name": "OECD Health Statistics: pharmaceutical sales by ATC group and country",
+   "publisher": "OECD (Organisation for Economic Co-operation and Development), dataflow OECD.ELS.HD:HEALTH_PHMC@DF_PHMC_SALES",
+   "endpoint": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,HEALTH_PHMC@DF_PHMC_SALES,/",
+   "licence": "OECD Terms and Conditions (section on Data; last updated 1 July 2024), not CC BY 4.0 (the OECD applies CC BY 4.0 only to written content published from 1 July 2024). Permitted use: \"Except where additional restrictions apply as stated above, you can extract from, download, copy, adapt, print, distribute, share and embed Data for any purpose, even for commercial use.\" Credit to the OECD in its citation format, including \"accessed on (date)\", is required, and the same acknowledgment requirement must be included in any sub-licences. Series that the OECD's Sources and Methods attribute to commercial data vendors (IQVIA/IMS Health, Close-Up International, GERS) are not included.",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "attribution": "Source: OECD (2026), Pharmaceutical sales (OECD Health Statistics, Pharmaceutical market), https://data-explorer.oecd.org (dataflow HEALTH_PHMC@DF_PHMC_SALES) (accessed on {retrieved_date}). Compiled into long format by Airmid Éireann, without the country series the OECD sources to commercial data vendors. Any reuse must keep this credit to the OECD.",
+   "licence_notes": [
+    "OECD Terms and Conditions (https://www.oecd.org/en/about/terms-conditions.html), not CC BY: \"You must give appropriate credit to the OECD by using the citation associated with the relevant Data, or, if no specific citation is available, you must cite the source information using the following format: OECD (year), (dataset name),(data source) DOI or URL (accessed on (date)). When sharing or licensing work created using the Data, you agree to include the same acknowledgment requirement in any sub-licenses that you grant, along with the requirement that any further sub-licensees do the same.\"",
+    "No restriction is stated in the dataflow metadata (checked 25 November 2026), but the OECD Sources and Methods for this indicator (https://webfs-els.oecd.org/files/Health-Statistics/HEALTH_PHMC_Pharmaceutical-Market/2_Total-pharmaceutical-sales.pdf) name commercial market-research databases as the source for some country series. Those country-years are left out by the collector (EXCLUDED in airmed/collectors/oecd_pharma_sales.py): BEL 2021- (pharma.be figures based on PharmaScan and IQVIA data); CAN 2012-2023 (IQVIA Solutions Canada CompuScript (2012-2017) and MIDAS (2018-2023) data); CHL all years (compiled in part from the IQVIA 'Private Market' database); FRA 2010- (GERS (Groupement pour l'Elaboration et la Realisation de Statistiques), commercial); PER all years (compiled in part from the Close-Up International database); CHE 2021- (IQVIA); TUR all years (via IQVIA (formerly IMS Health), Turkiye Pharmaceutical Index); GBR 2009- (IQVIA (previously IMS Health); 2009 prescription charge income from IMS Health). Re-check the Sources and Methods at each OECD Health Statistics release (usually July) and update EXCLUDED."
+   ],
+   "fields_kept": [
+    "country_code",
+    "country",
+    "atc_code",
+    "atc_group",
+    "unit_code",
+    "unit",
+    "unit_multiplier",
+    "year",
+    "value",
+    "flags"
+   ],
+   "fields_never": [
+    "series the OECD Sources and Methods attribute to commercial data vendors (see licence_notes)"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "country_code": "ISO 3166-1 alpha-3 code as used by the OECD",
+    "country": "Country as labelled by the OECD",
+    "year": "Reference year",
+    "flags": "OECD observation status codes, ';'-joined: B break in series, D definition differs, E estimated, P provisional",
+    "atc_code": "ATC group as selected by the OECD (main groups A, B, C, G, H, J, M, N, R and selected 3-4 character groups such as A10, A10A, A10B, C10, J01, N06A); _T total, _O products not elsewhere classified (sales only)",
+    "atc_group": "ATC group label",
+    "unit_code": "XDC national currency, USD_PPP US dollars PPP converted, USD_EXC US dollars exchange-rate converted, USD_PPP_PS / USD_EXC_PS the same per person, PT_SL_VAL % of total pharmaceutical sales value",
+    "unit": "Unit label",
+    "unit_multiplier": "Units or Millions (national-currency and US-dollar totals are in millions)",
+    "value": "Value as published by the OECD; empty when the OECD publishes a flag without a value"
+   }
+  },
+  "oecd_pharma_market_indicators": {
+   "name": "OECD Health Statistics: share of generics in the pharmaceutical market (value and volume) by country",
+   "publisher": "OECD (Organisation for Economic Co-operation and Development), dataflow OECD.ELS.HD:HEALTH_PHMC@DF_KEY_INDIC",
+   "endpoint": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,HEALTH_PHMC@DF_KEY_INDIC,/",
+   "licence": "OECD Terms and Conditions (section on Data; last updated 1 July 2024), not CC BY 4.0 (the OECD applies CC BY 4.0 only to written content published from 1 July 2024). Permitted use: \"Except where additional restrictions apply as stated above, you can extract from, download, copy, adapt, print, distribute, share and embed Data for any purpose, even for commercial use.\" Credit to the OECD in its citation format, including \"accessed on (date)\", is required, and the same acknowledgment requirement must be included in any sub-licences. Series that the OECD's Sources and Methods attribute to commercial data vendors (IQVIA/IMS Health, Close-Up International, GERS) are not included.",
+   "licence_url": "https://www.oecd.org/en/about/terms-conditions.html",
+   "attribution": "Source: OECD (2026), Pharmaceutical market (OECD Health Statistics, Pharmaceutical market), https://data-explorer.oecd.org (dataflow HEALTH_PHMC@DF_KEY_INDIC) (accessed on {retrieved_date}). Compiled into long format by Airmid Éireann, without the country series the OECD sources to commercial data vendors. Any reuse must keep this credit to the OECD.",
+   "licence_notes": [
+    "OECD Terms and Conditions (https://www.oecd.org/en/about/terms-conditions.html), not CC BY: \"You must give appropriate credit to the OECD by using the citation associated with the relevant Data, or, if no specific citation is available, you must cite the source information using the following format: OECD (year), (dataset name),(data source) DOI or URL (accessed on (date)). When sharing or licensing work created using the Data, you agree to include the same acknowledgment requirement in any sub-licenses that you grant, along with the requirement that any further sub-licensees do the same.\"",
+    "No restriction is stated in the dataflow metadata (checked 25 November 2026), but the OECD Sources and Methods for this indicator (https://webfs-els.oecd.org/files/Health-Statistics/HEALTH_PHMC_Pharmaceutical-Market/3_Generic-drug-market.pdf) name commercial market-research databases as the source for some country series. Those country-years are left out by the collector (EXCLUDED in airmed/collectors/oecd_pharma_market_indicators.py): CAN _T 2017- (IQVIA MIDAS database (via PMPRB)); CAN COMMUNITY all years (IQVIA Solutions Canada CompuScript data); CHL all markets all years (IQVIA 'Private Market' database); FRA COMMUNITY all years (GERS, the industry's commercial sales-statistics group); ITA all markets ..-2010 (AIFA data integrated with IMS Health databases until 2010); PER all markets all years (CLOSEUP (Close-Up International) database); CHE all markets 2021- (IQVIA); TUR all markets all years (via IQVIA (formerly IMS Health), Turkiye Pharmaceutical Index); GBR COMMUNITY/HOSPITAL/_T 2019- (IQVIA). Re-check the Sources and Methods at each OECD Health Statistics release (usually July) and update EXCLUDED."
+   ],
+   "fields_kept": [
+    "country_code",
+    "country",
+    "indicator_code",
+    "indicator",
+    "market_code",
+    "market",
+    "unit_code",
+    "unit",
+    "year",
+    "value",
+    "flags"
+   ],
+   "fields_never": [
+    "consumption and sales measures of DF_KEY_INDIC (duplicates of oecd_pharma_consumption and oecd_pharma_sales)",
+    "series the OECD Sources and Methods attribute to commercial data vendors (see licence_notes)"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "country_code": "ISO 3166-1 alpha-3 code as used by the OECD",
+    "country": "Country as labelled by the OECD",
+    "year": "Reference year",
+    "flags": "OECD observation status codes, ';'-joined: B break in series, D definition differs, E estimated, P provisional",
+    "indicator_code": "PH_MARKET share of generics in the respective pharmaceutical market (the only DF_KEY_INDIC measure taken; consumption and sales are in oecd_pharma_consumption and oecd_pharma_sales)",
+    "indicator": "Indicator label",
+    "market_code": "_T total pharmaceutical market, TPP third-party-payer (reimbursed) market, COMMUNITY community pharmacy market, HOSPITAL hospital pharmaceutical market",
+    "market": "Market label",
+    "unit_code": "PT_SL_VAL_M % of sales value in the same market, PT_SL_VOL_M % of volume in the same market (DDDs, packs or units, see the country notes)",
+    "unit": "Unit label",
+    "value": "Value as published by the OECD"
+   }
   }
  }
 }
