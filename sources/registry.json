@@ -4379,6 +4379,536 @@
     "value_gbp": "Trade value in pounds sterling, as published",
     "net_mass_kg": "Net mass in kilograms, as published"
    }
+  },
+  "ema_union_critical_medicines": {
+   "name": "EMA / HERA: Union list of critical medicines (Heads of Medicines Agencies, EMA and European Commission)",
+   "publisher": "European Medicines Agency, for the Heads of Medicines Agencies (HMA), EMA and the European Commission (HERA)",
+   "endpoint": "https://www.ema.europa.eu/en/documents/other/union-list-critical-medicines-en.xlsx",
+   "licence": "EMA legal notice: information and documents on EMA's webpages \"may be reproduced and/or distributed, totally or in part, irrespective of the means and/or the formats used, for non-commercial and commercial purposes, provided that EMA is always acknowledged as the source of the material. Such acknowledgement must be included in each copy of the material.\"",
+   "licence_url": "https://www.ema.europa.eu/en/about-us/about-website/legal-notice",
+   "attribution": "Source: European Medicines Agency (EMA), Union list of critical medicines (HMA, EMA and European Commission), https://www.ema.europa.eu/en/human-regulatory-overview/post-authorisation/medicine-shortages-availability-issues/availability-medicines-during-crises/union-list-critical-medicines",
+   "licence_notes": [
+    "EMA legal notice (https://www.ema.europa.eu/en/about-us/about-website/legal-notice): the acknowledgement of EMA as the source must be included in each copy. The permissions do not apply to content supplied by third parties, and the EMA logo may not be used (it is not used here).",
+    "ATC codes and the ATC group headings in the list follow the WHO ATC classification as EMA publishes it in this workbook; no WHO ATC index file is copied."
+   ],
+   "fields_kept": [
+    "atc_code",
+    "substance",
+    "route_of_administration",
+    "inclusion_date",
+    "atc_anatomical_group",
+    "therapeutic_area",
+    "atc_subgroup",
+    "atc_subgroup_name",
+    "list_version",
+    "list_date",
+    "document_reference"
+   ],
+   "fields_never": [
+    "workbook document properties and sensitivity-label metadata",
+    "images and the page footer",
+    "footer rows below the table (agency website links)"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "atc_code": "ATC level 5 code of the critical active substance (WHO Anatomical Therapeutic Chemical classification)",
+    "substance": "ATC description: the active substance or combination as EMA lists it (case as published)",
+    "route_of_administration": "Route(s) of administration covered by the listing, comma-separated as published (EDQM standard terms)",
+    "inclusion_date": "Date the substance was added to the Union list",
+    "atc_anatomical_group": "ATC level 1 anatomical main group letter (first character of atc_code)",
+    "therapeutic_area": "Name of the ATC anatomical main group heading the substance sits under in the list (e.g. 'Antiinfectives for systemic use')",
+    "atc_subgroup": "ATC pharmacological subgroup heading (level 3 code, e.g. A02B) the substance sits under in the list",
+    "atc_subgroup_name": "Name of that ATC subgroup heading",
+    "list_version": "Version and revision of the Union list stated in the workbook title, e.g. '2.1 (revision 2)'",
+    "list_date": "Date stated on the workbook cover (date of this version / revision)",
+    "document_reference": "EMA document reference of the list, e.g. EMA/229885/2026"
+   }
+  },
+  "ema_dhpc": {
+   "name": "EMA: direct healthcare professional communications (DHPCs) for human medicines",
+   "publisher": "European Medicines Agency",
+   "endpoint": "https://www.ema.europa.eu/en/documents/report/dhpc-output-json-report_en.json",
+   "licence": "EMA legal notice: information and documents on EMA's webpages \"may be reproduced and/or distributed, totally or in part, irrespective of the means and/or the formats used, for non-commercial and commercial purposes, provided that EMA is always acknowledged as the source of the material. Such acknowledgement must be included in each copy of the material.\"",
+   "licence_url": "https://www.ema.europa.eu/en/about-us/about-website/legal-notice",
+   "attribution": "Source: European Medicines Agency (EMA), direct healthcare professional communications.",
+   "licence_notes": [
+    "EMA legal notice (https://www.ema.europa.eu/en/about-us/about-website/legal-notice): the acknowledgement of EMA as the source must be included in each copy. The permissions do not apply to content supplied by third parties, and the EMA logo may not be used (it is not used here).",
+    "Listed on https://www.ema.europa.eu/en/medicines/download-medicine-data as XLSX; the JSON file used holds the same rows (177 on 25 November 2026). Veterinary DHPCs (4 rows) are left out, as in the other EMA collectors. The DHPC letters (PDF) are not copied."
+   ],
+   "fields_kept": [
+    "medicine_name",
+    "active_substances",
+    "dhpc_type",
+    "regulatory_outcome",
+    "procedure_number",
+    "referral_name",
+    "atc_code",
+    "therapeutic_area",
+    "related_national_medicines",
+    "dissemination_date",
+    "url",
+    "first_published",
+    "last_updated"
+   ],
+   "fields_never": [
+    "the DHPC letter text (PDF)",
+    "veterinary DHPCs (ATCvet code, species)"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "medicine_name": "Name of the medicine(s) the DHPC concerns, as EMA lists it",
+    "active_substances": "Active substance(s), separated by ';' as in EMA's file",
+    "dhpc_type": "Reason for the DHPC (quality defect, medicine shortage, safety signal, referral ...), several separated by '; '",
+    "regulatory_outcome": "Regulatory outcome linked to the DHPC (variation, maintenance, suspension, revocation, withdrawal), where given",
+    "procedure_number": "EMA procedure number behind the DHPC (e.g. PSUSA/..., EMA/VR/...), where given",
+    "referral_name": "Name of the referral or PSUSA substance group, where the DHPC follows one",
+    "atc_code": "ATC code(s) (human), several separated by ';'",
+    "therapeutic_area": "Therapeutic areas (MeSH)",
+    "related_national_medicines": "Other related medicines authorised nationally (names), where EMA lists them",
+    "dissemination_date": "Date the DHPC was sent to healthcare professionals",
+    "url": "EMA DHPC page",
+    "first_published": "First published by EMA",
+    "last_updated": "Last updated by EMA"
+   }
+  },
+  "ema_post_authorisation": {
+   "name": "EMA: post-authorisation procedures for human medicines (CHMP opinions and withdrawn applications to change an authorised medicine)",
+   "publisher": "European Medicines Agency",
+   "endpoint": "https://www.ema.europa.eu/en/documents/report/medicines-output-post_authorisation_json-report_en.json",
+   "licence": "EMA legal notice: information and documents on EMA's webpages \"may be reproduced and/or distributed, totally or in part, irrespective of the means and/or the formats used, for non-commercial and commercial purposes, provided that EMA is always acknowledged as the source of the material. Such acknowledgement must be included in each copy of the material.\"",
+   "licence_url": "https://www.ema.europa.eu/en/about-us/about-website/legal-notice",
+   "attribution": "Source: European Medicines Agency (EMA), medicine post-authorisation procedures.",
+   "licence_notes": [
+    "EMA legal notice (https://www.ema.europa.eu/en/about-us/about-website/legal-notice): the acknowledgement of EMA as the source must be included in each copy. The permissions do not apply to content supplied by third parties, and the EMA logo may not be used (it is not used here).",
+    "Listed on https://www.ema.europa.eu/en/medicines/download-medicine-data as XLSX; the JSON file used holds the same rows (158 on 25 November 2026). EMA lists only the post-authorisation procedures it has published a page for (withdrawn applications and opinions such as extensions of indication), not every variation. Veterinary rows (15) are left out."
+   ],
+   "fields_kept": [
+    "ema_product_number",
+    "medicine_name",
+    "inn",
+    "active_substance",
+    "holder",
+    "atc_code",
+    "therapeutic_area",
+    "procedure_status",
+    "opinion_status",
+    "opinion_date",
+    "withdrawal_date",
+    "authorisation_date",
+    "orphan",
+    "biosimilar",
+    "generic",
+    "conditional_approval",
+    "exceptional_circumstances",
+    "accelerated_assessment",
+    "prime",
+    "advanced_therapy",
+    "additional_monitoring",
+    "url",
+    "first_published",
+    "last_updated",
+    "holder_status"
+   ],
+   "fields_never": [
+    "veterinary procedures (ATCvet code, species)"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "ema_product_number": "EMA product number (EMEA/H/C/...); joins to ema_medicines",
+    "medicine_name": "Name of the medicine",
+    "inn": "International non-proprietary name or common name",
+    "active_substance": "Active substance",
+    "holder": "Marketing authorisation holder (company); blank when withheld (see holder_status) or not given",
+    "atc_code": "ATC code (human)",
+    "therapeutic_area": "Therapeutic areas (MeSH)",
+    "procedure_status": "Post-authorisation procedure status (e.g. Opinion, Application withdrawn)",
+    "opinion_status": "Post-authorisation opinion status (e.g. Positive), where an opinion was given",
+    "opinion_date": "Date of the post-authorisation opinion",
+    "withdrawal_date": "Date the application was withdrawn",
+    "authorisation_date": "Marketing authorisation date of the medicine",
+    "orphan": "Orphan medicine (yes/no)",
+    "biosimilar": "Biosimilar (yes/no)",
+    "generic": "Generic (yes/no)",
+    "conditional_approval": "Conditional marketing authorisation (yes/no)",
+    "exceptional_circumstances": "Authorised under exceptional circumstances (yes/no)",
+    "accelerated_assessment": "Accelerated assessment (yes/no)",
+    "prime": "PRIME priority medicine (yes/no)",
+    "advanced_therapy": "Advanced therapy medicinal product (yes/no)",
+    "additional_monitoring": "Under additional monitoring (yes/no)",
+    "url": "EMA post-authorisation procedure page",
+    "first_published": "First published by EMA",
+    "last_updated": "Last updated by EMA",
+    "holder_status": "Empty, or why the holder name was withheld (a name that looks like a person's)"
+   }
+  },
+  "ema_herbal_medicines": {
+   "name": "EMA: herbal substances assessed by the Committee on Herbal Medicinal Products (EU herbal monographs, list entries, public statements)",
+   "publisher": "European Medicines Agency",
+   "endpoint": "https://www.ema.europa.eu/en/documents/report/medicines-output-herbal_medicines-report_en.xlsx",
+   "licence": "EMA legal notice: information and documents on EMA's webpages \"may be reproduced and/or distributed, totally or in part, irrespective of the means and/or the formats used, for non-commercial and commercial purposes, provided that EMA is always acknowledged as the source of the material. Such acknowledgement must be included in each copy of the material.\"",
+   "licence_url": "https://www.ema.europa.eu/en/about-us/about-website/legal-notice",
+   "attribution": "Source: European Medicines Agency (EMA), herbal medicines (HMPC).",
+   "licence_notes": [
+    "EMA legal notice (https://www.ema.europa.eu/en/about-us/about-website/legal-notice): the acknowledgement of EMA as the source must be included in each copy. The permissions do not apply to content supplied by third parties, and the EMA logo may not be used (it is not used here).",
+    "Listed on https://www.ema.europa.eu/en/medicines/download-medicine-data; EMA offers it as XLSX only. Botanical names: EMA's export joins the species and its author without a space (\"Fragaria vescaL.\"); Airmid Éireann puts the space back. Monograph and assessment report texts are not copied."
+   ],
+   "fields_kept": [
+    "latin_name",
+    "english_name",
+    "botanical_name",
+    "combination",
+    "therapeutic_area",
+    "status",
+    "assessment_outcome",
+    "additional_information",
+    "inventory_date",
+    "priority_list_date",
+    "url",
+    "first_published",
+    "last_updated"
+   ],
+   "fields_never": [
+    "monograph and assessment report texts"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "latin_name": "Latin name of the herbal substance (pharmacopoeial style, e.g. Fragariae folium); several joined by ';' for combinations",
+    "english_name": "English common name",
+    "botanical_name": "Botanical name(s) of the plant(s) with author, separated by '; '",
+    "combination": "Combination of herbal substances (yes/no)",
+    "therapeutic_area": "Therapeutic areas as EMA words them (not MeSH)",
+    "status": "Assessment status, with EMA's letter code (e.g. 'F: Assessment finalised', 'C: ongoing call for scientific data')",
+    "assessment_outcome": "Outcome of the European assessment (EU herbal monograph, EU list entry, public statement), several separated by '; '",
+    "additional_information": "Additional information as EMA writes it (e.g. dates of list-entry adoption)",
+    "inventory_date": "Date added to the HMPC inventory",
+    "priority_list_date": "Date added to the HMPC priority list",
+    "url": "EMA herbal medicine page",
+    "first_published": "First published by EMA",
+    "last_updated": "Last updated by EMA"
+   }
+  },
+  "ema_outside_eu_opinions": {
+   "name": "EMA: scientific opinions on medicines for use outside the EU (EU-M4all, formerly Article 58)",
+   "publisher": "European Medicines Agency",
+   "endpoint": "https://www.ema.europa.eu/en/documents/report/medicines-output-opinions_outside_eu-report_en.xlsx",
+   "licence": "EMA legal notice: information and documents on EMA's webpages \"may be reproduced and/or distributed, totally or in part, irrespective of the means and/or the formats used, for non-commercial and commercial purposes, provided that EMA is always acknowledged as the source of the material. Such acknowledgement must be included in each copy of the material.\"",
+   "licence_url": "https://www.ema.europa.eu/en/about-us/about-website/legal-notice",
+   "attribution": "Source: European Medicines Agency (EMA), opinions on medicines for use outside the EU (EU-M4all).",
+   "licence_notes": [
+    "EMA legal notice (https://www.ema.europa.eu/en/about-us/about-website/legal-notice): the acknowledgement of EMA as the source must be included in each copy. The permissions do not apply to content supplied by third parties, and the EMA logo may not be used (it is not used here).",
+    "Listed on https://www.ema.europa.eu/en/medicines/download-medicine-data; EMA offers it as XLSX only. The therapeutic indication (product information text) is not copied, as for ema_medicines."
+   ],
+   "fields_kept": [
+    "opinion_number",
+    "medicine_name",
+    "opinion_status",
+    "active_substance",
+    "inn",
+    "therapeutic_area",
+    "atc_code",
+    "pharmacotherapeutic_group",
+    "latest_procedure",
+    "holder",
+    "opinion_date",
+    "outcome_date",
+    "url",
+    "first_published",
+    "last_updated",
+    "holder_status"
+   ],
+   "fields_never": [
+    "therapeutic_indication (product information text)"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "opinion_number": "EMA opinion number (H-W-..., H/W/... or EMEA/H/W/...)",
+    "medicine_name": "Name of the medicine",
+    "opinion_status": "EMA opinion status (positive opinion, withdrawn opinion, withdrawn application)",
+    "active_substance": "Active substance(s), separated by ';' as in EMA's file",
+    "inn": "International non-proprietary name or common name",
+    "therapeutic_area": "Therapeutic areas (MeSH)",
+    "atc_code": "ATC code (human)",
+    "pharmacotherapeutic_group": "Pharmacotherapeutic group (human), several separated by '; '",
+    "latest_procedure": "Latest procedure affecting the product information (procedure number)",
+    "holder": "Opinion holder (company); blank when withheld (see holder_status) or not given by EMA",
+    "opinion_date": "Date of the CHMP opinion",
+    "outcome_date": "Date of the latest outcome",
+    "url": "EMA page for the opinion",
+    "first_published": "First published by EMA",
+    "last_updated": "Last updated by EMA",
+    "holder_status": "Empty, or why the holder name was withheld (a name that looks like a person's)"
+   }
+  },
+  "eurostat_health_personnel": {
+   "name": "Eurostat: health personnel by country (physicians, nurses, midwives, dentists, pharmacists, physiotherapists, caring personnel; physicians by category)",
+   "publisher": "Eurostat (European Commission), tables hlth_rs_prs2, hlth_rs_physcat",
+   "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ (hlth_rs_prs2, hlth_rs_physcat; geo = EU and EFTA countries plus EU/euro-area aggregates)",
+   "licence": "Eurostat free re-use policy (Commission Decision 2011/833/EU; editorial content CC BY 4.0): \"Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged.\" Data for countries outside the EU/EFTA is excluded per the notice's exceptions.",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "attribution": "Source: Eurostat, tables hlth_rs_prs2, hlth_rs_physcat. Compiled into long format by Airmid Éireann. Data modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it.",
+   "licence_notes": [
+    "Eurostat copyright notice (https://ec.europa.eu/eurostat/help/copyright-notice): \"When reuse involves translations of publications or modifications to the data or text, this must be stated clearly to the end user of the information. A disclaimer regarding the non-responsibility of Eurostat shall be included.\" These data were modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it."
+   ],
+   "fields_kept": [
+    "dataset",
+    "country_code",
+    "country",
+    "year",
+    "profession_code",
+    "profession",
+    "work_status_code",
+    "work_status",
+    "unit_code",
+    "unit",
+    "value",
+    "flags"
+   ],
+   "fields_never": [
+    "countries outside the EU and EFTA (Eurostat commercial-reuse exception), e.g. UK, candidate countries"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "dataset": "hlth_rs_prs2 = health personnel by profession and working status; hlth_rs_physcat = physicians by category (no working-status dimension)",
+    "country_code": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
+    "country": "Country or aggregate as labelled by Eurostat",
+    "year": "Reference year",
+    "profession_code": "Eurostat med_spec code (e.g. PHYS, NRS, PHARM; GEN_PRAC, SPEC in hlth_rs_physcat)",
+    "profession": "Profession or physician category as labelled by Eurostat",
+    "work_status_code": "PRACT = practising, PACT = professionally active, LIC = licensed to practise; empty for hlth_rs_physcat",
+    "work_status": "Working status as labelled by Eurostat; empty for hlth_rs_physcat",
+    "unit_code": "NR = number, P_HTHAB = per 100,000 inhabitants, HAB_P = inhabitants per professional",
+    "unit": "Unit as labelled by Eurostat",
+    "value": "Value as published; empty when Eurostat publishes no value (see flags)",
+    "flags": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status"
+   }
+  },
+  "eurostat_hospital_beds": {
+   "name": "Eurostat: hospital beds by country, by function and type of care, and by hospital ownership",
+   "publisher": "Eurostat (European Commission), tables hlth_rs_bds1, hlth_rs_bds2",
+   "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ (hlth_rs_bds1, hlth_rs_bds2; geo = EU and EFTA countries plus EU/euro-area aggregates)",
+   "licence": "Eurostat free re-use policy (Commission Decision 2011/833/EU; editorial content CC BY 4.0): \"Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged.\" Data for countries outside the EU/EFTA is excluded per the notice's exceptions.",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "attribution": "Source: Eurostat, tables hlth_rs_bds1, hlth_rs_bds2. Compiled into long format by Airmid Éireann. Data modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it.",
+   "licence_notes": [
+    "Eurostat copyright notice (https://ec.europa.eu/eurostat/help/copyright-notice): \"When reuse involves translations of publications or modifications to the data or text, this must be stated clearly to the end user of the information. A disclaimer regarding the non-responsibility of Eurostat shall be included.\" These data were modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it."
+   ],
+   "fields_kept": [
+    "dataset",
+    "country_code",
+    "country",
+    "year",
+    "bed_type_code",
+    "bed_type",
+    "care_type_code",
+    "care_type",
+    "ownership_code",
+    "ownership",
+    "unit_code",
+    "unit",
+    "value",
+    "flags"
+   ],
+   "fields_never": [
+    "countries outside the EU and EFTA (Eurostat commercial-reuse exception), e.g. UK, candidate countries"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "dataset": "hlth_rs_bds1 = beds by function and type of care; hlth_rs_bds2 = beds by hospital ownership",
+    "country_code": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
+    "country": "Country or aggregate as labelled by Eurostat",
+    "year": "Reference year",
+    "bed_type_code": "Eurostat facility code (HBEDT = all beds, HBEDT_CUR curative, HBEDT_REH rehabilitative, HBEDT_LT long-term, HBEDT_OTH other); empty for hlth_rs_bds2",
+    "bed_type": "Bed function as labelled by Eurostat",
+    "care_type_code": "TOTAL, SOM = somatic, PSY = psychiatric; empty for hlth_rs_bds2",
+    "care_type": "Type of care as labelled by Eurostat",
+    "ownership_code": "PUB = public, PRV_NP = not-for-profit private, PRV_P = for-profit private; empty for hlth_rs_bds1",
+    "ownership": "Hospital ownership as labelled by Eurostat",
+    "unit_code": "NR = number, P_HTHAB = per 100,000 inhabitants, HAB_P = inhabitants per bed",
+    "unit": "Unit as labelled by Eurostat",
+    "value": "Value as published; empty when Eurostat publishes no value (see flags)",
+    "flags": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status"
+   }
+  },
+  "eurostat_causes_of_death": {
+   "name": "Eurostat: causes of death, age-standardised death rates per 100,000 inhabitants by country, sex and cause (European shortlist, ICD-10)",
+   "publisher": "Eurostat (European Commission), table hlth_cd_asdr2",
+   "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ (hlth_cd_asdr2; geo = EU and EFTA countries plus EU/euro-area aggregates)",
+   "licence": "Eurostat free re-use policy (Commission Decision 2011/833/EU; editorial content CC BY 4.0): \"Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged.\" Data for countries outside the EU/EFTA is excluded per the notice's exceptions.",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "attribution": "Source: Eurostat, table hlth_cd_asdr2. Compiled into long format by Airmid Éireann. Data modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it.",
+   "licence_notes": [
+    "Eurostat copyright notice (https://ec.europa.eu/eurostat/help/copyright-notice): \"When reuse involves translations of publications or modifications to the data or text, this must be stated clearly to the end user of the information. A disclaimer regarding the non-responsibility of Eurostat shall be included.\" These data were modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it."
+   ],
+   "fields_kept": [
+    "dataset",
+    "country_code",
+    "country",
+    "year",
+    "sex_code",
+    "sex",
+    "age_code",
+    "age",
+    "cause_code",
+    "cause",
+    "unit_code",
+    "unit",
+    "value",
+    "flags"
+   ],
+   "fields_never": [
+    "countries outside the EU and EFTA (Eurostat commercial-reuse exception), e.g. UK, candidate countries",
+    "NUTS 1/2 regions",
+    "age groups other than Total (less than 65, 65 or over)",
+    "death counts (hlth_cd_aro)"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "dataset": "hlth_cd_asdr2 = standardised death rate (country and EU rows only)",
+    "country_code": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
+    "country": "Country or aggregate as labelled by Eurostat",
+    "year": "Reference year",
+    "sex_code": "T = total, M = males, F = females",
+    "sex": "Sex as labelled by Eurostat",
+    "age_code": "Always TOTAL (all ages)",
+    "age": "Age as labelled by Eurostat",
+    "cause_code": "Eurostat icd10 code from the European shortlist (ICD-10 chapters and selected causes, e.g. C00-D48 neoplasms, TOTAL)",
+    "cause": "Cause of death as labelled by Eurostat",
+    "unit_code": "RT = age-standardised rate per 100,000 inhabitants",
+    "unit": "Unit as labelled by Eurostat",
+    "value": "Value as published; empty when Eurostat publishes no value (see flags)",
+    "flags": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status"
+   }
+  },
+  "eurostat_health_expenditure": {
+   "name": "Eurostat: current health care expenditure (SHA 2011) by country, by function (incl. pharmaceuticals HC51) and by financing scheme",
+   "publisher": "Eurostat (European Commission), tables hlth_sha11_hc, hlth_sha11_hf",
+   "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ (hlth_sha11_hc, hlth_sha11_hf; geo = EU and EFTA countries plus EU/euro-area aggregates)",
+   "licence": "Eurostat free re-use policy (Commission Decision 2011/833/EU; editorial content CC BY 4.0): \"Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged.\" Data for countries outside the EU/EFTA is excluded per the notice's exceptions.",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "attribution": "Source: Eurostat, tables hlth_sha11_hc, hlth_sha11_hf. Compiled into long format by Airmid Éireann. Data modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it.",
+   "licence_notes": [
+    "Eurostat copyright notice (https://ec.europa.eu/eurostat/help/copyright-notice): \"When reuse involves translations of publications or modifications to the data or text, this must be stated clearly to the end user of the information. A disclaimer regarding the non-responsibility of Eurostat shall be included.\" These data were modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it."
+   ],
+   "fields_kept": [
+    "dataset",
+    "country_code",
+    "country",
+    "year",
+    "category_code",
+    "category",
+    "unit_code",
+    "unit",
+    "value",
+    "flags"
+   ],
+   "fields_never": [
+    "countries outside the EU and EFTA (Eurostat commercial-reuse exception), e.g. UK, candidate countries",
+    "constant-price units (2010 and 2015 prices)",
+    "national-currency units",
+    "million PPS"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "dataset": "hlth_sha11_hc = by function (ICHA-HC); hlth_sha11_hf = by financing scheme (ICHA-HF)",
+    "country_code": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
+    "country": "Country or aggregate as labelled by Eurostat",
+    "year": "Reference year",
+    "category_code": "ICHA-HC function code (hc table, e.g. TOT_HC, HC51 pharmaceuticals) or ICHA-HF financing scheme code (hf table, e.g. HF1 government/compulsory, HF3 out-of-pocket)",
+    "category": "Function or financing scheme as labelled by Eurostat",
+    "unit_code": "MIO_EUR = million euro, EUR_HAB = euro per inhabitant, PPS_HAB = PPS per inhabitant, PC_GDP = % of GDP, PC_CHE = % of current health expenditure",
+    "unit": "Unit as labelled by Eurostat",
+    "value": "Value as published; empty when Eurostat publishes no value (see flags)",
+    "flags": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status"
+   }
+  },
+  "eurostat_pharma_berd": {
+   "name": "Eurostat: business enterprise R&D expenditure (BERD) in pharmaceutical manufacturing (NACE C21), with manufacturing and all activities for comparison",
+   "publisher": "Eurostat (European Commission), table rd_e_berdindr2",
+   "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ (rd_e_berdindr2; geo = EU and EFTA countries plus EU/euro-area aggregates)",
+   "licence": "Eurostat free re-use policy (Commission Decision 2011/833/EU; editorial content CC BY 4.0): \"Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged.\" Data for countries outside the EU/EFTA is excluded per the notice's exceptions.",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "attribution": "Source: Eurostat, table rd_e_berdindr2. Compiled into long format by Airmid Éireann. Data modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it.",
+   "licence_notes": [
+    "Eurostat copyright notice (https://ec.europa.eu/eurostat/help/copyright-notice): \"When reuse involves translations of publications or modifications to the data or text, this must be stated clearly to the end user of the information. A disclaimer regarding the non-responsibility of Eurostat shall be included.\" These data were modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it."
+   ],
+   "fields_kept": [
+    "dataset",
+    "country_code",
+    "country",
+    "year",
+    "nace_code",
+    "nace",
+    "unit_code",
+    "unit",
+    "value",
+    "flags"
+   ],
+   "fields_never": [
+    "countries outside the EU and EFTA (Eurostat commercial-reuse exception), e.g. UK, candidate countries",
+    "NACE activities other than C21, C and TOTAL"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "dataset": "rd_e_berdindr2 = BERD by NACE Rev. 2 activity",
+    "country_code": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
+    "country": "Country or aggregate as labelled by Eurostat",
+    "year": "Reference year",
+    "nace_code": "C21 = pharmaceutical manufacturing, C = manufacturing, TOTAL = all activities",
+    "nace": "Activity as labelled by Eurostat",
+    "unit_code": "MIO_EUR, EUR_HAB, MIO_NAC, MIO_PPS, MIO_PPS_KP05, PPS_HAB_KP05, PC_GDP",
+    "unit": "Unit as labelled by Eurostat",
+    "value": "Value as published; empty when Eurostat publishes no value (see flags)",
+    "flags": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status"
+   }
+  },
+  "eurostat_medicine_use_ehis": {
+   "name": "Eurostat: European Health Interview Survey (EHIS 2014 and 2019), share of people using prescribed and non-prescribed medicines by sex, age and education",
+   "publisher": "Eurostat (European Commission), tables hlth_ehis_md1e, hlth_ehis_md2e",
+   "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ (hlth_ehis_md1e, hlth_ehis_md2e; geo = EU and EFTA countries plus EU/euro-area aggregates)",
+   "licence": "Eurostat free re-use policy (Commission Decision 2011/833/EU; editorial content CC BY 4.0): \"Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged.\" Data for countries outside the EU/EFTA is excluded per the notice's exceptions.",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "attribution": "Source: Eurostat, tables hlth_ehis_md1e, hlth_ehis_md2e. Compiled into long format by Airmid Éireann. Data modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it.",
+   "licence_notes": [
+    "Eurostat copyright notice (https://ec.europa.eu/eurostat/help/copyright-notice): \"When reuse involves translations of publications or modifications to the data or text, this must be stated clearly to the end user of the information. A disclaimer regarding the non-responsibility of Eurostat shall be included.\" These data were modified by Airmid Éireann (filtered and reshaped). Eurostat has no responsibility for this reuse or for any errors in it."
+   ],
+   "fields_kept": [
+    "dataset",
+    "country_code",
+    "country",
+    "year",
+    "medicine",
+    "education_code",
+    "education",
+    "sex_code",
+    "sex",
+    "age_code",
+    "age",
+    "unit_code",
+    "unit",
+    "value",
+    "flags"
+   ],
+   "fields_never": [
+    "countries outside the EU and EFTA (Eurostat commercial-reuse exception), e.g. UK, candidate countries"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "dataset": "hlth_ehis_md1e = prescribed medicines; hlth_ehis_md2e = non-prescribed medicines",
+    "country_code": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
+    "country": "Country or aggregate as labelled by Eurostat",
+    "year": "Reference year",
+    "medicine": "prescribed or non-prescribed (from the table)",
+    "education_code": "ISCED 2011 level: TOTAL, ED0-2, ED3_4, ED5-8",
+    "education": "Education level as labelled by Eurostat",
+    "sex_code": "T, M, F",
+    "sex": "Sex as labelled by Eurostat",
+    "age_code": "Eurostat age group code (TOTAL = 15 years or over, Y15-24, Y_GE65 ...)",
+    "age": "Age group as labelled by Eurostat",
+    "unit_code": "PC = percentage, PC_S = age-standardised percentage",
+    "unit": "Unit as labelled by Eurostat",
+    "value": "Value as published; empty when Eurostat publishes no value (see flags)",
+    "flags": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status"
+   }
   }
  }
 }
