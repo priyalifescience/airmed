@@ -74,13 +74,19 @@ def main():
     ctx = ssl.create_default_context()          # trusted CAs, expiry and chain are verified
     ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     ctx.check_hostname = False                  # replaced by the explicit provider-name check below
-    with ftplib.FTP_TLS(host, timeout=120, context=ctx) as ftp:
-        ftp.auth()                                # encrypt before the password is sent
-        names = [v for k, v in ftp.sock.getpeercert().get("subjectAltName", ()) if k == "DNS"]
+
+    def connect():
+        c = ftplib.FTP_TLS(host, timeout=120, context=ctx)
+        c.auth()                                  # encrypt before the password is sent
+        names = [v for k, v in c.sock.getpeercert().get("subjectAltName", ()) if k == "DNS"]
         if a.cert_name not in names:
             sys.exit(f"server certificate is for {names}, expected {a.cert_name!r}: not sending the password")
-        ftp.login(user, password)
-        ftp.prot_p()                              # encrypt the file transfers too
+        c.login(user, password)
+        c.prot_p()                                # encrypt the file transfers too
+        return c
+
+    ftp = connect()
+    try:
         mkdirs(ftp, posixpath.dirname(a.remote))
         for leftover in (new, old):
             if exists(ftp, leftover):
@@ -88,9 +94,23 @@ def main():
         for f in files:
             rel = f.relative_to(dist).as_posix()
             target = posixpath.join(new, rel)
-            mkdirs(ftp, posixpath.dirname(target))
-            with open(f, "rb") as fh:
-                ftp.storbinary(f"STOR {target}", fh)
+            # A slow or dropped transfer (seen 30 Nov 2026: TimeoutError mid-upload) used to abort the whole publish.
+            # Reconnect and resend that one file, up to 3 tries; the live release is untouched until the swap below.
+            for attempt in range(1, 4):
+                try:
+                    mkdirs(ftp, posixpath.dirname(target))
+                    with open(f, "rb") as fh:
+                        ftp.storbinary(f"STOR {target}", fh)
+                    break
+                except (TimeoutError, OSError, EOFError, ftplib.error_temp) as e:
+                    if attempt == 3:
+                        raise
+                    print(f"retry {attempt}/2 for {rel}: {type(e).__name__}: {e}", flush=True)
+                    try:
+                        ftp.close()
+                    except Exception:
+                        pass
+                    ftp = connect()
         ftp.voidcmd("TYPE I")
         bad = [f for f in files if ftp.size(posixpath.join(new, f.relative_to(dist).as_posix())) != f.stat().st_size]
         if bad:
@@ -101,6 +121,11 @@ def main():
         ftp.rename(new, a.remote)
         if live:
             rmtree(ftp, old)
+    finally:
+        try:
+            ftp.quit()
+        except Exception:
+            ftp.close()
     print(f"published {len(files)} files to {a.remote}")
 
 
