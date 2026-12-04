@@ -3137,7 +3137,7 @@
    "endpoint": "https://www.aifa.gov.it/officine-autorizzate (the current officine_autorizzate_medicinali_<date>.csv, officine_autorizzate_gas_medicali_<date>.csv and OFFICINE_API_<month>_<year>.csv links are read from the page; currently under /documents/20142/847386/)",
    "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). AIFA open data page (https://www.aifa.gov.it/it/open-data, read 2026-10-21): \"La licenza di distribuzione dei dati utilizzata da AIFA la CC-BY (attribuzione) nella versione 4.0. Questa licenza permette a terzi di distribuire, modificare, ottimizzare ed utilizzare i dati, anche commercialmente, con l'obbligo di citare la fonte.\" English page (https://www.aifa.gov.it/en/open-data): \"The license used by AIFA is CC-BY (attribution) version 4.0. This license allows third parties to distribute, modify, optimize and use the data, also commercially, with the obligation to quote the source.\"",
    "licence_url": "https://www.aifa.gov.it/it/open-data",
-   "attribution": "Source: Agenzia Italiana del Farmaco (AIFA), Officine autorizzate (https://www.aifa.gov.it/officine-autorizzate), licensed under CC BY 4.0. Changed by Airmid Éireann: the three lists combined, street addresses removed (town, province and region kept), region added from the province code.",
+   "attribution": "Source: Agenzia Italiana del Farmaco (AIFA), Officine autorizzate (https://www.aifa.gov.it/officine-autorizzate), licensed under CC BY 4.0. Changed by Airmid Éireann: the three lists combined, street addresses removed (town, province and region kept), region added from the province code, rows that are identical without the street merged and counted (sites).",
    "licence_notes": [
     "Published by AIFA under art. 50(8) of Legislative Decree 24 April 2006 no. 219. The lists do not say which manufacturing activities or products each site is authorised for; for GMP status see EudraGMDP.",
     "The three lists have different dates (list_date): the active-substance list is updated less often (30/06/2025 at the time of writing)."
@@ -3148,7 +3148,8 @@
     "province",
     "region",
     "site_type",
-    "list_date"
+    "list_date",
+    "sites"
    ],
    "fields_never": [
     "street and house number of the site (dropped by choice; town, province and region kept)",
@@ -3161,7 +3162,8 @@
     "province": "Italian province code (sigla) of the site, e.g. MI, RM, LT; \"RSM\" for San Marino; empty when not published",
     "region": "Italian region of the province (added by Airmid Éireann from the province code); \"San Marino\" for RSM",
     "site_type": "Which AIFA list the site is on: \"medicinali\" (medicines), \"gas medicinali\" (medical gases) or \"sostanze attive\" (active substances: manufacture or import)",
-    "list_date": "Date of the AIFA list (YYYY-MM-DD), from the file name"
+    "list_date": "Date of the AIFA list (YYYY-MM-DD), from the file name",
+    "sites": "Number of AIFA-listed sites behind this row: more than 1 when one company has several sites in the same town on the same list (the street, which tells them apart, is not kept). Added in 1.8.1."
    }
   },
   "it_aifa_medicines_spending": {

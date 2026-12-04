@@ -14,6 +14,7 @@ plant addresses are companies' public data, but the town is enough to compare wi
 is the part of the published address after the last " - " (with the postcode removed), or after the house number;
 when the address cannot be split safely the town is left empty and only the province and region are kept. The region
 comes from the province code (table below; "RSM" is San Marino). Coordinates are not published and not added.
+Rows that would be identical without the street are merged; `sites` counts the published sites behind the row.
 """
 
 import calendar
@@ -24,7 +25,7 @@ import re
 from .it_aifa_reimbursed_medicines import aifa_fetch, clean, decode, it_date, page_links
 
 KEY = "it_aifa_manufacturing_sites"
-FIELDS = ["company", "town", "province", "region", "site_type", "list_date"]
+FIELDS = ["company", "town", "province", "region", "site_type", "list_date", "sites"]
 PAGE = "https://www.aifa.gov.it/it/officine-autorizzate"
 LISTS = [  # (link pattern, site_type, minimum rows)
     (r"officine_autorizzate_medicinali_[^/]*\.csv$", "medicinali", 150),
@@ -115,5 +116,15 @@ def parse(raw: bytes, min_rows: bool = True) -> list:
         need = next(m for p, t, m in LISTS if t == site_type)
         if min_rows and n < need:
             raise RuntimeError(f"AIFA officine {name}: only {n} sites (expected at least {need})")
+    # Without the street, two plants of one company in one town (e.g. two ACS Dobfar sites in Tribiano) give identical
+    # rows: keep one row and count the listed sites in `sites` (since 1.8.1; before, the rows were repeated).
+    merged = {}
+    for r in out:
+        k = tuple(r[f] for f in FIELDS[:-1])
+        if k in merged:
+            merged[k]["sites"] += 1
+        else:
+            merged[k] = {**r, "sites": 1}
+    out = list(merged.values())
     out.sort(key=lambda r: (r["site_type"], r["company"].lower(), r["province"], r["town"]))
     return out

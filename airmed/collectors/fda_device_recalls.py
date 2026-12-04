@@ -12,7 +12,7 @@ import datetime
 import json
 
 from ..http import fetch
-from ..util import iso_date
+from ..util import fix_fda_text, iso_date
 
 KEY = "fda_device_recalls"
 FIELDS = ["recall_number", "event_id", "classification", "status", "recalling_firm", "firm_country", "product_code",
@@ -55,7 +55,7 @@ def fetch_raw(last_year: int = None) -> bytes:
 
 
 def _short(text: str, limit: int) -> str:
-    t = " ".join((text or "").split())
+    t = " ".join(fix_fda_text(text).split())
     return t if len(t) <= limit else t[:limit - 1].rstrip() + "…"
 
 

@@ -2,6 +2,18 @@
 
 import re
 
+_LOST = "Â¿"   # how openFDA prints a character its export lost
+_FDA_DEGREE_RE = re.compile(r"(\d)\s?" + _LOST + r"\s?([CF])(?![A-Za-z])")
+
+
+def fix_fda_text(text: str) -> str:
+    """openFDA text fields carry "Â¿" where FDA's own export lost a non-ASCII character (degree sign,
+    registered mark, e-acute, micro sign and others; checked against api.fda.gov on 4 Dec 2026). Only the degree sign
+    can be restored with certainty (25 + lost + C -> 25 degrees C). Every other occurrence becomes the standard Unicode
+    replacement character U+FFFD ("a character the source lost"): guessing it could change a unit (micromol vs mol)."""
+    t = _FDA_DEGREE_RE.sub(lambda m: m[1] + "°" + m[2], text or "")
+    return t.replace(_LOST, "�")
+
 
 def iso_date(value: str) -> str:
     """Normalise common source date formats to YYYY-MM-DD; unknown formats are returned unchanged."""

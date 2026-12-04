@@ -18,7 +18,7 @@ in six; it links a recall to the fda_ndc_directory dataset.
 import json
 
 from ..privacy import EMAIL_RE, PHONE_RE
-from ..util import iso_date
+from ..util import fix_fda_text, iso_date
 from .fda_ndc_directory import bulk_results, company_or_blank, mentions, name_group, name_words
 
 KEY = "fda_drug_recalls"
@@ -53,7 +53,7 @@ def _short(text: str, limit: int) -> str:
 
     About 1 product description in 17 prints the firm's customer-service number; without the marker the privacy guard
     would blank the whole description."""
-    t = " ".join((text or "").split())
+    t = " ".join(fix_fda_text(text).split())
     t = PHONE_RE.sub(PHONE_MARK, EMAIL_RE.sub(EMAIL_MARK, t))
     return t if len(t) <= limit else t[:limit - 1].rstrip() + "…"
 
