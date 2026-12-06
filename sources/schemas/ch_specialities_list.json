@@ -3,168 +3,196 @@
  "fields": [
   {
    "name": "trademark",
-   "description": "Trademark as listed",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "dosage_form_strength",
-   "description": "Dosage form and strength as published, in German abbreviations",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "substances",
-   "description": "Active substances as listed (Latin names), separated by semicolons",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "atc",
-   "description": "ATC code as listed",
    "type": "string",
    "constraints": {
-    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$"
+    "pattern": "[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?"
    },
-   "x_vocabulary": "ATC"
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "marketing_authorisation_holder",
-   "description": "Marketing authorisation holder (a company)",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "product_type",
-   "description": "Type code as published by the FOPH, for example O, G, BioS, R or K; blank when not given",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "it_code",
-   "description": "Therapeutic code of the Swiss Index Therapeuticus",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "(\\d{2}\\.)+"
+   },
+   "x_vocabulary": "Swiss Index Therapeuticus code",
+   "x_reviewed": true
   },
   {
    "name": "it_group",
-   "description": "Name of that therapeutic group, in German",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "cost_share_pct",
-   "description": "Patient cost share in percent, as published",
    "type": "integer",
    "constraints": {
     "required": true
-   }
+   },
+   "x_unit": "%",
+   "x_reviewed": true
   },
   {
    "name": "pack_size",
-   "description": "Pack size as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "gtin",
-   "description": "GTIN of the pack",
-   "type": "integer"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{13}"
+   },
+   "x_vocabulary": "GTIN",
+   "x_reviewed": true
   },
   {
    "name": "ex_factory_price_chf",
-   "description": "Ex-factory price in Swiss francs",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "CHF",
+   "x_reviewed": true
   },
   {
    "name": "retail_price_chf",
-   "description": "Public (retail) price in Swiss francs",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "CHF",
+   "x_reviewed": true
   },
   {
    "name": "supply_category",
-   "description": "Legal status of supply code as published (A, B, D and so on)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "list_type",
-   "description": "SL (Specialities List) or GGSL (list of congenital disorder medicines)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "limitation",
-   "description": "yes when the pack is reimbursed only under a limitation; the limitation text is on the FOPH site",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "first_listed",
-   "description": "Date first listed",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "valid_from",
-   "description": "Listing valid from",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "valid_to",
-   "description": "Listing valid to; blank when open-ended",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "last_price_change",
-   "description": "Date of the last price change",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "last_price_change_type",
-   "description": "Type code of the last price change, as published, in German abbreviations",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "marketing_authorisation_numbers",
-   "description": "Swissmedic authorisation numbers, separated by semicolons",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{5,8}(; \\d{5,8})*"
+   },
+   "x_vocabulary": "Swissmedic authorisation number",
+   "x_reviewed": true
   },
   {
    "name": "foph_dossier_number",
-   "description": "FOPH dossier number",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d+"
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
  "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "gtin",
+  "trademark",
+  "dosage_form_strength",
+  "pack_size"
+ ],
  "x_inference": {
   "records": 10333,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "cost_share_pct": [
-   "integers stored as text in JSON: check it is a quantity, not a code"
-  ],
-  "gtin": [
-   "integers stored as text in JSON: check it is a quantity, not a code"
-  ],
-  "ex_factory_price_chf": [
-   "numbers stored as text in JSON: check it is a quantity, not a code"
-  ],
-  "retail_price_chf": [
-   "numbers stored as text in JSON: check it is a quantity, not a code"
-  ],
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "gtin: the GTIN-13 of the pack is a code, so string with pattern ^\\d{13}$ (all 10,237 non-empty values match), not an integer",
+  "primary key: airmid_row_id; gtin is unique but empty on 96 packs, so it cannot be a primaryKey; gtin + trademark + dosage_form_strength + pack_size are unique together (x_natural_key)",
+  "cost_share_pct: a percentage (10 or 40 in the data), integer with x_unit %",
+  "ex_factory_price_chf, retail_price_chf: money in Swiss francs (x_currency CHF), minimum 0 holds for every value",
+  "marketing_authorisation_numbers, substances: '; '-joined text in the JSON copy too, so type string (the authorisation numbers carry a pattern for the joined form)",
+  "limitation: boolean with trueValues [\"yes\"] / falseValues [\"no\"]; the collector's _yes_no writes yes/no (4,255 yes, 6,078 no), exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are)."
+ ]
 }

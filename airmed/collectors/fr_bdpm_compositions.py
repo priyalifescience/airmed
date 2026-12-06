@@ -6,7 +6,8 @@ https://base-donnees-publique.medicaments.gouv.fr/telechargement. The compositio
 quantitative composition in active substances and therapeutic fractions (as in the Summary of Product
 Characteristics)" (format description v5): pharmaceutical element (e.g. "comprimé"), BDPM substance code,
 substance name, dosage, dosage reference (e.g. "un comprimé"), component nature (SA = active substance,
-ST = therapeutic fraction) and the number linking an active substance to its therapeutic fraction.
+FT = therapeutic fraction; the format description writes ST, the file holds FT) and the number linking an active
+substance to its therapeutic fraction.
 
 This is the substance table of the split BDPM (see fr_bdpm_medicines for the design): join on cis_code. The BDPM
 gives no ATC code here; substance names are kept exactly as published (French, upper case, e.g. "ANASTROZOLE"),

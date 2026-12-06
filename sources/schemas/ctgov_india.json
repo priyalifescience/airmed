@@ -3,69 +3,81 @@
  "fields": [
   {
    "name": "nct_id",
-   "description": "ClinicalTrials.gov identifier",
    "type": "string",
    "constraints": {
-    "pattern": "^NCT\\d{8}$",
-    "required": true
+    "required": true,
+    "pattern": "NCT\\d{8}"
    },
-   "x_vocabulary": "NCT ID"
+   "x_vocabulary": "NCT ID",
+   "x_reviewed": true
   },
   {
    "name": "title",
-   "description": "Brief study title",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "phases",
-   "description": "Trial phase(s); NA = not applicable",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_vocabulary": "ClinicalTrials.gov Phase enum",
+   "x_missing_meaning": {
+    "NA": "Not Applicable (ClinicalTrials.gov API v2 Phase enum value NA): a phase code, not missing data"
+   },
+   "x_reviewed": true
   },
   {
    "name": "overall_status",
-   "description": "Recruitment status as registered",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "ClinicalTrials.gov Status enum",
+   "x_missing_meaning": {
+    "UNKNOWN": "Unknown status (ClinicalTrials.gov API v2 Status enum value UNKNOWN): a status code, not missing data"
+   },
+   "x_reviewed": true
   },
   {
    "name": "lead_sponsor",
-   "description": "Lead sponsor organisation. Blank when ClinicalTrials.gov does not class it as industry, government or network AND the name does not read as an organisation (investigator-led studies often name a person; Airmid never publishes personal names). v1.7: when the name has a personal title or the responsible party is the sponsor-investigator, an organisation word must start a word (so a first name such as Fabio no longer counts as 'bio').",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "conditions",
-   "description": "Conditions studied",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "start_date",
-   "description": "Study start date (YYYY-MM or YYYY-MM-DD) as registered",
    "type": "string",
    "constraints": {
-    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
-   }
+    "pattern": "\\d{4}(-\\d{2}(-\\d{2})?)?"
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_update",
-   "description": "Date the record was last updated on ClinicalTrials.gov",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "countries",
-   "description": "Every country with at least one study site, as named by ClinicalTrials.gov (always includes India); one entry means a national study",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -78,12 +90,9 @@
   "records": 6714,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "conditions": [
-   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
-  ],
-  "start_date": [
-   "partial dates (YYYY / YYYY-MM / YYYY-MM-DD) in one column: string + pattern"
-  ]
- }
+ "x_decisions": [
+  "conditions: 61 condition names contain ';' themselves (e.g. 'Muscle Spasm; Back Pain'), so the '; '-joined CSV cell cannot be split safely: type string; the JSON copy (a list) is authoritative.",
+  "start_date: partial dates as registered (YYYY-MM or YYYY-MM-DD; no bare years at present): string + the spec section 3 partial-date pattern, not date. The start_date_precision column (spec section 3) is a phase B item.",
+  "phases NA and overall_status UNKNOWN are ClinicalTrials.gov enum values (labels from https://clinicaltrials.gov/api/v2/studies/enums: 'Not Applicable', 'Unknown status'), declared in x_missing_meaning, not missing values."
+ ]
 }

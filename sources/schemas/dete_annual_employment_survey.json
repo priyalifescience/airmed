@@ -1,0 +1,100 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "table",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "table_title",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "ownership",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "employment_type",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "breakdown",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "category",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "category_level",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "year",
+   "type": "year",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "jobs",
+   "type": "integer",
+   "constraints": {
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "table",
+  "employment_type",
+  "category",
+  "category_level",
+  "year"
+ ],
+ "x_inference": {
+  "records": 4320,
+  "inferred_on": "2026-12-06"
+ },
+ "x_decisions": [
+  "Held source (status pending): schema written from the held copy collected 2026-10-20 (~/airmid/held, 4,320 rows, header equal to FIELDS), as ADS-1 section 12 phase A asks for pending sources; check it again on approval.",
+  "Primary key: table + employment_type + category + category_level + year, unique and never empty in all 4,320 rows. ownership and breakdown follow from the table code (field_docs), so they are left out; category_level is needed because the 'Dublin' region and the Dublin sub-region share a name (field_docs). table + category + category_level + year alone repeats 540 times (the three employment types).",
+  "year: type year (survey years 2016-2025, all YYYY).",
+  "jobs: a count of jobs, integer with x_unit {count}; minimum 0 holds (0 to 554,608).",
+  "category holds sectors, regions and counties, not organisations: no x_entity."
+ ]
+}

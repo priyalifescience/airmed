@@ -3,99 +3,133 @@
  "fields": [
   {
    "name": "licence_no",
-   "description": "HSA product licence number (for example SIN14376P)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "SIN\\d{5}[A-Z]"
+   },
+   "x_vocabulary": "HSA product licence number",
+   "x_reviewed": true
   },
   {
    "name": "product_name",
-   "description": "Product name, as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "licence_holder",
-   "description": "Product licence holder in Singapore (a company)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "approval_date",
-   "description": "Approval date, YYYY-MM-DD (published as D/M/YYYY)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "forensic_classification",
-   "description": "Forensic classification: Prescription Only, Pharmacy Only, General Sale List",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "WHO ATC code, as published by HSA",
    "type": "string",
-   "x_vocabulary": "ATC"
+   "missingValues": [
+    "",
+    "-",
+    "N.A",
+    "NA",
+    "NIL",
+    "Not availabl",
+    "PENDING",
+    "Pending",
+    "pending"
+   ],
+   "x_vocabulary": "ATC",
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "dosage_form",
-   "description": "Dosage form",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "route",
-   "description": "Route of administration",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "manufacturers",
-   "description": "Manufacturer(s), as published (split on '&&')",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "manufacturer_countries",
-   "description": "Country of manufacture for the manufacturer(s), as published (split on '&&'); usually one per manufacturer in the same order, but HSA does not always list the same number of each",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "made_in_ireland",
-   "description": "yes when IRELAND is one of the countries of manufacture",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "active_ingredients",
-   "description": "Active ingredient(s), as published (split on '&&')",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "strengths",
-   "description": "Strength of each active ingredient, in the same order (split on '&&')",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -108,12 +142,14 @@
   "records": 5511,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "atc_code": [
-   "ATC: 112 of 5483 values do not match the pattern, e.g. ['-', 'A014AA01', 'A01AD02&&R02AA03&&R02AD02', 'A02B C01', 'A04A A02']; no pattern set"
-  ],
-  "strengths": [
-   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
-  ]
- }
+ "x_decisions": [
+  "Primary key licence_no (HSA product licence number, unique and never empty; the collector refuses repeats).",
+  "licence_no: pattern ^SIN\\d{5}[A-Z]$ (5,509 numbers end in P, 2 in C).",
+  "atc_code legacy placeholders: 'Pending' (35 rows), 'pending' (6), 'NA' (4), '-' (4), 'NIL' (2), 'PENDING' (2), 'N.A' (2), 'Not availabl' (1).",
+  "atc_code: no pattern: 56 other published values (40 distinct) do not match the ATC pattern: codes with spaces ('H01C B03', 'N07B A01', 'C07 FB 07'), several codes joined with '&&' ('C01BB01&&N01BB02', 'L01XE29&&NA', 'N04BB01&&Pending'), letter O for zero ('BO1AC04', 'LO4AA06', 'RO5CB01'), hyphens ('B01AC-04', 'J05A-E010'), Greek capitals ('Η02ΑΒ04', 4 rows), a leading U+200E mark, and 'A014AA01', 'JA5AR10', 'L01XE8'.",
+  "strengths: string, not list: 10 JSON list items contain ';' themselves (e.g. '1 μg PS1; 1.11-1.67 μg PD/dose'); the JSON copy is authoritative.",
+  "route: several routes joined with '&&' as published (not split by the collector), string.",
+  "manufacturers: x_entity organisation (a list); some items carry a note as published, e.g. 'Siegfried Hameln GmbH (Solvent only)'.",
+  "made_in_ireland: boolean with trueValues [\"yes\"] / falseValues [\"no\"], exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are)."
+ ]
 }

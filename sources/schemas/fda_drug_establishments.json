@@ -3,85 +3,102 @@
  "fields": [
   {
    "name": "fei_number",
-   "description": "FDA Establishment Identifier (FEI) as published; links to FDA inspections, Form 483s and warning letters. Empty where FDA prints none",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{7,10}"
+   },
+   "x_vocabulary": "FDA FEI",
+   "x_reviewed": true
   },
   {
    "name": "duns_number",
-   "description": "Dun & Bradstreet DUNS number of the establishment as published",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{9}"
+   },
+   "x_vocabulary": "DUNS",
+   "x_reviewed": true
   },
   {
    "name": "firm_name",
-   "description": "Establishment (site) firm name as published; empty when withheld (see name_status)",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "site_location",
-   "description": "Establishment street location as published by FDA, ending with the country and its ISO 3166 alpha-3 code; empty when the firm name is withheld",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "country_code",
-   "description": "ISO 3166-1 alpha-3 code from the end of the FDA address (e.g. IRL); US territories carry USA",
    "type": "string",
-   "x_vocabulary": "ISO 3166-1 alpha-2",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z]{3}"
+   },
+   "x_vocabulary": "ISO 3166-1 alpha-3",
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Country as FDA writes it (e.g. 'Ireland', 'Korea, South', 'Puerto Rico')",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "registration_expiry",
-   "description": "Date the current registration expires (YYYY-MM-DD); registrations are renewed every year",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "operations",
-   "description": "Business operations the establishment is registered for, '; '-separated as published (e.g. ANALYSIS; API MANUFACTURE; LABEL; MANUFACTURE; PACK; STERILIZE)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "registrant_name",
-   "description": "Firm that holds the registration (often the parent or US owner); empty when withheld",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "registrant_duns",
-   "description": "DUNS number of the registrant",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{9}"
+   },
+   "x_vocabulary": "DUNS",
+   "x_reviewed": true
   },
   {
    "name": "excluded",
-   "description": "FDA EXCLUSION_FLAG as published (Y/N)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "Y"
+   ],
+   "falseValues": [
+    "N"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "name_status",
-   "description": "Empty, or which name was withheld because it may be a person",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -94,9 +111,11 @@
   "records": 10485,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "country_code": [
-   "ISO 3166-1 alpha-2: 10485 of 10485 values do not match the pattern, e.g. ['ABW', 'ARE', 'ARG', 'ARM', 'AUS']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "country_code holds ISO 3166-1 alpha-3 codes (pattern ^[A-Z]{3}$, 100%), not alpha-2 as first proposed; US territories (Puerto Rico, Guam) carry USA as FDA prints it.",
+  "primaryKey duns_number: unique and non-empty in every row. fei_number is not unique (one FEI can have several DUNS) and is empty in 204 rows.",
+  "DUNS numbers are published by FDA in this file (not enriched from D&B): 9-digit strings, leading zeros kept.",
+  "operations: '; '-separated as published and a string in the JSON copy: kept string.",
+  "excluded: FDA EXCLUSION_FLAG, boolean with the published text Y/N as trueValues/falseValues (only N today)."
+ ]
 }

@@ -3,93 +3,98 @@
  "fields": [
   {
    "name": "atc_code",
-   "description": "ATC level 5 code of the critical active substance (WHO Anatomical Therapeutic Chemical classification)",
    "type": "string",
    "constraints": {
-    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$",
-    "required": true
+    "required": true,
+    "pattern": "[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?"
    },
-   "x_vocabulary": "ATC"
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "substance",
-   "description": "ATC description: the active substance or combination as EMA lists it (case as published)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "route_of_administration",
-   "description": "Route(s) of administration covered by the listing, comma-separated as published (EDQM standard terms)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "EDQM Standard Terms",
+   "x_reviewed": true
   },
   {
    "name": "inclusion_date",
-   "description": "Date the substance was added to the Union list",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "atc_anatomical_group",
-   "description": "ATC level 1 anatomical main group letter (first character of atc_code)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z]"
+   },
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_area",
-   "description": "Name of the ATC anatomical main group heading the substance sits under in the list (e.g. 'Antiinfectives for systemic use')",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "atc_subgroup",
-   "description": "ATC pharmacological subgroup heading (level 3 code, e.g. A02B) the substance sits under in the list",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z]\\d{2}[A-Z]"
+   },
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "atc_subgroup_name",
-   "description": "Name of that ATC subgroup heading",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "list_version",
-   "description": "Version and revision of the Union list stated in the workbook title, e.g. '2.1 (revision 2)'",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "list_date",
-   "description": "Date stated on the workbook cover (date of this version / revision)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "document_reference",
-   "description": "EMA document reference of the list, e.g. EMA/229885/2026",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -101,5 +106,10 @@
  "x_inference": {
   "records": 299,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "atc_anatomical_group and atc_subgroup are ATC level 1 and level 3 codes: patterns ^[A-Z]$ and ^[A-Z]\\d{2}[A-Z]$ (100% match).",
+  "route_of_administration: comma-separated EDQM terms as published (a string in the JSON copy): string.",
+  "list_version is a version label such as '2.1 (revision 2)': string."
+ ]
 }

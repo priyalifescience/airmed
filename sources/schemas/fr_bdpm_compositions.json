@@ -3,93 +3,105 @@
  "fields": [
   {
    "name": "cis_code",
-   "description": "Code CIS of the medicine; joins fr_bdpm_medicines",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{8}"
+   },
+   "x_vocabulary": "BDPM CIS code",
+   "x_reviewed": true
   },
   {
    "name": "medicine_name",
-   "description": "Dénomination du médicament, copied from CIS_bdpm.txt for convenience (empty if the CIS is not in the specialities file)",
    "type": "string",
-   "constraints": {
-    "required": true
-   }
+   "x_reviewed": true
   },
   {
    "name": "pharmaceutical_element",
-   "description": "Désignation de l'élément pharmaceutique as published (e.g. comprimé, solution)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "substance_code",
-   "description": "Code de la substance (BDPM substance code, e.g. 42215)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{5}"
+   },
+   "x_vocabulary": "BDPM substance code",
+   "x_reviewed": true
   },
   {
    "name": "substance",
-   "description": "Dénomination de la substance as published (French, e.g. ANASTROZOLE); the BDPM gives no ATC code in this file",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "dosage",
-   "description": "Dosage de la substance as published (e.g. 1,00 mg; text, French decimal comma kept)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "dosage_reference",
-   "description": "Référence de ce dosage as published (e.g. un comprimé)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "component_nature",
-   "description": "Nature du composant: SA = substance active, ST = fraction thérapeutique",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "substance_fraction_link",
-   "description": "Numéro de liaison SA/ST linking an active substance to its therapeutic fraction, as published",
-   "type": "integer",
+   "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d+"
+   },
+   "x_reviewed": true
   },
   {
    "name": "source_updated",
-   "description": "Update date (YYYY-MM-DD) of the BDPM file this row comes from, as shown on the download page (\"Date de mise à jour\"); kept because the BDPM licence requires the update date to be cited",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
  "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "cis_code",
+  "pharmaceutical_element",
+  "substance_code",
+  "substance_fraction_link"
+ ],
+ "x_row_id_exclude": [
+  "source_updated"
+ ],
  "x_inference": {
   "records": 32297,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "substance_fraction_link": [
-   "integers stored as text in JSON: check it is a quantity, not a code"
-  ],
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "Key: airmid_row_id. CIS_COMPO_bdpm.txt carries no row identifier. cis_code + pharmaceutical_element + substance_code + substance_fraction_link is unique in all 32,297 rows (no exact duplicate rows) but includes the free-text element designation, so it is x_natural_key, not primaryKey.",
+  "substance_fraction_link: the numéro de liaison that pairs an active substance (SA) with its therapeutic fraction, an identifier, not a quantity: string with pattern ^\\d+$ (1 to 3 digits today); the JSON copy holds text.",
+  "component_nature: the published codes are SA (26,782 rows) and FT (5,515 rows); field_docs call the second code ST. Kept as published; the field_docs wording is for the registry to correct.",
+  "substance_code keeps leading zeros (02064): string, pattern ^\\d{5}$. cis_code: 8 digits.",
+  "medicine_name: not required although never empty today: field_docs say it is empty when the CIS is not in the specialities file.",
+  "dosage and dosage_reference: empty together in 2,843 rows. dosage keeps the French decimal comma and homeopathic ranges ('2CH à 30CH et 4DH à 60DH'), so string.",
+  "airmid_row_id leaves out source_updated (x_row_id_exclude): file-level date of the source file (field_docs), 2026-11-20 on all 32,297 rows in the 1.8.1 data, so the id no longer changes for every row each time the source republishes. Distinct rows with and without it: 32,297, so no new id repeats."
+ ]
 }

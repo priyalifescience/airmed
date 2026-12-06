@@ -3,121 +3,138 @@
  "fields": [
   {
    "name": "case_number",
-   "description": "Commission case number, e.g. M.11383",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "M\\.\\d+(\\.AP)?"
+   },
+   "x_vocabulary": "EC competition case number",
+   "x_reviewed": true
   },
   {
    "name": "title",
-   "description": "Case title as published (the undertakings concerned, e.g. 'COOPER / VIATRIS (EUROPEAN OTC BUSINESS)'); empty when withheld",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "title_withheld",
-   "description": "yes when Airmid blanked the title because it may name a natural person (honorific such as Mr, Dr); else no",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "nace_codes",
-   "description": "NACE codes the Commission assigned to the case (e.g. C.21.20)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_vocabulary": "NACE (sector codes as assigned by the Commission)",
+   "x_reviewed": true
   },
   {
    "name": "nace_labels",
-   "description": "Labels of those NACE codes, from the Commission's reference data",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "case_type",
-   "description": "Merger, Additional Procedure (e.g. Art. 14 fines, interim measures) or other type, as labelled by the Commission",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "regulation",
-   "description": "Merger regulation the case falls under: Council Regulation (EC) No 139/2004 or Council Regulation (EEC) No 4064/89",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "procedure",
-   "description": "Normal, Simplified or Super-simplified procedure",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "notification_date",
-   "description": "Date the concentration was notified (Brussels date, YYYY-MM-DD); empty if not notified",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "initiation_date",
-   "description": "Date the case was opened (pre-notification contact or referral), as given",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "deadline_date",
-   "description": "Legal deadline as given by the Commission (for a closed case, the last deadline that applied); empty when none",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "last_decision_date",
-   "description": "Date of the latest decision in the case",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "decision_count",
-   "description": "Number of decisions published for the case",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "decision_dates",
-   "description": "Adoption date of each decision, oldest first",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "date"
+   "itemType": "date",
+   "x_reviewed": true
   },
   {
    "name": "decision_types",
-   "description": "Type of each decision, same order (e.g. 'Art. 6(1)(b)' clearance, 'Art. 6(1)(b) with conditions & obligations', 'Art. 8(2) with conditions & obligations', 'Withdrawn')",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "oj_publication_dates",
-   "description": "Dates of Official Journal publications for the case",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "date"
+   "itemType": "date",
+   "x_reviewed": true
   },
   {
    "name": "case_url",
-   "description": "Case page on competition-cases.ec.europa.eu",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -130,9 +147,12 @@
   "records": 287,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "nace_labels": [
-   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
-  ]
- }
+ "x_decisions": [
+  "nace_labels: a list in the JSON copy, but 2 labels contain ';' themselves ('Tanning and dressing of leather; dressing and dyeing of fur', 'Waste collection, treatment and disposal activities; materials recovery'), so the '; '-joined CSV cell cannot be split safely: type string; the JSON copy is authoritative.",
+  "case_number: M.<digits>, with the suffix .AP on the 6 Additional Procedure cases (e.g. M.10939.AP): pattern ^M\\.\\d+(\\.AP)?$, 100% match. Primary key: case_number, unique and never empty (287 rows).",
+  "nace_codes: section letter plus dotted code as the Commission writes it (e.g. C.21.20, G.46.46), from the two NACE code sets the Commission uses (collector docstring); no pattern, because Table Schema has no pattern constraint for list fields.",
+  "title: names the undertakings concerned joined with ' / ', sometimes with a business description in brackets (e.g. 'COOPER / VIATRIS (EUROPEAN OTC BUSINESS)'); it is a case title, not one organisation name, so no x_entity (an org_group lookup would first need the parts split).",
+  "title_withheld: boolean with trueValues [\"yes\"] / falseValues [\"no\"], exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are).",
+  "decision_count: 0 for 2 open cases (M.12686, M.12470) with no decision yet, whose decision_dates and decision_types are empty; minimum 0 holds."
+ ]
 }

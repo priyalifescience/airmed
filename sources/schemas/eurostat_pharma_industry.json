@@ -3,67 +3,68 @@
  "fields": [
   {
    "name": "dataset",
-   "description": "Eurostat table: sbs_na_ind_r2 = structural business statistics 2005-2020; sbs_sc_ovw = enterprise statistics from 2021 (size class Total; break in series in 2021, do not join to the older table); sts_inpr_a = annual industrial production index",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "country_code",
-   "description": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EA19/EA20/EA21 = aggregates)",
    "type": "string",
-   "x_vocabulary": "ISO 3166-1 alpha-2",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "([A-Z]{2}|E[AU]\\d{2}(_\\d{4})?)"
+   },
+   "x_vocabulary": "Eurostat geo",
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Country or aggregate as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "indicator_code",
-   "description": "Eurostat indicator code (indic_sb / indic_sbs); for the production index PRD_<adjustment>_<unit>, e.g. PRD_CA_I21",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "indicator",
-   "description": "Indicator as labelled by Eurostat (unit suffix moved to 'unit')",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit",
-   "description": "Unit as stated by Eurostat (e.g. number, million euro, percentage, Index 2021=100); empty when the label states none",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Reference year",
    "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "value",
-   "description": "Value as published; empty when Eurostat publishes no value (see flags)",
-   "type": "number"
+   "type": "number",
+   "x_reviewed": true
   },
   {
    "name": "flags",
-   "description": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -79,9 +80,8 @@
   "records": 32436,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "country_code": [
-   "ISO 3166-1 alpha-2: 1274 of 32436 values do not match the pattern, e.g. ['EA19', 'EA20', 'EA21', 'EU27_2007', 'EU27_2020']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "country_code: Eurostat geo codes, not ISO 3166-1 alpha-2 (EL = Greece; aggregates EU27_2020, EU27_2007, EU28, EA19, EA20, EA21 in 1,274 rows): x_vocabulary Eurostat geo and the pattern ^([A-Z]{2}|E[AU]\\d{2}(_\\d{4})?)$ used in every Eurostat table (100% match; the collector keeps only listed countries and codes starting EU or EA)",
+  "value: the unit differs by row (number, thousand or million euro, percentage, index) and is given in the unit column, so there is no single x_unit or x_currency"
+ ]
 }

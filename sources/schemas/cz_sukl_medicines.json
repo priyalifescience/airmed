@@ -3,113 +3,137 @@
  "fields": [
   {
    "name": "sukl_code",
-   "description": "SUKL code of the product variant",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{7}"
+   },
+   "x_vocabulary": "SUKL code",
+   "x_reviewed": true
   },
   {
    "name": "name",
-   "description": "Product name",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "strength",
-   "description": "Strength as published",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "form",
-   "description": "Pharmaceutical form in English, from SUKL's table (SUKL's abbreviation if it has no English name)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "pack",
-   "description": "Pack size",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "route",
-   "description": "Route of administration in English, from SUKL's table (SUKL's abbreviation if it has no English name)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "marketing_authorisation_holder",
-   "description": "Marketing authorisation holder and its town, from SUKL's table",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "holder_country",
-   "description": "Holder's country, SUKL code (IRL = Ireland, CZ = Czech Republic, D = Germany)",
-   "type": "string"
+   "type": "string",
+   "x_vocabulary": "SUKL country code",
+   "x_reviewed": true
   },
   {
    "name": "registration_status_code",
-   "description": "SUKL registration status code (R = registered medicine; the other codes are explained in table dlp_stavyreg of the DLP file)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "SUKL registration status code (dlp_stavyreg)",
+   "x_reviewed": true
   },
   {
    "name": "registration_number",
-   "description": "Registration number",
-   "type": "string"
+   "type": "string",
+   "x_vocabulary": "SUKL registration number",
+   "x_reviewed": true
   },
   {
    "name": "procedure",
-   "description": "Procedure: EUR centralised, ORP orphan, CMS or RMS mutual recognition or decentralised, NAR national, SOU parallel import, SDI parallel distribution",
-   "type": "string"
+   "type": "string",
+   "x_vocabulary": "SUKL registration procedure code",
+   "x_reviewed": true
   },
   {
    "name": "atc",
-   "description": "ATC code",
    "type": "string",
    "constraints": {
-    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$",
+    "pattern": "[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?",
     "required": true
    },
-   "x_vocabulary": "ATC"
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "substances",
-   "description": "Active substances in English where SUKL gives it, separated by semicolons",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "dispensing_code",
-   "description": "Dispensing class code, as published (R = prescription and so on)",
-   "type": "string"
+   "type": "string",
+   "x_vocabulary": "SUKL dispensing code",
+   "x_reviewed": true
   },
   {
    "name": "supplied_last_6_months",
-   "description": "yes when the product was supplied to pharmacies and health facilities in the last six months",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "product_type",
-   "description": "Product type code, as published (CH chemical, BT biotechnology and so on)",
-   "type": "string"
+   "type": "string",
+   "x_vocabulary": "SUKL product type code",
+   "x_reviewed": true
   },
   {
    "name": "valid_until",
-   "description": "Registration valid until, if limited",
-   "type": "integer"
+   "type": "string",
+   "constraints": {
+    "pattern": "(0[1-9]|[12]\\d|3[01])(0[1-9]|1[0-2])\\d{2}"
+   },
+   "x_reviewed": true
   },
   {
    "name": "unlimited_validity",
-   "description": "yes when the registration has unlimited validity",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -122,9 +146,12 @@
   "records": 69904,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "valid_until": [
-   "integers stored as text in JSON: check it is a quantity, not a code"
-  ]
- }
+ "x_decisions": [
+  "Key: sukl_code (SUKL's own code, 7 digits with leading zeros, unique).",
+  "valid_until: string, not integer. The file holds DDMMYY today (e.g. 310327 = 31 March 2027; all 55 distinct values parse as DDMMYY dates), not YYYY-MM-DD: SUKL's V_PLATDO arrives as DDMMYY, while the collector's _date() converts only d.m.yyyy. Pattern = DDMMYY. OPEN, phase B (spec section 11 names cz_sukl): the collector converts DDMMYY to YYYY-MM-DD and says so in the modification note; the type then becomes date, and G7 must treat that release's change as an intended conversion.",
+  "substances is one '; '-joined string in both the CSV and the JSON copy (not a JSON list): string.",
+  "holder_country is SUKL's own country code (IRL, D, CZ, SLO...), not ISO 3166-1: no ISO vocabulary.",
+  "supplied_last_6_months, unlimited_validity: boolean with trueValues [\"yes\"] / falseValues [\"no\"], exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are).",
+  "registration_number, strength and pack have several formats (29/689/08-C, EU/1/..; 30, 10X300ML): string, no pattern."
+ ]
 }

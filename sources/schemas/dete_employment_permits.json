@@ -1,0 +1,240 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "year",
+   "type": "year",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "table",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "employer",
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
+  },
+  {
+   "name": "employers_withheld",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "sector",
+   "type": "string",
+   "x_reviewed": true
+  },
+  {
+   "name": "county",
+   "type": "string",
+   "x_reviewed": true
+  },
+  {
+   "name": "latest_month",
+   "type": "integer",
+   "constraints": {
+    "minimum": 1,
+    "maximum": 12
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_total",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_jan",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_feb",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_mar",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_apr",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_may",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_jun",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_jul",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_aug",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_sep",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_oct",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_nov",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "issued_dec",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "new",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "renewal",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "refused",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "withdrawn",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
+  },
+  {
+   "name": "totals_basis",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "source_file",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 57755,
+  "inferred_on": "2026-12-06"
+ },
+ "x_decisions": [
+  "Held source (status pending): schema written from the held copy collected 2026-10-20 (~/airmid/held, 57,755 rows, header equal to FIELDS), as ADS-1 section 12 phase A asks for pending sources; check it again on approval.",
+  "Key: airmid_row_id. No exact duplicate rows (withheld employer names are merged into one row per workbook, collector docstring), but year + table + employer + sector + county repeats 10 times (adding source_file too), where a workbook lists the same employer name twice; no natural key.",
+  "year: the workbook's calendar year, type year (2010-2026, all YYYY); the JSON copy holds it as an integer.",
+  "latest_month: a month number (1-12, field_docs; 9 or 12 today, empty for annual-only workbooks), integer with minimum 1 and maximum 12, no x_unit (not a quantity).",
+  "employers_withheld, issued_total, issued_jan ... issued_dec, new, renewal, refused, withdrawn: counts, integer with x_unit {count} and minimum 0 (all values 0 or more today). Empty = not published (field_docs); the JSON copy holds \"\" for those, not null.",
+  "employer: x_entity organisation (names are kept only with a company or public-body marker; the rest are withheld, collector docstring)."
+ ]
+}

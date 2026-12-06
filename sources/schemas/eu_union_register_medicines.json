@@ -3,145 +3,170 @@
  "fields": [
   {
    "name": "register_id",
-   "description": "Union Register entry id from the register URI (h = centrally authorised human medicine, ho = nationally authorised human medicine, v / vo = veterinary, o = orphan designation)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "(h|ho|v|vo|o)\\d+"
+   },
+   "x_vocabulary": "Union Register entry id",
+   "x_reviewed": true
   },
   {
    "name": "register_url",
-   "description": "URL of the entry in the Union Register",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "product_type",
-   "description": "Human, Veterinary or Orphan designation",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "category",
-   "description": "Centrally authorised or Nationally authorised",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Status as published (Active, Withdrawn, Refused, Expired / Sunset clause, Not renewed, Revoked, Suspended, Annulled)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "eu_number",
-   "description": "EU number (EU/1/... human, EU/2/... veterinary, EU/3/... orphan designation); empty for most nationally authorised entries",
    "type": "string",
-   "x_vocabulary": "EU product number"
+   "constraints": {
+    "pattern": "EU/[1-3]/\\d{2}/\\d{3,4}(/\\d{3,4})?"
+   },
+   "x_vocabulary": "EU product number",
+   "x_reviewed": true
   },
   {
    "name": "name",
-   "description": "Product or designation name (English); orphan designations are named by their EU number",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "other_names",
-   "description": "Other (duplicate or national) product names, '; '-separated",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "active_substance",
-   "description": "Active substance(s) as published (English)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "indication",
-   "description": "Indication or orphan condition as published (English)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "atc_codes",
-   "description": "ATC code(s) as published in the register, '; '-separated",
    "type": "string",
-   "x_vocabulary": "ATC"
+   "constraints": {
+    "pattern": "(Pending|Not applicable|Q?[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?(; Q?[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?)*)"
+   },
+   "x_vocabulary": "ATC",
+   "x_missing_meaning": {
+    "Pending": "Published by the Union Register in place of an ATC code: code pending",
+    "Not applicable": "Published by the Union Register in place of an ATC code: not applicable"
+   },
+   "x_reviewed": true
   },
   {
    "name": "orphan_designation_ids",
-   "description": "Register ids of the orphan designations linked to a medicine, '; '-separated",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "o\\d+(; o\\d+)*"
+   },
+   "x_vocabulary": "Union Register entry id",
+   "x_reviewed": true
   },
   {
    "name": "holder_id",
-   "description": "Union Register id of the marketing-authorisation holder or sponsor (mh...); empty when withheld",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "mh\\d+"
+   },
+   "x_vocabulary": "Union Register holder id",
+   "x_reviewed": true
   },
   {
    "name": "holder_name",
-   "description": "Marketing-authorisation holder or orphan sponsor as published; empty when withheld",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "holder_location",
-   "description": "Holder's address as published in the register; empty when withheld",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "holder_country_code",
-   "description": "ISO 3166-1 alpha-2 code of the country at the end of the holder's address (Airmid mapping; e.g. IE)",
    "type": "string",
    "constraints": {
-    "pattern": "^[A-Z]{2}$"
+    "pattern": "[A-Z]{2}"
    },
-   "x_vocabulary": "ISO 3166-1 alpha-2"
+   "x_vocabulary": "ISO 3166-1 alpha-2",
+   "x_reviewed": true
   },
   {
    "name": "authorisation_date",
-   "description": "Date of first authorisation or designation (YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "last_decision_date",
-   "description": "Date of the latest Commission decision on the entry (YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "total_procedures",
-   "description": "Number of procedures recorded for the entry",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "total_decisions",
-   "description": "Number of Commission decisions recorded for the entry",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "ema_url",
-   "description": "Link to the EMA page, where the register gives one",
    "type": "string",
-   "format": "uri"
+   "format": "uri",
+   "x_reviewed": true
   },
   {
    "name": "name_status",
-   "description": "Empty, or 'withheld: holder name may be a person'",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -154,18 +179,10 @@
   "records": 6514,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "eu_number": [
-   "EU product number: 3312 of 5715 values do not match the pattern, e.g. ['EU/3/00/001', 'EU/3/00/002', 'EU/3/00/003', 'EU/3/00/004', 'EU/3/00/005']; no pattern set"
-  ],
-  "atc_codes": [
-   "ATC: 465 of 2817 values do not match the pattern, e.g. ['J02AB02; H02CA03', 'N06AB03; N06AB04; N06AB05; N06AB06; N06AX11; N06AX16; N06AX17; N06AX18; N06BA09; N06AB08', 'Not applicable', 'Pending', 'QA02BC01']; no pattern set"
-  ],
-  "total_procedures": [
-   "integers stored as text in JSON: check it is a quantity, not a code"
-  ],
-  "total_decisions": [
-   "integers stored as text in JSON: check it is a quantity, not a code"
-  ]
- }
+ "x_decisions": [
+  "eu_number: the spec pattern allows EU/1 and EU/2 only; orphan designations are numbered EU/3/..., so the pattern is widened to EU/[1-3] (5,715 of 5,715 values match).",
+  "atc_codes: '; '-joined codes in one JSON string, so string (not list); veterinary entries use ATCvet codes (Q prefix). 'Pending' (30 rows) and 'Not applicable' (3 rows) are published in place of a code: kept, listed in the pattern and in x_missing_meaning.",
+  "other_names, orphan_designation_ids: '; '-joined in one JSON string, so string (not list).",
+  "total_procedures, total_decisions: counts (integer, {count}); the JSON copy holds them as strings. total_decisions is 0 for 19 entries."
+ ]
 }

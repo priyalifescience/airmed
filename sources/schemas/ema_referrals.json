@@ -3,115 +3,122 @@
  "fields": [
   {
    "name": "reference_number",
-   "description": "EMA referral reference number",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "EMA referral reference number",
+   "x_reviewed": true
   },
   {
    "name": "referral_name",
-   "description": "Referral name (medicine or class concerned)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "inn",
-   "description": "International non-proprietary name(s) or common name",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "referral_type",
-   "description": "Legal basis of the referral (e.g. Article 31, Article 20, Article 107i)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "safety_referral",
-   "description": "yes if EMA classes it as a safety referral",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Current status of the procedure",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "authorisation_model",
-   "description": "Whether the medicines concerned are centrally and/or nationally authorised",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_class",
-   "description": "Class of medicines concerned, where given",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "prac_recommendation",
-   "description": "PRAC recommendation (e.g. risk minimisation measures, variation, suspension, revocation)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "centrally_authorised_medicines",
-   "description": "Centrally authorised medicines concerned",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "procedure_start_date",
-   "description": "Date the procedure started",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "prac_recommendation_date",
-   "description": "Date of the PRAC recommendation",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "cmdh_position_date",
-   "description": "Date of the CMDh position",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "chmp_opinion_date",
-   "description": "Date of the CHMP opinion",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "ec_decision_date",
-   "description": "Date of the European Commission decision (the procedure's end for most referrals)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "EMA referral page",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "first_published",
-   "description": "First published by EMA",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Last updated by EMA",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -123,5 +130,10 @@
  "x_inference": {
   "records": 462,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Key: url. reference_number is EMA's own number but repeats on 5 pairs of different referrals (e.g. CHMP/289490/05 = Calcium Sandoz and Lopid; EMEA/H/A-107 = lumiracoxib and iodocasein/thiamine), so it cannot be the key; url is unique and never empty.",
+  "inn and centrally_authorised_medicines are ';'-joined strings as EMA publishes them (no space after ';'), also strings in the JSON copy: string, not list.",
+  "safety_referral: boolean with trueValues [\"yes\"] / falseValues [\"no\"], exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are)."
+ ]
 }

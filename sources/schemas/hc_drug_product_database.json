@@ -3,150 +3,170 @@
  "fields": [
   {
    "name": "din",
-   "description": "Drug Identification Number (8 digits). A DIN can recur on more than one cancelled product, so din + drug_code identify a row",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "pattern": "\\d{8}"
+   },
+   "missingValues": [
+    "",
+    "Not Applicable/non applicable"
+   ],
+   "x_vocabulary": "Health Canada DIN",
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "drug_code",
-   "description": "DPD internal product code (DRUG_CODE), unique per row",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[1-9]\\d*"
+   },
+   "x_vocabulary": "Health Canada DPD drug code",
+   "x_reviewed": true
   },
   {
    "name": "brand_name",
-   "description": "Brand name as recorded by Health Canada",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "descriptor",
-   "description": "Descriptor that distinguishes products sharing a brand name (e.g. VIAL, CARTRIDGE)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "company",
-   "description": "DIN owner company (organisation name only; no address)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "class",
-   "description": "Human or Radiopharmaceutical (Veterinary and Disinfectant products are excluded)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "ingredients",
-   "description": "Active ingredients with strength, e.g. 'SOMATROPIN 5 MG / 1.5 ML' (strength, unit, and per-dosage value/unit where given), alphabetical",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "number_of_ingredients",
-   "description": "Number of active ingredients (NUMBER_OF_AIS)",
-   "type": "string",
+   "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "atc_codes",
-   "description": "WHO ATC code(s) assigned by Health Canada; empty for some older or unclassified products",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "atc_names",
-   "description": "ATC description for each code in atc_codes, same order",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "schedules",
-   "description": "Schedule(s): PRESCRIPTION, NON-PRESCRIPTION DRUGS, ETHICAL, SCHEDULE C, SCHEDULE D, CDSA narcotic/controlled/targeted classes, HOMEOPATHIC, etc.",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Current status: MARKETED, APPROVED (authorised, not yet marketed), DORMANT, CANCELLED POST MARKET, CANCELLED PRE MARKET, CANCELLED (UNRETURNED ANNUAL), CANCELLED (SAFETY ISSUE), AUTHORIZATION BY INTERIM ORDER REVOKED/EXPIRED",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "status_date",
-   "description": "Date of the current status, YYYY-MM-DD",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "first_marketed_date",
-   "description": "Earliest MARKETED date in the product's status history, YYYY-MM-DD; empty if never marketed",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "routes",
-   "description": "Route(s) of administration",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "dosage_forms",
-   "description": "Pharmaceutical form(s)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "biosimilar",
-   "description": "yes if Health Canada lists the product as a biosimilar",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "yes"
+   },
+   "x_reviewed": true
   },
   {
    "name": "pediatric",
-   "description": "yes if the DPD pediatric flag is set",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "yes"
+   },
+   "x_reviewed": true
   },
   {
    "name": "product_categorization",
-   "description": "Labelling-standard / Category IV monograph category where applicable (e.g. 'LS - COUGH AND COLD'), else empty",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "ai_group_no",
-   "description": "Active ingredient group number: products with the same active ingredient(s) and strength share it",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{10}"
+   },
+   "x_vocabulary": "Health Canada AI group number",
+   "x_reviewed": true
   },
   {
    "name": "last_update_date",
-   "description": "Date Health Canada last updated the product record, YYYY-MM-DD",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -159,12 +179,12 @@
   "records": 51207,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "drug_code": [
-   "JSON integers but the name says code/identifier: string"
-  ],
-  "number_of_ingredients": [
-   "JSON integers but the name says code/identifier: string"
-  ]
- }
+ "x_decisions": [
+  "Key: drug_code (DPD DRUG_CODE, unique). din repeats (86 DINs on more than one product, as field_docs says).",
+  "drug_code: string (an identifier) although the JSON copy holds JSON integers (collector int()); the CSV digits are the same. Pattern ^[1-9]\\d*$.",
+  "number_of_ingredients: a count (DPD NUMBER_OF_AIS), integer with x_unit {count}, minimum 0; it differs from the number of items in ingredients on 110 rows, as published.",
+  "din 'Not Applicable/non applicable' (101 rows, all Radiopharmaceutical, Schedule C) means no DIN: field-level missing value, data unchanged, so din is not required; every other value is 8 digits.",
+  "atc_codes: no pattern on list items; 4 items do not match the ATC pattern: 'L04AA40*' (3 rows) and 'UNASSIGN' (1), kept as published.",
+  "biosimilar and pediatric hold 'yes' or empty: string, pattern ^yes$."
+ ]
 }

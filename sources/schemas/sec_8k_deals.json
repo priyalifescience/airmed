@@ -3,105 +3,126 @@
  "fields": [
   {
    "name": "company",
-   "description": "SEC registrant name, from the submissions API",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "company_slug",
-   "description": "Priya Life Science company key (the company list is fixed in the collector)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "cik",
-   "description": "SEC Central Index Key, 10 digits",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{10}"
+   },
+   "x_vocabulary": "SEC CIK",
+   "x_reviewed": true
   },
   {
    "name": "form",
-   "description": "8-K or 8-K/A (amendment)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "items",
-   "description": "All 8-K item numbers the filer declared for this filing, e.g. 1.01, 2.03, 9.01",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "number"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_vocabulary": "SEC Form 8-K item number",
+   "x_reviewed": true
   },
   {
    "name": "item_1_01",
-   "description": "yes when Item 1.01 Entry into a Material Definitive Agreement is declared",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "item_2_01",
-   "description": "yes when Item 2.01 Completion of Acquisition or Disposition of Assets is declared",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "filing_date",
-   "description": "Date filed with the SEC (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "report_date",
-   "description": "Date of the earliest event reported (YYYY-MM-DD), as given by the filer",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "accession",
-   "description": "SEC accession number",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{10}-\\d{2}-\\d{6}"
+   },
+   "x_vocabulary": "SEC accession number",
+   "x_reviewed": true
   },
   {
    "name": "primary_document_description",
-   "description": "Description of the primary document, as given in EDGAR",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "filing_url",
-   "description": "Folder of the filing on sec.gov",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "document_url",
-   "description": "Primary document of the filing on sec.gov",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -113,5 +134,11 @@
  "x_inference": {
   "records": 401,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "items: 8-K item numbers are codes (1.01, 2.03, 9.01), so itemType string, not number as proposed (a number would read 1.10 as 1.1); the JSON copy holds strings.",
+  "item_1_01, item_2_01: yes/no flags typed boolean with trueValues ['yes'] and falseValues ['no'], exactly what the CSV and the JSON copy hold.",
+  "cik: the 10-digit string with leading zeros, pattern 100% match. Primary key accession (SEC's own identifier), unique and never empty.",
+  "company_slug: Priya Life Science's own company key, not a name: no x_entity."
+ ]
 }

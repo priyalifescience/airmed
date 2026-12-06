@@ -3,75 +3,87 @@
  "fields": [
   {
    "name": "recall_id",
-   "description": "Recall or alert id (NID) on recalls-rappels.canada.ca",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d+"
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Date the recall or alert page was last updated (YYYY-MM-DD), as published; not necessarily the recall start date",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "title",
-   "description": "Title of the recall or alert",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "product",
-   "description": "Product(s) concerned, as published",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "issue",
-   "description": "Issue, as published (for example Contamination, Performance, Labelling and packaging; several joined by ' - ')",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "category",
-   "description": "Category, as published; several joined by ' - '. Device records carry the device specialty (for example Cardiovascular, Radiology)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "organization",
-   "description": "Health Canada programme or branch that issued the record (for example Medical devices, Drugs and health products, Marketed health products); not the company",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "recall_class",
-   "description": "Recall class as published: drugs Type I/II/III, devices Class 1/2/3; empty for advisories",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "--"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "archived",
-   "description": "yes when the publisher has archived the record",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "Link to the record on recalls-rappels.canada.ca",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -84,9 +96,10 @@
   "records": 13379,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "recall_id": [
-   "JSON integers but the name says code/identifier: string"
-  ]
- }
+ "x_decisions": [
+  "recall_id: the record NID, an identifier (JSON holds integers): string with pattern ^\\d+$.",
+  "recall_class: '--' (1 row, recall 53415) is a legacy placeholder for a missing class: field missingValues until 2.0.0; data unchanged.",
+  "organization is the Health Canada programme or branch that issued the record, not a company: no x_entity.",
+  "archived: boolean with the published text yes/no as trueValues/falseValues."
+ ]
 }

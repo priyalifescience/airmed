@@ -3,66 +3,81 @@
  "fields": [
   {
    "name": "code",
-   "description": "PCRS item code (the code contractors claim against)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{5}"
+   },
+   "x_vocabulary": "PCRS item code",
+   "x_reviewed": true
   },
   {
    "name": "item",
-   "description": "Item description as published (\"Drug Name\": product, form, strength, pack)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "name",
-   "description": "Short product name as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "pack_size",
-   "description": "Pack size as published",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_reviewed": true
   },
   {
    "name": "strength",
-   "description": "Strength as published (\"Strength Measure\")",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "inn",
-   "description": "International non-proprietary name (active substance) or product group, as published",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "reference_priced",
-   "description": "yes if the item is reference priced (a set reimbursement price for a group of interchangeable medicines), else no",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "dental",
-   "description": "yes if PCRS marks the item as a dental item (column \"Dental\"), else no",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "categories",
-   "description": "The PCRS lists the item appears on, separated by \"; \" (Drugs, Diagnostic Agents, Dressings, Clinical Nutritional Products, Ostomy Appliances, Urinary Appliances, Syringes Needles and Lancets, High Tech Drugs); blank for items on the full list only",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -75,9 +90,10 @@
   "records": 8121,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "pack_size": [
-   "integers stored as text in JSON: check it is a quantity, not a code"
-  ]
- }
+ "x_decisions": [
+  "Primary key code: the PCRS item code (5 digits, kept as string), unique and never empty (8,121 rows, no exact duplicate rows).",
+  "pack_size: a quantity (units per pack), so integer; the JSON copy holds text. No x_unit: the unit depends on the item (tablets, ml of an oral solution, applicators ...). minimum 0 holds (1 to 1,000 today).",
+  "reference_priced, dental: boolean with trueValues ['yes'] / falseValues ['no'] as the CSV holds them.",
+  "categories: the list names are '; '-joined inside one JSON string (not a JSON list), so string; empty for the 181 items on the full list only."
+ ]
 }

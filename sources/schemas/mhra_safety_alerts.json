@@ -3,68 +3,71 @@
  "fields": [
   {
    "name": "url",
-   "description": "GOV.UK page of the alert or article",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "document_type",
-   "description": "medical_safety_alert (gov.uk/drug-device-alerts) or drug_safety_update (gov.uk/drug-safety-update)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "title",
-   "description": "Title as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "alert_type",
-   "description": "GOV.UK alert type for drug/device alerts (e.g. medicines-recall-notification, device-safety-information, national-patient-safety-alert); empty for Drug Safety Update",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "alert_class",
-   "description": "Recall/defect class (Class 1 to Class 4) taken from the title when it states one; empty otherwise",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "Class [1-4]"
+   },
+   "x_reviewed": true
   },
   {
    "name": "issued_date",
-   "description": "Date issued (issued_date for alerts; first publication date for Drug Safety Update), as published by GOV.UK; occasionally a source typo",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "updated_date",
-   "description": "Date of the latest public update on GOV.UK",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "description",
-   "description": "Short summary as published on GOV.UK",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "specialties",
-   "description": "Medical specialties the item is addressed to (GOV.UK medical_specialism / therapeutic_area slugs)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -76,5 +79,12 @@
  "x_inference": {
   "records": 2345,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key url: the collector keeps no other identifier from the GOV.UK Search API listing; unique and never empty (2,345 rows, no exact duplicate rows).",
+  "alert_type and specialties: JSON lists of GOV.UK slugs with no ';' inside an item: list. alert_type holds one slug in every medical_safety_alert row and is empty in drug_safety_update rows.",
+  "alert_class: taken from the title by the collector (Class 1 to Class 4): pattern ^Class [1-4]$; 450 rows have one.",
+  "issued_date: field_docs note occasional source typos; every value is a valid date today (2003-10-22 to 2026-11-26). In 10 rows updated_date is earlier than issued_date; kept as published.",
+  "description: empty in 3 rows, so not required."
+ ]
 }

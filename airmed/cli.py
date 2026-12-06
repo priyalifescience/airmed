@@ -7,7 +7,7 @@ from pathlib import Path
 from .collectors import ALL
 from .output import write_dataset
 from .privacy import check_fields, clean_record
-from .registry import SourceNotApproved, approved_source, held_sources, load_registry
+from .registry import SourceNotApproved, approved_source, held_sources, licence_refs, load_registry
 
 
 def run_one(key: str, out_dir: Path) -> dict:
@@ -21,30 +21,66 @@ def run_one(key: str, out_dir: Path) -> dict:
     return write_dataset(key, src, mod.FIELDS, records, out_dir, stats)
 
 
-def check() -> int:
-    """Offline consistency check: every collector has an approved registry entry with matching fields.
+def check(registry_path: Path = None, schema_dir: Path = None, collectors: dict = None) -> int:
+    """Offline consistency check (ADS-1 gate G1): every collector has an approved registry entry with matching
+    fields, a schema file sources/schemas/<key>.json that agrees with its FIELDS (names and order, allowed types,
+    patterns that compile, primary key fields that exist) and a licence_id that is an allowed SPDX id or a
+    LicenseRef-airmid-* id listed in the registry "licence_refs" block. Every problem gets its own FAIL line.
 
     A collector whose source is on hold (status "pending") is reported as held, not as a failure, as long as its
-    registry entry still matches its fields."""
+    registry entry still matches its fields; its schema file is checked when there is one, but it needs none until
+    it is approved. A schema file with no collector is a failure (it would never be used). The arguments are for
+    tests."""
+    from .schema import licence_id_problem, schema_exists, schema_keys, schema_problems
+    collectors = ALL if collectors is None else collectors
     bad = 0
-    held = held_sources()
-    for key, mod in ALL.items():
+    held = held_sources(registry_path)
+    sources = load_registry(registry_path)
+    refs = licence_refs(registry_path)
+    for key, mod in collectors.items():
         try:
             if key in held:
-                src = load_registry()[key]
+                src = sources[key]
                 check_fields(mod.FIELDS)
                 if list(mod.FIELDS) != list(src.get("fields_kept", [])):
                     raise SourceNotApproved("fields differ from registry")
-                print(f"held  {key}: {held[key]}")
+                problems = [licence_id_problem(src["licence_id"], refs)] if src.get("licence_id") else []
+                if schema_exists(key, schema_dir):
+                    problems += schema_problems(key, mod.FIELDS, schema_dir)
+                problems = [p for p in problems if p]
+                if problems:
+                    bad += 1
+                    for p in problems:
+                        print(f"FAIL  {key}: {p}")
+                else:
+                    print(f"held  {key}: {held[key]}")
                 continue
-            src = approved_source(key)
+            src = approved_source(key, registry_path, ads1_checks=False)  # licence_id and schema: reported below
             check_fields(mod.FIELDS)
             if list(mod.FIELDS) != list(src["fields_kept"]):
                 raise SourceNotApproved("fields differ from registry")
-            print(f"ok    {key}")
         except Exception as e:  # report every problem, not just the first
             bad += 1
             print(f"FAIL  {key}: {e}")
+            continue
+        problems = schema_problems(key, mod.FIELDS, schema_dir)
+        lic = licence_id_problem(src.get("licence_id"), refs)
+        if lic:
+            problems.append(lic)
+        if problems:
+            bad += 1
+            for p in problems:
+                print(f"FAIL  {key}: {p}")
+        else:
+            print(f"ok    {key}")
+    for key, src in sources.items():  # an approved source nothing collects would be missing from every release
+        if src.get("status") == "approved" and key not in collectors:
+            bad += 1
+            print(f"FAIL  {key}: approved in the registry but there is no collector")
+    for key in schema_keys(schema_dir):
+        if key not in collectors:
+            bad += 1
+            print(f"FAIL  {key}: schema file sources/schemas/{key}.json has no collector")
     return 1 if bad else 0
 
 

@@ -3,109 +3,111 @@
  "fields": [
   {
    "name": "date",
-   "description": "Date of the question in the official record (YYYY-MM-DD). Window: 2020-01-01 to the date of collection",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Calendar year of date",
-   "type": "integer",
+   "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "question_ref",
-   "description": "Parliamentary question reference number printed at the end of the question (e.g. 73302/26: number / two-digit year); empty when none is printed",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "pattern": "\\d+/\\d{2}"
+   },
+   "x_vocabulary": "Oireachtas parliamentary question reference",
+   "x_reviewed": true
   },
   {
    "name": "question_number",
-   "description": "Question number on that day's order paper (oral) or written-answers list",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d+"
+   },
+   "x_reviewed": true
   },
   {
    "name": "question_type",
-   "description": "oral or written, as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "house",
-   "description": "House and term as published (e.g. 34th Dáil)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "department",
-   "description": "The API's short label of the department the question is addressed to: Health, Enterprise (Department of Enterprise, Trade and Employment and successors) or Business (Department of Business, Enterprise and Innovation, to mid-2020)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "topic",
-   "description": "Heading of the debate section the question is filed under, as published (e.g. Medicinal Products, Drugs Payment Scheme, Hospital Services)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "question_text",
-   "description": "Question text as published, without the opening clause naming the asking member: it starts at \"Minister for Health ...\" (Irish-language questions at \"Aire ...\"). Questions whose opening does not follow the standard form are not published. The rest is the official record verbatim and can mention organisations or people (often as \"(details supplied)\")",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "matched_terms",
-   "description": "Topic terms found in question_text or topic (case-insensitive, whole words): medicine (medicine, medicines, medicinal, medication), drug (drug, drugs; includes illicit-drug questions), HPRA (HPRA, Health Products Regulatory Authority), pharmaceutical (pharmaceutical(s), pharma), pharmacy (pharmacy, pharmacies, pharmacist(s)), clinical trial, vaccine (vaccin*), reimbursement (reimburs*, NCPE, pharmacoeconomic*). A question is kept when at least one term matches",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "URI of the question in the Oireachtas data model (data.oireachtas.ie/ie/oireachtas/question/...); a persistent identifier, it does not open as a web page",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "web_url",
-   "description": "Page of the question on oireachtas.ie, built from date and question_number (https://www.oireachtas.ie/en/debates/question/{date}/{number}/)",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "record_xml_url",
-   "description": "Official record (Akoma Ntoso XML) of the debate section that holds the question and its answer, as published by the API",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -118,9 +120,10 @@
   "records": 10572,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "question_number": [
-   "JSON integers but the name says code/identifier: string"
-  ]
- }
+ "x_decisions": [
+  "Key: url, the question's URI in the Oireachtas data model (a persistent identifier). question_ref repeats (16821/21, 49520/22 and 6582/23 on two questions each); date + question_number is also unique.",
+  "question_ref: not required although never empty today, because field_docs says it is empty when no reference is printed; pattern ^\\d+/\\d{2}$ matches all values.",
+  "question_number: string (a position on the day's list, an identifier) although the JSON copy holds integers. year: type year (JSON integers).",
+  "department holds the API's short department labels (Health, Enterprise, Business), not organisation names for the crosswalk: no x_entity."
+ ]
 }

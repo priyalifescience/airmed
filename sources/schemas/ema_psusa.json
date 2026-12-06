@@ -3,53 +3,53 @@
  "fields": [
   {
    "name": "procedure_number",
-   "description": "PSUSA procedure number (PSUSA/substance id/data lock point yyyymm)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "active_substances_in_scope",
-   "description": "Active substance(s) in scope of the procedure, as EMA words it",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "active_substance",
-   "description": "Active substance(s), separated by ';'",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "related_medicines",
-   "description": "Centrally authorised medicines concerned, where listed. Empty in every row: the key is present in EMA's JSON report but EMA leaves it blank for all 2,754 procedures (checked 14 November 2026). Kept so the column order does not change.",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "regulatory_outcome",
-   "description": "Regulatory outcome: maintenance, variation, suspension or revocation of the marketing authorisations",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "EMA PSUSA page",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "first_published",
-   "description": "First published by EMA",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Last updated by EMA",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -61,5 +61,11 @@
  "x_inference": {
   "records": 2772,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key url: procedure_number repeats (16 numbers on 34 of 2,772 rows, e.g. PSUSA/00010381/202004 on 4 rows); the EMA page URL is unique and never empty, and nothing better exists.",
+  "procedure_number: no pattern: 60 of 2,772 values are not PSUSA/<8 digits>/<yyyymm>, e.g. EMEA/H/N/PSR/J/0003, EMA/131957/2023 and SUSA/00009316/201412, as published.",
+  "active_substance: ';'-separated without a space as in EMA's file, a string in the JSON copy: type string.",
+  "related_medicines: empty in every row (EMA leaves it blank); kept as string."
+ ]
 }

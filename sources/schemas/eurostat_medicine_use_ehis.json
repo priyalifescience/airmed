@@ -3,118 +3,130 @@
  "fields": [
   {
    "name": "dataset",
-   "description": "hlth_ehis_md1e = prescribed medicines; hlth_ehis_md2e = non-prescribed medicines",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat table code",
+   "x_reviewed": true
   },
   {
    "name": "country_code",
-   "description": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
    "type": "string",
-   "x_vocabulary": "ISO 3166-1 alpha-2",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "([A-Z]{2}|E[AU]\\d{2}(_\\d{4})?)"
+   },
+   "x_vocabulary": "Eurostat geo",
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Country or aggregate as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Reference year",
    "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "medicine",
-   "description": "prescribed or non-prescribed (from the table)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "education_code",
-   "description": "ISCED 2011 level: TOTAL, ED0-2, ED3_4, ED5-8",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat isced11",
+   "x_reviewed": true
   },
   {
    "name": "education",
-   "description": "Education level as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "sex_code",
-   "description": "T, M, F",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat sex",
+   "x_reviewed": true
   },
   {
    "name": "sex",
-   "description": "Sex as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "age_code",
-   "description": "Eurostat age group code (TOTAL = 15 years or over, Y15-24, Y_GE65 ...)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat age",
+   "x_reviewed": true
   },
   {
    "name": "age",
-   "description": "Age group as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit_code",
-   "description": "PC = percentage, PC_S = age-standardised percentage",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat unit",
+   "x_reviewed": true
   },
   {
    "name": "unit",
-   "description": "Unit as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "value",
-   "description": "Value as published; empty when Eurostat publishes no value (see flags)",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0,
+    "maximum": 100
+   },
+   "x_unit": "%",
+   "x_reviewed": true
   },
   {
    "name": "flags",
-   "description": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status",
-   "type": "string"
+   "type": "string",
+   "x_vocabulary": "Eurostat observation status flags",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -133,9 +145,10 @@
   "records": 20850,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "country_code": [
-   "ISO 3166-1 alpha-2: 1362 of 20850 values do not match the pattern, e.g. ['EU27_2020', 'EU28']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "Primary key: the Eurostat dimension key (table, geo, time, isced11, sex, age, unit), unique and never empty in all 20,850 rows (no exact duplicate rows).",
+  "country_code: Eurostat geo codes, not ISO 3166-1 alpha-2 (EL = Greece; aggregates EU27_2020 and EU28 in 1,362 rows): x_vocabulary 'Eurostat geo' and the pattern used in the other Eurostat tables (100% match). An ISO copy column (_iso2) is a later item.",
+  "value: a share of people in percent (unit_code PC, or PC_S age-standardised), so x_unit % with minimum 0 and maximum 100 (both hold). Not required: 406 values are empty, all flagged u (low reliability).",
+  "x_vocabulary names the Eurostat dimension each code column comes from (isced11, sex, age, unit), as mapped in the collector."
+ ]
 }

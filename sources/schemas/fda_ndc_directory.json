@@ -3,136 +3,165 @@
  "fields": [
   {
    "name": "product_id",
-   "description": "openFDA product id (product NDC + SPL document id); unique per row",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{4,5}-\\d{3,4}_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+   },
+   "x_vocabulary": "openFDA NDC product id",
+   "x_reviewed": true
   },
   {
    "name": "product_ndc",
-   "description": "9/10-digit product NDC, labeler-product as FDA writes it (e.g. 0002-0013); keep as text. A product NDC can appear on more than one row when it is listed in more than one SPL",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{4,5}-\\d{3,4}"
+   },
+   "x_vocabulary": "NDC",
+   "x_reviewed": true
   },
   {
    "name": "product_type",
-   "description": "FDA product type: HUMAN PRESCRIPTION DRUG, BULK INGREDIENT, DRUG FOR FURTHER PROCESSING, VACCINE, PLASMA DERIVATIVE, CELLULAR THERAPY, ... (OTC and allergenic products are not included)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "brand_name",
-   "description": "Brand (proprietary) name; blanked when the labeler is withheld and the brand repeats its name",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "generic_name",
-   "description": "Generic (non-proprietary) name (same blanking rule as brand_name)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "labeler_name",
-   "description": "Company that lists the product with FDA (labeler), as FDA writes it. Blanked when the name does not read as an organisation (it may be a person: some physicians and sole traders list products under their own name); a few small companies are blanked as a result",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "labeler_withheld",
-   "description": "yes = the labeler name was blanked by the privacy rule; no = the name is shown",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "dosage_form",
-   "description": "Dosage form (TABLET, INJECTION, SOLUTION, POWDER ...)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "route",
-   "description": "Route(s) of administration",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "marketing_category",
-   "description": "Marketing category (NDA, ANDA, BLA, NDA AUTHORIZED GENERIC, BULK INGREDIENT, UNAPPROVED DRUG OTHER ...)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "application_number",
-   "description": "FDA application number (NDA/ANDA/BLA + digits) where there is one; joins to fda_approvals.application_number",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "[A-Z]{2,4}\\d{6}"
+   },
+   "x_vocabulary": "FDA application number",
+   "x_reviewed": true
   },
   {
    "name": "active_ingredients",
-   "description": "Active ingredients with strength, each as \"NAME strength\"",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "pharm_class",
-   "description": "FDA established pharmacologic classes ([EPC], [MoA], [PE], [CS])",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_vocabulary": "FDA Established Pharmacologic Class",
+   "x_reviewed": true
   },
   {
    "name": "dea_schedule",
-   "description": "US DEA controlled-substance schedule (CII ... CV); empty if not controlled",
-   "type": "string"
+   "type": "string",
+   "x_vocabulary": "US DEA controlled substance schedule",
+   "x_reviewed": true
   },
   {
    "name": "finished",
-   "description": "yes = finished drug product; no = unfinished (bulk ingredient, drug for further processing)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "package_count",
-   "description": "Number of packages (package NDCs) FDA lists for the product",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "marketing_start_date",
-   "description": "Marketing start date",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "marketing_end_date",
-   "description": "Marketing end date; empty while marketed",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "listing_expiration_date",
-   "description": "Date the FDA listing certification expires (listings are re-certified yearly)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "spl_set_id",
-   "description": "DailyMed SPL set id(s) from openFDA, '; '-separated; joins to dailymed_spl_index.setid (empty for most unfinished products)",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(; [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})*"
+   },
+   "x_vocabulary": "DailyMed SPL set ID",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -144,5 +173,15 @@
  "x_inference": {
   "records": 79283,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key: product_id (openFDA product id = product NDC + '_' + SPL document id), unique and never empty in all 79,283 rows; product_ndc repeats when a product is listed in more than one SPL (field_docs).",
+  "product_ndc: labeler-product NDC as FDA writes it (4-4, 5-3 or 5-4 digits): text with pattern ^\\d{4,5}-\\d{3,4}$, 100% match. product_id: the same NDC + '_' + a lower-case UUID, 100% match.",
+  "application_number: prefix + 6 digits, 100% match on ^[A-Z]{2,4}\\d{6}$ (ANDA 46,096, NDA 7,762, BLA 1,809, BN 80, BA 12, EUA 1).",
+  "spl_set_id: the collector joins openFDA's set-id list with '; ' into one string (the JSON copy holds the same string), so type string with a pattern that allows several UUIDs; every non-empty value today holds exactly one set id.",
+  "labeler_withheld, finished: boolean with trueValues [\"yes\"] / falseValues [\"no\"], exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are).",
+  "labeler_name: x_entity organisation; empty in the 83 rows with labeler_withheld = yes.",
+  "package_count: 0 on 378 products (FDA lists no package for them); minimum 0 holds. listing_expiration_date keeps 3 past dates (2017-12-31, 2019-12-31, 2020-12-31) as published.",
+  "route, active_ingredients, pharm_class: lists; no item contains ';'."
+ ]
 }

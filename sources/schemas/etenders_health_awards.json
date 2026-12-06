@@ -3,207 +3,266 @@
  "fields": [
   {
    "name": "tender_id",
-   "description": "eTenders tender or contract ID as published (empty for some standalone contracts; repeats when a contract row is published once per awarded supplier)",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d+"
+   },
+   "x_vocabulary": "eTenders tender / contract ID",
+   "x_reviewed": true
   },
   {
    "name": "parent_agreement_id",
-   "description": "ID of the parent framework / DPS agreement for mini-competitions",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d+"
+   },
+   "x_vocabulary": "eTenders tender / contract ID",
+   "x_reviewed": true
   },
   {
    "name": "contracting_authority",
-   "description": "Public body running the procurement",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "client_contracting_authority",
-   "description": "Public body the procurement is run for, when different (e.g. OGP buying for the HSE)",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "agreement_owner",
-   "description": "Public body owning the parent agreement",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "title",
-   "description": "Tender or contract name as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "published_date",
-   "description": "Notice published date, or contract created date for contract rows (YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "directive",
-   "description": "EU procurement directive: Classic, Utilities, Concession, Defence, None, or empty",
-   "type": "string"
+   "type": "string",
+   "x_missing_meaning": {
+    "None": "Published directive value 'None' (listed in field_docs beside the empty cell); kept as a value, not missing"
+   },
+   "x_reviewed": true
   },
   {
    "name": "competition_type",
-   "description": "Bespoke, Framework, FW - Mini-Comp, Standalone Direct Invite, Standalone Contract or DPS Tender",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "main_cpv_code",
-   "description": "Main Common Procurement Vocabulary code (8 digits as published)",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{8}"
+   },
+   "x_vocabulary": "CPV",
+   "x_reviewed": true
   },
   {
    "name": "main_cpv_description",
-   "description": "Description of the main CPV code as published",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "additional_cpv_codes",
-   "description": "Additional CPV codes on the call for tender, as published (list)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "missingValues": [
+    "",
+    "UNKNOWN"
+   ],
+   "x_vocabulary": "CPV",
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "spend_category",
-   "description": "OGP spend category",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "contract_type",
-   "description": "Services, Supplies, Works or Work Related Services",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "threshold_level",
-   "description": "OJEU (EU threshold), National or Direct Invite",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "procedure",
-   "description": "Procurement procedure, e.g. Open Procedure",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "submission_deadline",
-   "description": "Tender submission deadline (YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "evaluation_type",
-   "description": "Award criteria, e.g. MEAT (most economically advantageous tender)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "estimated_value_eur",
-   "description": "Estimated value of the notice in euro as published",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "EUR",
+   "x_reviewed": true
   },
   {
    "name": "duration_months",
-   "description": "Contract duration in months as published",
-   "type": "integer"
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "mo",
+   "x_reviewed": true
   },
   {
    "name": "cancelled_date",
-   "description": "Date the notice was cancelled (YYYY-MM-DD), if any",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "award_published_date",
-   "description": "Date the award was published (YYYY-MM-DD), if any",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "awarded_value_eur",
-   "description": "Awarded value in euro as published. Contract rows repeat the same value once per supplier: do not add values across rows of one tender",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "EUR",
+   "x_reviewed": true
   },
   {
    "name": "bids_received",
-   "description": "Number of bids received, as published",
-   "type": "integer"
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "sme_bids_received",
-   "description": "Number of bids from SMEs, as published",
-   "type": "integer"
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "awarded_suppliers",
-   "description": "Awarded supplier names (organisations only), split from the published list on '|' and ';' (HTML entities decoded)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "suppliers_withheld",
-   "description": "Number of awarded supplier names left out because they may be natural persons (no company or public-body marker); well-known firms published without a legal form (e.g. KPMG, Arup) are withheld too",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "awarded_smes",
-   "description": "Number of awarded SMEs, as published",
-   "type": "integer"
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "ted_notice_url",
-   "description": "Link to the contract notice on TED (EU Tenders Electronic Daily), if any",
    "type": "string",
-   "format": "uri"
+   "format": "uri",
+   "x_reviewed": true
   },
   {
    "name": "ted_award_url",
-   "description": "Link to the contract award notice on TED, if any",
    "type": "string",
-   "format": "uri"
+   "format": "uri",
+   "x_reviewed": true
   },
   {
    "name": "platform",
-   "description": "eTenders platform: EUS Platform (older) or ED Platform (current)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "source_type",
-   "description": "Row type in the OGP file: OpenData-Publications (notices), OpenData-Contracts (contracts recorded, one row per supplier) or OpenData-DPSTenders",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "health_filter",
-   "description": "Why the row is in this dataset (list): main_cpv_33, main_cpv_851, additional_cpv_33_851, health_authority",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
  "x_primary_key": "airmid_row_id",
+ "x_keep_exact_duplicates": "Contract rows (source_type OpenData-Contracts) are published once per awarded supplier, and supplier names that may be persons are left out of awarded_suppliers (counted in suppliers_withheld), so two awards of one contract can be identical rows; they are kept as separate records.",
  "x_inference": {
   "records": 6914,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "Primary key: airmid_row_id. tender_id is empty on 14 contract rows and repeats on contract rows published once per awarded supplier (4 ids, e.g. 141577), so no column can be a primaryKey. No x_natural_key: tender_id + title + awarded_suppliers is unique only when the identical rows below are dropped, and they are kept.",
+  "2 rows are exact copies of another row (contract rows without tender_id, 'Healthcare Specialist Residences' 2019-10-14 and 'MTHW Decentralisation UHG' 2020-05-28, each with suppliers_withheld = 1 and awarded_suppliers empty). Contract rows come once per awarded supplier and possible-person supplier names are withheld, so these are most likely two awards each to two withheld suppliers: x_keep_exact_duplicates keeps them, and each copy gets its own airmid_row_id.",
+  "additional_cpv_codes: 12 cells hold 'UNKNOWN' (all with an empty main_cpv_code), a legacy placeholder: field missingValues ['', 'UNKNOWN'] with x_airmid_placeholder_until 2.0.0 (data unchanged). Items are CPV codes as published: 3,954 items have 7 digits (e.g. '4500000', '8514900') beside 38,864 with 8, so no pattern (and Table Schema has none for lists). No item contains ';'.",
+  "main_cpv_code: 8 digits in all 3,121 non-empty values: pattern ^\\d{8}$. tender_id and parent_agreement_id: numeric eTenders IDs kept as text, pattern ^\\d+$ (100% of non-empty values).",
+  "directive 'None' (65 rows) is one of the published directive values listed in field_docs, distinct from the empty cell: x_missing_meaning, not a missing value.",
+  "estimated_value_eur, awarded_value_eur: euro amounts (x_currency EUR, minimum 0 holds). Values 0 and 1 (e.g. 110 notices with an estimated value of 1, 73 rows with an awarded value of 0) are kept as published. duration_months: months (x_unit mo), 0 on 290 rows as published.",
+  "contracting_authority, client_contracting_authority, agreement_owner (public bodies) and awarded_suppliers: x_entity organisation. A few client_contracting_authority values join several bodies with '|' as published (e.g. a list of county councils) and stay one string."
+ ]
 }

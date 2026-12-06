@@ -3,64 +3,77 @@
  "fields": [
   {
    "name": "year",
-   "description": "Calendar year of dispensing (from the file name NB_<year>_...)",
-   "type": "integer",
+   "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "level",
-   "description": "ATC5 (row from NB_<year>_atc5.CSV, code = ATC code) or CIP13 (row from NB_<year>_cip13.CSV, code = presentation)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "code",
-   "description": "ATC5 code (e.g. A10BJ06; a few rows carry a shorter ATC code where the CNAM classes only to that level) or CIP13 code (joins fr_bdpm_medicines.cip13_code); 9999999999999 = INCONNU (unknown) as published",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "([A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?|\\d{13})"
+   },
+   "x_vocabulary": "ATC (level ATC5) or CIP13 (level CIP13)",
+   "x_missing_meaning": {
+    "9999999999999": "INCONNU (unknown presentation), as published by the CNAM"
+   },
+   "x_reviewed": true
   },
   {
    "name": "label",
-   "description": "l_atc5 / l_cip13: the CNAM label as published (French, upper case)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "consumers",
-   "description": "nbc: number of people who received at least one box in the year (not additive across codes or levels)",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "reimbursed_eur",
-   "description": "REM: amount reimbursed by the compulsory health insurance, euro (excludes per-pack dispensing fees since 2015)",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_currency": "EUR",
+   "x_reviewed": true
   },
   {
    "name": "reimbursement_base_eur",
-   "description": "BSE: reimbursement base (base de remboursement), euro (excludes per-pack dispensing fees since 2015)",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_currency": "EUR",
+   "x_reviewed": true
   },
   {
    "name": "boxes",
-   "description": "BOITES: number of boxes dispensed. The ATC5 and CIP13 totals of each year are checked to agree within 0.5%",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -71,9 +84,8 @@
   "records": 68898,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "No primary key: year + level + code is unique except the 2021 CIP13 file, which publishes 7 rows with code 9999999999999 (INCONNU) and different values; so airmid_row_id and no x_natural_key.",
+  "year: a calendar year, type year (spec section 3); the JSON copy holds it as an integer."
+ ]
 }

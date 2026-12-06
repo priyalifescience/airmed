@@ -3,140 +3,156 @@
  "fields": [
   {
    "name": "licence_profile",
-   "description": "EPA licence profile number (the site-level record, e.g. P0004). One row per profile. Scope: profiles whose licence type is Industrial Emissions, IPPC or IPC AND whose published major class of activity is 5.16 (\"The production of pharmaceutical products including intermediates\") or 5.6 (pre-2013 IPC wording: \"The manufacture of pesticides, pharmaceuticals or veterinary products and their intermediates\") of the First Schedule to the EPA Act 1992 as amended, OR whose IED activity is Annex I 4.5 (\"Production of pharmaceutical products including intermediates\"). Biologics and vaccine plants are licensed under 5.16; the EPA has no separate biotechnology class. Class 5.6 also covers pesticide and veterinary manufacture",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "P\\d{4}"
+   },
+   "x_vocabulary": "EPA licence profile number",
+   "x_reviewed": true
   },
   {
    "name": "licence_number",
-   "description": "Registration number of the profile's active licence version (e.g. P0004-06)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "P\\d{4}-\\d{2}"
+   },
+   "x_vocabulary": "EPA licence registration number",
+   "x_reviewed": true
   },
   {
    "name": "licence_type",
-   "description": "Type of the active licence: Industrial Emissions Licence, Integrated Pollution Prevention Control Licence or Integrated Pollution Control Licence",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "licence_status",
-   "description": "Status of the active licence as published by LEAP (e.g. Licensed, Surrendered, Abandoned, Withdrawn)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "licence_substatus",
-   "description": "Sub-status of the active licence as published (e.g. Licensable Activity Commenced); often empty",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "licensee",
-   "description": "Organisation that holds the licence, as published by LEAP (company names kept as written, including typos)",
    "type": "string",
-   "constraints": {
-    "required": true
-   }
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "site_name",
-   "description": "Licence profile (site) name as published, without the trailing profile number",
    "type": "string",
-   "constraints": {
-    "required": true
-   }
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "county",
-   "description": "County of the site, as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "town",
-   "description": "Town or city of the site when LEAP publishes one (site record, else profile); empty for most older profiles",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "eircode_routing_key",
-   "description": "First 3 characters (routing key) of the site Eircode when LEAP publishes a valid Eircode; empty otherwise. The full Eircode is never stored",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "([AC-FHKNPRTV-Y]\\d{2}|D6W)"
+   },
+   "x_vocabulary": "Eircode routing key",
+   "x_reviewed": true
   },
   {
    "name": "sector",
-   "description": "EPA sector of the active licence (all rows are Chemicals at the time of collection)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "activity_class",
-   "description": "Major class of activity code under the First Schedule to the EPA Act 1992 as amended (5.16 or 5.6)",
-   "type": "number",
+   "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{1,2}\\.\\d{1,2}"
+   },
+   "x_vocabulary": "EPA Act 1992 First Schedule class of activity",
+   "x_reviewed": true
   },
   {
    "name": "activity_description",
-   "description": "Wording of the major class of activity as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "ied_activity_class",
-   "description": "Industrial Emissions Directive (2010/75/EU) Annex I activity code (4.5) when published; empty for pre-IED IPC/IPPC profiles",
-   "type": "number"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{1,2}\\.\\d{1,2}"
+   },
+   "x_vocabulary": "Industrial Emissions Directive 2010/75/EU Annex I activity",
+   "x_reviewed": true
   },
   {
    "name": "ied_activity_description",
-   "description": "Wording of the IED activity as published",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "nace_code",
-   "description": "NACE Rev. 2 code of the site as recorded by the EPA, without the dot (2110 basic pharmaceutical products, 2120 pharmaceutical preparations, 2014 other organic basic chemicals); empty when not recorded",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{4}"
+   },
+   "x_vocabulary": "NACE Rev. 2",
+   "x_reviewed": true
   },
   {
    "name": "first_licence_date",
-   "description": "Earliest date of licence among the profile's licence versions (YYYY-MM-DD); empty when no version has a licence date (e.g. withdrawn applications)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "current_licence_date",
-   "description": "Date of licence of the active licence version (each new version follows a review or major amendment), YYYY-MM-DD; empty when the active version was never granted",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "licence_versions",
-   "description": "Number of licence versions LEAP lists for the profile (includes replaced, surrendered, abandoned and withdrawn versions)",
-   "type": "string",
+   "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "Licence profile page on the EPA LEAP portal",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -149,15 +165,12 @@
   "records": 52,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "activity_class": [
-   "numbers stored as text in JSON: check it is a quantity, not a code"
-  ],
-  "ied_activity_class": [
-   "numbers stored as text in JSON: check it is a quantity, not a code"
-  ],
-  "licence_versions": [
-   "JSON integers but the name says code/identifier: string"
-  ]
- }
+ "x_decisions": [
+  "Primary key licence_profile (P + 4 digits, the EPA's site-level record), unique and never empty (52 rows).",
+  "activity_class (5.16, 5.6) and ied_activity_class (4.5): class numbers of the EPA Act 1992 First Schedule and of IED Annex I, not quantities (5.6 and 5.16 are different classes), so string with a pattern; the JSON copy holds text.",
+  "licence_versions: the number of licence versions LEAP lists for the profile (field_docs), a count: integer with x_unit {count}; the JSON copy holds integers. 1 to 7 today.",
+  "licensee and site_name: x_entity organisation (site names are company names, and the collector passes both through org_or_blank). Not required although never empty today, because org_or_blank blanks a name that does not read as an organisation.",
+  "eircode_routing_key: the pattern is the collector's own Eircode routing-key check ([AC-FHKNPRTV-Y] + 2 digits, or D6W); 27 of 52 rows have one.",
+  "nace_code: NACE Rev. 2 class written without the dot (2110, 2120, 2014): string, pattern ^\\d{4}$."
+ ]
 }

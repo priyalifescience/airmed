@@ -1,0 +1,117 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "table",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "pattern": "KTA\\d{2}"
+   },
+   "x_vocabulary": "CSO PxStat table code",
+   "x_reviewed": true
+  },
+  {
+   "name": "table_title",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "statistic_code",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "pattern": "KTA\\d{2}C\\d{2}"
+   },
+   "x_vocabulary": "CSO statistic code",
+   "x_reviewed": true
+  },
+  {
+   "name": "statistic",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "period",
+   "type": "year",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "breakdown",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "category_code",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_missing_meaning": {
+    "-": "All categories (PxStat total code: All ages, or All Consultant and Non-Consultant Hospital Doctors), not missing"
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "category",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "unit",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "value",
+   "type": "number",
+   "x_reviewed": true
+  },
+  {
+   "name": "status",
+   "type": "string",
+   "constraints": {
+    "pattern": "confidential"
+   },
+   "x_reviewed": true
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "table",
+  "statistic_code",
+  "period",
+  "category_code"
+ ],
+ "x_inference": {
+  "records": 1350,
+  "inferred_on": "2026-12-06"
+ },
+ "x_decisions": [
+  "Primary key table + statistic_code + period + category_code: unique and never empty in all 1,350 rows (no exact duplicate rows).",
+  "period: every kept table is annual, so type year (100% YYYY); the JSON copy holds text.",
+  "category_code: '-' (66 rows) is the PxStat code for the total category (All ages; All Consultant and Non-Consultant Hospital Doctors): x_missing_meaning. IE0 = Ireland in national-only tables.",
+  "value: not required although never empty today: the collector writes an empty value when PxStat sends no value or the confidentiality marker -99999999 (field_docs). No x_unit (the unit column gives it per row: Number, %, Euro million, €, days, '000) and no minimum, because the column mixes counts, percentages, days and euro amounts.",
+  "status: empty in every row today; the collector writes only 'confidential' or empty: pattern ^confidential$."
+ ]
+}

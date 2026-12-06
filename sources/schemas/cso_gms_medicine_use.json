@@ -3,163 +3,187 @@
  "fields": [
   {
    "name": "table",
-   "description": "PxStat table code. GMSA01: GMS population and persons receiving one or more items by single year of age (2022). GMSA02: persons receiving at least one item from an ATC level-3 group. GMSA03: persons by the number of distinct chemical substances (ATC level 5) received in the year (polypharmacy). GMSA04: persons receiving items from both a base ATC level-1 group and an ATC level-3 group (co-prescribing), Ireland only",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "table_title",
-   "description": "Table title as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "statistic_code",
-   "description": "PxStat statistic code",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "statistic",
-   "description": "Statistic as labelled by the publisher",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit",
-   "description": "Unit as stated by the publisher (Number or %)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Reference year (YYYY); 2016-2023 (GMSA01: 2022 only)",
    "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "sex_code",
-   "description": "Code of the sex category ('-' = all sexes, 1 = male, 2 = female)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_missing_meaning": {
+    "-": "All sexes (CSO code)"
+   },
+   "x_reviewed": true
   },
   {
    "name": "sex",
-   "description": "All sexes, Male or Female",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "health_region_code",
-   "description": "Code of the HSE Health Region: IE = Ireland, otherwise the CSO's identifier for one of the six HSE Health Regions",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "health_region",
-   "description": "HSE Health Region as labelled by the publisher (e.g. 'HSE Midwest HR', 'Ireland')",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "age_group_code",
-   "description": "Code of the age group ('-' = all ages)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_missing_meaning": {
+    "-": "All ages (CSO code)"
+   },
+   "x_reviewed": true
   },
   {
    "name": "age_group",
-   "description": "Age group as labelled by the publisher (GMSA01: five-year and single years; GMSA02/GMSA04: under 18, 18-64, 65 and over; GMSA03: finer groups to 90 and over)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "base_atc1_code",
-   "description": "GMSA04 only: ATC level-1 code of the base group ('-' = all substances)",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "(-|[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?)"
+   },
+   "x_missing_meaning": {
+    "-": "All substances (CSO code)"
+   },
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "base_atc1",
-   "description": "GMSA04 only: ATC level-1 group as labelled by the publisher",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "GMSA02 and GMSA04: ATC level-3 code as published by the CSO ('-' = all substances), e.g. A10B",
    "type": "string",
-   "x_vocabulary": "ATC"
+   "constraints": {
+    "pattern": "(-|[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?)"
+   },
+   "x_missing_meaning": {
+    "-": "All substances (CSO code)"
+   },
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "atc",
-   "description": "ATC level-3 group as labelled by the publisher, e.g. 'Blood glucose lowering drugs, excl. insulins (A10B)'",
    "type": "string",
-   "x_vocabulary": "ATC"
+   "x_reviewed": true
   },
   {
    "name": "distinct_substances_code",
-   "description": "GMSA03 only: code of the number-of-distinct-substances category (11 = 1 or more)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "distinct_substances",
-   "description": "GMSA03 only: number of distinct chemical substances received in the year, as labelled (1 ... 20+)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "value",
-   "description": "Value as published",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "minimum": 0
+   },
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "'confidential' where the cell carries CSO's confidentiality marker -99999999 (none at present); empty otherwise",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
  "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "statistic_code",
+  "year",
+  "sex_code",
+  "health_region_code",
+  "age_group_code",
+  "base_atc1_code",
+  "atc_code",
+  "distinct_substances_code"
+ ],
  "x_inference": {
   "records": 100457,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "atc_code": [
-   "ATC: 3164 of 76706 values do not match the pattern, e.g. ['-']; no pattern set"
-  ],
-  "atc": [
-   "ATC: 76706 of 76706 values do not match the pattern, e.g. ['Ace inhibitors, combinations (C09B)', 'Adrenergics, inhalants (R03A)', 'All anatomical therapeutic chemical substances', 'All other non-therapeutic products (V07A)', 'All other therapeutic products (V03A)']; no pattern set"
-  ],
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "Primary key: every table fills only its own breakdown columns, so no key is non-empty in all rows: airmid_row_id. x_natural_key = statistic_code + year + the breakdown codes, unique in all 100,457 rows (empty where a table has no such breakdown).",
+  "sex_code, age_group_code, base_atc1_code, atc_code: '-' is the CSO code for all sexes / all ages / all substances, a category, not a missing value (declared in x_missing_meaning).",
+  "atc_code, base_atc1_code: the ATC pattern is extended with the CSO code '-'; 100% of values match.",
+  "atc and base_atc1: labels such as 'Antiepileptics (N03A)', not code columns: no x_vocabulary, no pattern.",
+  "value: no single x_unit: the unit column gives it per row (Number = persons, or %). Not required: the collector blanks cells that carry CSO's confidentiality marker and sets status = confidential (none at present). minimum 0 holds for every value."
+ ]
 }

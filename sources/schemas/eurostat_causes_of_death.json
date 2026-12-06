@@ -3,113 +3,119 @@
  "fields": [
   {
    "name": "dataset",
-   "description": "hlth_cd_asdr2 = standardised death rate (country and EU rows only)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "country_code",
-   "description": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
    "type": "string",
-   "x_vocabulary": "ISO 3166-1 alpha-2",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "([A-Z]{2}|E[AU]\\d{2}(_\\d{4})?)"
+   },
+   "x_vocabulary": "Eurostat geo",
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Country or aggregate as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Reference year",
    "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "sex_code",
-   "description": "T = total, M = males, F = females",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat sex",
+   "x_reviewed": true
   },
   {
    "name": "sex",
-   "description": "Sex as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "age_code",
-   "description": "Always TOTAL (all ages)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat age",
+   "x_reviewed": true
   },
   {
    "name": "age",
-   "description": "Age as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "cause_code",
-   "description": "Eurostat icd10 code from the European shortlist (ICD-10 chapters and selected causes, e.g. C00-D48 neoplasms, TOTAL)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat icd10",
+   "x_reviewed": true
   },
   {
    "name": "cause",
-   "description": "Cause of death as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit_code",
-   "description": "RT = age-standardised rate per 100,000 inhabitants",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat unit",
+   "x_reviewed": true
   },
   {
    "name": "unit",
-   "description": "Unit as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "value",
-   "description": "Value as published; empty when Eurostat publishes no value (see flags)",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "minimum": 0
+   },
+   "x_unit": "{deaths}/10*5{inhabitants}",
+   "x_reviewed": true
   },
   {
    "name": "flags",
-   "description": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -128,9 +134,10 @@
   "records": 114093,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "country_code": [
-   "ISO 3166-1 alpha-2: 5376 of 114093 values do not match the pattern, e.g. ['EU27_2020', 'EU28']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "country_code: Eurostat geo codes, not ISO 3166-1 alpha-2 (EL = Greece; aggregates EU27_2020 and EU28): x_vocabulary 'Eurostat geo' and a pattern for 2-letter codes plus EU/EA aggregates (100% match). An ISO copy column (_iso2) is a later v1.9 item.",
+  "x_vocabulary names the Eurostat dimension each code column comes from (geo, sex, age, icd10, unit), as mapped in the collector, as in eurostat_hospital_beds; cause_code holds the codes of Eurostat's European shortlist (ICD-10 chapters and selected causes).",
+  "value: x_unit = age-standardised deaths per 100,000 inhabitants (unit_code RT in every row). Not required: the collector keeps a cell that has a Eurostat status flag but no value with an empty value (none at present). minimum 0 holds.",
+  "Primary key: the Eurostat dimension key (dataset, geo, time, sex, age, icd10, unit), unique and never empty."
+ ]
 }

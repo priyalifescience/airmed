@@ -3,99 +3,110 @@
  "fields": [
   {
    "name": "package_ndc",
-   "description": "National Drug Code of the affected package",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{4,5}-\\d{3,4}-\\d{1,2}"
+   },
+   "x_vocabulary": "NDC",
+   "x_reviewed": true
   },
   {
    "name": "generic_name",
-   "description": "Generic name",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "company_name",
-   "description": "Company",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "presentation",
-   "description": "Presentation (strength and pack)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "dosage_form",
-   "description": "Dosage form",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_category",
-   "description": "FDA therapeutic categories",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Shortage status (e.g. Current, Resolved, To Be Discontinued)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "availability",
-   "description": "Availability of the package",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "shortage_reason",
-   "description": "Reason given",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "initial_posting_date",
-   "description": "First posted by FDA",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "update_date",
-   "description": "Last updated by FDA",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "discontinued_date",
-   "description": "Discontinuation date, if any",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
  "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "package_ndc",
+  "presentation",
+  "initial_posting_date"
+ ],
  "x_inference": {
   "records": 1577,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "Primary key: openFDA gives no shortage record id and package_ndc repeats (27 NDCs on 54 rows after the 1 exact duplicate row is dropped: the same package under a brand and a generic listing, or an older and a newer posting). package_ndc + presentation + initial_posting_date is unique today but includes free text, so airmid_row_id with that x_natural_key.",
+  "package_ndc: NDC in labeler-product-package form with hyphens, kept as string; pattern 100% match.",
+  "availability: one row has the source spelling 'Unvailable'; kept as published."
+ ]
 }

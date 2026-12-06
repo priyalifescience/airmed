@@ -3,146 +3,208 @@
  "fields": [
   {
    "name": "ema_product_number",
-   "description": "EMA product number",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "EMEA/H/C/\\d{6}"
+   },
+   "x_vocabulary": "EMA product number",
+   "x_reviewed": true
   },
   {
    "name": "medicine_name",
-   "description": "Name of the medicine",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "inn",
-   "description": "International non-proprietary name or common name",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "active_substance",
-   "description": "Active substance",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Authorisation status",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "holder",
-   "description": "Marketing authorisation holder / applicant",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "ATC code",
    "type": "string",
-   "x_vocabulary": "ATC"
+   "missingValues": [
+    "",
+    "Not yet assigned"
+   ],
+   "x_vocabulary": "ATC",
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_area",
-   "description": "Therapeutic areas (MeSH)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "authorisation_date",
-   "description": "Marketing authorisation date",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "orphan",
-   "description": "Orphan medicine (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "biosimilar",
-   "description": "Biosimilar (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "generic",
-   "description": "Generic (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "conditional_approval",
-   "description": "Conditional marketing authorisation (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "exceptional_circumstances",
-   "description": "Authorised under exceptional circumstances (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "accelerated_assessment",
-   "description": "Accelerated assessment (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "prime",
-   "description": "PRIME priority medicine (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "advanced_therapy",
-   "description": "Advanced therapy medicinal product (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "additional_monitoring",
-   "description": "Under additional monitoring (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "EMA medicine page",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Last updated by EMA",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -155,9 +217,10 @@
   "records": 2365,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "atc_code": [
-   "ATC: 12 of 2232 values do not match the pattern, e.g. ['A10AB01;A10AC01', 'A10AB04;A10AD04', 'LX1XX02', 'N04;N04BX04', 'Not yet assigned']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "Primary key ema_product_number (EMA's own number, EMEA/H/C/nnnnnn, unique and never empty).",
+  "atc_code: 'Not yet assigned' (6 rows) is a legacy placeholder. No pattern: 6 published values do not match the ATC pattern: 'A10AB04;A10AD04' (2 rows), 'A10AB01;A10AC01', 'N04;N04BX04' (two codes in one cell), 'LX1XX02', 'VO4D'.",
+  "inn and active_substance hold ';'-joined names as one string in the JSON copy too, so they stay string.",
+  "orphan, biosimilar, generic, conditional_approval, exceptional_circumstances, accelerated_assessment, prime, advanced_therapy, additional_monitoring: boolean with trueValues [\"yes\"] / falseValues [\"no\"], exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are)."
+ ]
 }

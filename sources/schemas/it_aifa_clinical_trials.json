@@ -3,231 +3,372 @@
  "fields": [
   {
    "name": "eudract_number",
-   "description": "EudraCT number of the trial (NUMERO_EUDRACT); joins to the EU Clinical Trials Register",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{4}-\\d{6}-\\d{2}"
+   },
+   "x_vocabulary": "EudraCT number",
+   "x_reviewed": true
   },
   {
    "name": "aifa_file",
-   "description": "Which AIFA file the trial is in: \"On-going\" (approved, no end reported), \"Concluse\" (ended in Italy) or \"non approvate/ritirate\" (rejected or withdrawn before assessment)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "title",
-   "description": "Trial title as defined by the sponsor, in Italian (TITOLO_STUDIO); \"?\" stands where the source lost an apostrophe or accented letter",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "study_name",
-   "description": "Acronym or code of the trial given by the sponsor (NOME_STUDIO)",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "NA",
+    "na",
+    ".",
+    "N/A",
+    "n.a.",
+    "Non applicabile",
+    "n/a",
+    "--",
+    "ND",
+    "nd",
+    "N.A.",
+    "/",
+    "non applicabile",
+    "Non disponibile",
+    "---",
+    "non disponibile",
+    "not available",
+    "n.a",
+    "Not applicable",
+    "----",
+    "Nap",
+    "Non Applicabile",
+    "NAP",
+    "nap",
+    "Non disponibile in questo momento",
+    "NAp",
+    "non disponibilie",
+    "Non applicable",
+    ".-",
+    "N.A",
+    "-------",
+    "--------",
+    "-----"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "phase",
-   "description": "Phase(s) as published, e.g. \"Fase 3\" or \"Fase 1,Fase 2\"",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "condition_technical",
-   "description": "Condition studied, in technical language (CONDIZIONE_CLINICA_TECNICO)",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "--",
+    "NA"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "condition",
-   "description": "Condition studied, in lay language (CONDIZIONE_CLINICA)",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "N/A",
+    "na",
+    "Non applicabile",
+    "--",
+    "ND"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_areas",
-   "description": "Therapeutic area(s) based on MeSH, as published (list)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "aifa_decision",
-   "description": "Outcome of the assessment by AIFA as competent authority (VALUTAZIONE_AC), e.g. POSITIVE / NEGATIVE",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "aifa_decision_date",
-   "description": "Date of AIFA's assessment (YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "ethics_decision",
-   "description": "Outcome of the assessment by the coordinating centre's ethics committee (VALUTAZIONE_CEC)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "ethics_decision_date",
-   "description": "Date of the ethics committee meeting (YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "withdrawal_date",
-   "description": "\"non approvate/ritirate\" file only: date the applicant withdrew the application before both assessments (YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "paediatric",
-   "description": "SI/NO: the trial includes children (0 to <18 years)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "adults",
-   "description": "SI/NO: the trial includes adults (18-64 years)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "elderly",
-   "description": "SI/NO: the trial includes people aged 65 or over",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "female",
-   "description": "SI/NO: the trial includes female participants",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "male",
-   "description": "SI/NO: the trial includes male participants",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "coordinating_centre",
-   "description": "Centre of the coordinating site in Italy (CENTRO_COORDINATORE), a hospital or ethics committee structure; no person is named",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "coordinating_centre_region",
-   "description": "Italian region of the coordinating centre",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "participating_centres",
-   "description": "Participating centres in Italy as \"CENTRE NAME [Region]\" (list; hospitals and health trusts)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "participating_regions",
-   "description": "Distinct regions of the participating centres (list, sorted)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "participating_centres_count",
-   "description": "Number of distinct participating centres listed",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "sponsor",
-   "description": "Sponsor of the trial (PROMOTORE), an organisation",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "applicant",
-   "description": "Organisation that applied to AIFA for the assessment (RICHIEDENTE): the sponsor or a delegated organisation such as a CRO",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "concluded",
-   "description": "\"Concluse\" file only: SI when the trial is concluded",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "end_date_regular",
-   "description": "\"Concluse\" file only: end date in Italy when the trial ended as planned (YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "end_date_early",
-   "description": "\"Concluse\" file only: end date in Italy when the trial ended early (YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "early_end_safety",
-   "description": "\"Concluse\" file only: SI/NO, ended early for safety reasons",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "early_end_efficacy",
-   "description": "\"Concluse\" file only: SI/NO, ended early for lack of efficacy",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "early_end_quality",
-   "description": "\"Concluse\" file only: SI/NO, ended early for reasons of quality of the products under study",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "not_started",
-   "description": "\"Concluse\" file only: SI/NO, the trial was never started",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "aifa_authorisation_revoked",
-   "description": "\"Concluse\" file only: SI/NO, AIFA revoked the authorisation",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "ethics_opinion_withdrawn",
-   "description": "\"Concluse\" file only: SI/NO, the ethics committee withdrew its favourable opinion",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "early_end_other_reasons",
-   "description": "\"Concluse\" file only: SI/NO, ended early for other reasons",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "SI"
+   ],
+   "falseValues": [
+    "NO"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "data_date",
-   "description": "Extraction date of the AIFA file, from its name (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -240,5 +381,13 @@
  "x_inference": {
   "records": 3330,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "primary key: eudract_number + aifa_file (one record per trial and file; 5 trials are in two files)",
+  "study_name, condition_technical, condition: sponsors' placeholders for 'not given' (NA, N/A, n.a., Non applicabile, Non disponibile, ND, --, '.', '/', NAP...; 592 study_name cells, 3 condition_technical and 12 condition cells) are declared as field missingValues until 2.0.0; data unchanged",
+  "participating_centres: list of 'CENTRE NAME [Region]' items; x_entity organisation (hospitals and health trusts), like coordinating_centre",
+  "paediatric, adults, elderly, female, male and the 8 'Concluse' flags (concluded, early_end_*, not_started, aifa_authorisation_revoked, ethics_opinion_withdrawn): boolean with trueValues [\"SI\"] / falseValues [\"NO\"], the SI/NO text AIFA publishes (field_docs), exactly what the CSV and the JSON copy hold; the Concluse flags are empty (missing) on rows from the other files. New trials go to CTIS since 31 January 2025, so these OsSC files are expected to change little (collector docstring) (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are).",
+  "phase: comma-joined text as published ('Fase 1,Fase 2'), string",
+  "therapeutic_areas: never empty, so required (the inference does not set required on lists)"
+ ]
 }

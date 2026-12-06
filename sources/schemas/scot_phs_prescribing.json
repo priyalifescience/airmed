@@ -3,79 +3,104 @@
  "fields": [
   {
    "name": "year",
-   "description": "Calendar year of the paid month",
-   "type": "integer",
+   "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year_month",
-   "description": "Paid month (YYYY-MM), from the resource name and checked against PaidDateMonth of every row in the table. The latest 36 published months are kept (PHS publishes about three months after the month ends)",
    "type": "yearmonth",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "bnf_chapter",
-   "description": "BNF chapter: first 2 characters of the BNF item code, leading zero dropped (e.g. 2 = Cardiovascular system) to match ni_bso_gp_prescribing. Empty for items PHS publishes without a BNF item code",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{1,2}"
+   },
+   "x_vocabulary": "BNF",
+   "x_reviewed": true
   },
   {
    "name": "bnf_section",
-   "description": "BNF section: characters 3-4 of the BNF item code, leading zero dropped",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{1,2}"
+   },
+   "x_vocabulary": "BNF",
+   "x_reviewed": true
   },
   {
    "name": "bnf_paragraph",
-   "description": "BNF paragraph: characters 5-6 of the BNF item code, leading zero dropped",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{1,2}"
+   },
+   "x_vocabulary": "BNF",
+   "x_reviewed": true
   },
   {
    "name": "bnf_chemical_substance_code",
-   "description": "First 9 characters of the 15-character BNF item code (the BNF chemical substance, e.g. 0212000B0 = atorvastatin); joins with ni_bso_gp_prescribing and nhs_prescription_costs.bnf_chemical_substance_code (names come from those). Empty for dressings and appliances (11-digit appliance codes, chapters 20-23, summed per chapter/section/paragraph) and for items without a BNF code",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "[0-9A-Z]{9}"
+   },
+   "x_vocabulary": "BNF chemical substance code",
+   "x_reviewed": true
   },
   {
    "name": "bnf_presentations",
-   "description": "Number of distinct BNF item codes (presentations: product, strength and form) summed into the row",
-   "type": "string",
+   "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "prescriber_locations",
-   "description": "Number of distinct prescriber locations with at least one item in the row that month. GP practices are counted one by one; other prescriber types (e.g. nurses, dentists, hospital prescribers) are published by PHS aggregated to NHS Board level and count once per board",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "items",
-   "description": "Sum of NumberOfPaidItems (prescription items dispensed in the community and paid). Row totals per month are checked against the table total",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "paid_quantity",
-   "description": "Sum of PaidQuantity (tablets, ml, grams, doses ... as paid); only comparable within one substance and formulation. From May 2023 some formulations (e.g. inhalers) are counted in doses rather than devices (PHS note)",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_reviewed": true
   },
   {
    "name": "gross_ingredient_cost_gbp",
-   "description": "Sum of GrossIngredientCost in GBP, rounded to pence: the cost of the medicines before any discount, as published. PHS notes an anomalous drop for some BNF sections from May 2023",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_currency": "GBP",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -87,19 +112,16 @@
   "bnf_chapter",
   "bnf_section",
   "bnf_paragraph",
-  "bnf_chemical_substance_code",
-  "bnf_presentations"
+  "bnf_chemical_substance_code"
  ],
  "x_inference": {
   "records": 65571,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "bnf_presentations": [
-   "JSON integers but the name says code/identifier: string"
-  ],
-  "_primary_key": [
-   "airmid_row_id; rows are unique on ['year_month', 'bnf_chapter', 'bnf_section', 'bnf_paragraph', 'bnf_chemical_substance_code', 'bnf_presentations'] (some empty where not applicable)"
-  ]
- }
+ "x_decisions": [
+  "bnf_presentations: a count of distinct BNF item codes (integer, {count}), not a code; the name matched the code rule in the inference.",
+  "No primary key: the BNF fields are empty for appliances (no substance code) and for items without a BNF code (all empty, one row a month); airmid_row_id with x_natural_key year_month + BNF chapter/section/paragraph/substance (unique in every row, checked 6 Dec 2026); bnf_presentations is a measure and is left out of the key the inference proposed.",
+  "paid_quantity: no x_unit, because the unit differs by product (tablets, ml, grams, doses as paid).",
+  "year: a calendar year, type year (spec section 3); the JSON copy holds it as an integer."
+ ]
 }

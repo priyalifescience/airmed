@@ -3,83 +3,96 @@
  "fields": [
   {
    "name": "year",
-   "description": "Calendar year of dispensing. The window is the last three full years plus the current year to date (NHSBSA publishes with a two-month lag).",
-   "type": "integer",
+   "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year_month",
-   "description": "Month of dispensing, YYYY-MM. A year's figures are the sum of its months.",
    "type": "yearmonth",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "bnf_chemical_substance_code",
-   "description": "British National Formulary chemical substance code (9 characters, keep as text: leading zeros matter). Chapters 20-23 are dressings, appliances and devices. The BNF re-codes substances now and then (January 2026 split 'BeclometDiprop/Formoterol' out of 'Beclometasone dipropionate'), so a code's series can start or stop mid-window; rows are kept as published.",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[0-9A-Z]{4}([0-9A-Z]{5})?"
+   },
+   "x_vocabulary": "BNF chemical substance code",
+   "x_reviewed": true
   },
   {
    "name": "bnf_chemical_substance",
-   "description": "BNF chemical substance name as published by NHSBSA",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "bnf_chapter_code",
-   "description": "BNF chapter code (2 characters)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{1,2}"
+   },
+   "x_vocabulary": "BNF",
+   "x_reviewed": true
   },
   {
    "name": "bnf_chapter",
-   "description": "BNF chapter name",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit_of_measure",
-   "description": "Unit that total_quantity is counted in (tablet, ml, gram, capsule ...). A substance with presentations in several units has one row per unit; add items and nic_gbp across those rows, never total_quantity.",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_missing_meaning": {
+    "UNKNOWN": "Unit label UNKNOWN as published by NHSBSA; kept as a value (part of the row key)",
+    "no value": "Unit label 'no value' as published by NHSBSA; kept as a value (part of the row key)"
+   },
+   "x_reviewed": true
   },
   {
    "name": "items",
-   "description": "Prescription items dispensed in the community in England (an item is one product on a prescription form, whatever the quantity)",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "total_quantity",
-   "description": "Quantity dispensed, in unit_of_measure units",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_reviewed": true
   },
   {
    "name": "nic_gbp",
-   "description": "Net Ingredient Cost in pounds sterling: the basic list price of the medicine before discounts, not the actual net cost to the NHS, and excluding dispensing fees. Covers items dispensed in the community in England only (not hospitals).",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_currency": "GBP",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -96,5 +109,14 @@
  "x_inference": {
   "records": 121091,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "year: the calendar year of dispensing (an integer in the JSON copy), type year rather than a quantity",
+  "bnf_chemical_substance_code: 9 characters for medicines, 4 for the appliance chapters 20-23 (e.g. 2101), so the pattern allows both",
+  "bnf_chapter_code: month 2024-08 is published with one-digit chapter codes ('1' to '9', 2,002 rows) instead of '01' to '09'; kept as published, pattern ^\\d{1,2}$",
+  "total_quantity: counted in the row's unit_of_measure, so there is no single x_unit",
+  "unit_of_measure: 'UNKNOWN' (27 rows) and 'no value' (46 rows) are NHSBSA unit labels and part of the row key, kept as values (x_missing_meaning)",
+  "primary key: year_month + the five columns the collector's SQL groups by",
+  "items, total_quantity, nic_gbp: minimum 0 holds for every value"
+ ]
 }

@@ -3,33 +3,38 @@
  "fields": [
   {
    "name": "month",
-   "description": "Month (YYYY-MM)",
    "type": "yearmonth",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "country_code",
-   "description": "CSO country or territory code",
    "type": "string",
-   "x_vocabulary": "ISO 3166-1 alpha-2",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "CSO country code",
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Destination country or territory",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "exports_eur_thousand",
-   "description": "Value of exports of SITC 54 medicinal and pharmaceutical products, euro thousand; empty = not published",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "10*3",
+   "x_currency": "EUR",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -43,9 +48,8 @@
   "records": 6909,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "country_code": [
-   "ISO 3166-1 alpha-2: 282 of 6909 values do not match the pattern, e.g. ['ZZEU99', 'ZZWORX27']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "country_code: CSO codes. Countries use ISO 3166-1 alpha-2 (GR = Greece), plus XB = Great Britain, XI = Northern Ireland, ZZEU99 = EU country not specified and ZZWORX27 = Other countries. No pattern: ZZEU99 and ZZWORX27 (282 rows) do not match ^[A-Z]{2}$. x_vocabulary names the CSO code list, not ISO.",
+  "exports_eur_thousand: values are euro thousand, so x_unit is 10*3 (UCUM 'thousand') with x_currency EUR. The 73 empty values are all ZZEU99 months that CSO does not publish."
+ ]
 }

@@ -3,176 +3,205 @@
  "fields": [
   {
    "name": "project_id",
-   "description": "CORDIS / grant agreement project id",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d+"
+   },
+   "x_vocabulary": "CORDIS project id",
+   "x_reviewed": true
   },
   {
    "name": "acronym",
-   "description": "Project acronym",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "title",
-   "description": "Project title",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "framework_programme",
-   "description": "H2020 (Horizon 2020, 2014-2020) or HORIZON (Horizon Europe, 2021-2027)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "legal_basis",
-   "description": "All programme-part codes the project is funded under (e.g. H2020-EU.3.1.7, HORIZON.2.1)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_vocabulary": "CORDIS legal basis (programme part) code",
+   "x_reviewed": true
   },
   {
    "name": "programme_part",
-   "description": "Titles of those programme parts, in the same order",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "topic",
-   "description": "Call topic code",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "topic_title",
-   "description": "Call topic title",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "call",
-   "description": "Call identifier",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "funding_scheme",
-   "description": "Type of action (e.g. RIA, CSA, ERC-STG, MSCA-ITN, HORIZON-RIA)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "start_date",
-   "description": "Project start date",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "end_date",
-   "description": "Project end date",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "total_cost_eur",
-   "description": "Total eligible project cost, euro (decimal point)",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_currency": "EUR",
+   "x_reviewed": true
   },
   {
    "name": "eu_contribution_eur",
-   "description": "Maximum EU contribution, euro (decimal point)",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_currency": "EUR",
+   "x_reviewed": true
   },
   {
    "name": "coordinator_organisation",
-   "description": "Coordinating organisation (legal entity)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "coordinator_country",
-   "description": "Coordinator country, CORDIS code (EU style: UK, EL for Greece)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z]{2}"
+   },
+   "x_vocabulary": "CORDIS country code (EU style: EL = Greece, UK = United Kingdom)",
+   "x_reviewed": true
   },
   {
    "name": "participant_countries",
-   "description": "Countries of every organisation listed on the project (any role), CORDIS codes, sorted",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_vocabulary": "CORDIS country code (EU style: EL = Greece, UK = United Kingdom)",
+   "x_reviewed": true
   },
   {
    "name": "participant_organisations",
-   "description": "Every organisation listed on the project (coordinator, participants, partners, associated partners, third parties), in CORDIS order",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "organisation_count",
-   "description": "Number of distinct organisations listed",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Project status in CORDIS (SIGNED, CLOSED, TERMINATED)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "health_filter_basis",
-   "description": "Why the project is in this dataset: programme (H2020 SC1 Health incl. IMI2, or Horizon Europe Cluster 1 Health incl. IHI), joint_undertaking (IMI2 / IHI / EDCTP3 topic), euroscivoc (classified under 'medical and health sciences')",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "health_fields",
-   "description": "EuroSciVoc fields under 'medical and health sciences' assigned to the project",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "cordis_url",
-   "description": "Project page on CORDIS",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -185,12 +214,10 @@
   "records": 14066,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "total_cost_eur": [
-   "numbers stored as text in JSON: check it is a quantity, not a code"
-  ],
-  "eu_contribution_eur": [
-   "numbers stored as text in JSON: check it is a quantity, not a code"
-  ]
- }
+ "x_decisions": [
+  "total_cost_eur, eu_contribution_eur: euro amounts, typed number with x_currency EUR; the JSON copy holds them as strings (collector _money writes text), the CSV values are plain decimals.",
+  "total_cost_eur: 3,102 projects carry 0 as published by CORDIS (mostly Horizon Europe schemes such as HORIZON-TMA-MSCA-PF-EF and HORIZON-ERC-POC); the collector keeps the source value, so 0 stays a value and is not declared missing.",
+  "coordinator_country, participant_countries: CORDIS EU-style codes (EL, UK), not ISO 3166-1; no ISO tag (the _iso2 mapping is a later item).",
+  "Lists (legal_basis, programme_part, participant_countries, participant_organisations, health_filter_basis, health_fields): no item contains ';' (checked 6 Dec 2026), so type list; required where never empty."
+ ]
 }

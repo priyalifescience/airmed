@@ -3,100 +3,115 @@
  "fields": [
   {
    "name": "cis_code",
-   "description": "Code CIS of the medicine; joins fr_bdpm_medicines",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{8}"
+   },
+   "x_vocabulary": "BDPM CIS code",
+   "x_reviewed": true
   },
   {
    "name": "cip13_code",
-   "description": "Code CIP13 of the presentation concerned; empty when all marketed presentations of the medicine are concerned (BDPM rule)",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{13}"
+   },
+   "x_vocabulary": "CIP13",
+   "x_reviewed": true
   },
   {
    "name": "medicine_name",
-   "description": "Dénomination du médicament, copied from CIS_bdpm.txt",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "ATC code from the ANSM MITM list when the medicine is MITM; empty otherwise",
    "type": "string",
    "constraints": {
-    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$"
+    "pattern": "[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?"
    },
-   "x_vocabulary": "ATC"
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "status_code",
-   "description": "Code statut: 1 Rupture de stock, 2 Tension d'approvisionnement, 3 Arrêt de commercialisation, 4 Remise à disposition",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d+"
+   },
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Libellé du statut as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "start_date",
-   "description": "Date de début of the status (YYYY-MM-DD). BDPM note: for notices before 06/10/2023 this is the update date, not the start",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "ansm_updated_date",
-   "description": "Date de mise à jour of the notice on the ANSM website (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "return_date",
-   "description": "Date de remise à disposition (return to supply), YYYY-MM-DD; empty when none",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "ansm_url",
-   "description": "Link to the notice on ansm.sante.fr as published",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "source_updated",
-   "description": "Update date (YYYY-MM-DD) of the BDPM file this row comes from, as shown on the download page (\"Date de mise à jour\"); kept because the BDPM licence requires the update date to be cited",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
  "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "cis_code",
+  "cip13_code",
+  "status_code",
+  "start_date",
+  "ansm_updated_date"
+ ],
+ "x_row_id_exclude": [
+  "source_updated"
+ ],
  "x_inference": {
   "records": 725,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "status_code": [
-   "JSON integers but the name says code/identifier: string"
-  ],
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "status_code: a code (1 to 4 in the BDPM format description), string with pattern ^\\d+$; the JSON copy holds integers.",
+  "No primaryKey: the source has no row id and cip13_code is empty when all presentations are concerned. The 1.8.1 data has 5 exact duplicate rows (identical PROPRANOLOL 40 mg lines), dropped by the release; after that, rows are unique on x_natural_key.",
+  "atc_code: 14 values are ATC level 4 codes (5 characters) as the MITM list gives them; the ATC pattern covers levels 1 to 5.",
+  "airmid_row_id leaves out source_updated (x_row_id_exclude): file-level date of the source file (field_docs), 2026-11-03 on all 725 rows in the 1.8.1 data, so the id no longer changes for every row each time the source republishes. Distinct rows with and without it: 720 (after the 5 exact duplicates), so no new id repeats."
+ ]
 }

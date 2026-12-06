@@ -3,50 +3,57 @@
  "fields": [
   {
    "name": "company",
-   "description": "Company operating the authorised site, as published (\"AZIENDA\" / \"Denominazione\")",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "town",
-   "description": "Town of the site, taken from the published address (postcode removed); empty when the address cannot be split safely",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "province",
-   "description": "Italian province code (sigla) of the site, e.g. MI, RM, LT; \"RSM\" for San Marino; empty when not published",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "[A-Z]{2,3}"
+   },
+   "x_vocabulary": "Italian province code (sigla)",
+   "x_reviewed": true
   },
   {
    "name": "region",
-   "description": "Italian region of the province (added by Airmid Éireann from the province code); \"San Marino\" for RSM",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "site_type",
-   "description": "Which AIFA list the site is on: \"medicinali\" (medicines), \"gas medicinali\" (medical gases) or \"sostanze attive\" (active substances: manufacture or import)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "list_date",
-   "description": "Date of the AIFA list (YYYY-MM-DD), from the file name",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "sites",
-   "description": "Number of AIFA-listed sites behind this row: more than 1 when one company has several sites in the same town on the same list (the street, which tells them apart, is not kept). Added in 1.8.1.",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -65,9 +72,7 @@
   "records": 686,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "_primary_key": [
-   "airmid_row_id; rows are unique on ['company', 'town', 'province', 'region', 'site_type', 'list_date'] (some empty where not applicable)"
-  ]
- }
+ "x_decisions": [
+  "No primary key: the collector merges rows that are identical without the street, so company + town + province + region + site_type + list_date is unique by construction, but town (6 rows), province (1) and region (1) can be empty; airmid_row_id with that x_natural_key."
+ ]
 }

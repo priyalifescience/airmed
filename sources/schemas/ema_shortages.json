@@ -3,78 +3,91 @@
  "fields": [
   {
    "name": "medicine",
-   "description": "Medicine affected",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "inn",
-   "description": "International non-proprietary name or common name",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Shortage status",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_area",
-   "description": "Therapeutic areas (MeSH)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "forms",
-   "description": "Pharmaceutical forms affected",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "strengths",
-   "description": "Strengths affected",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "alternatives_available",
-   "description": "Whether alternatives are available",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "Not stated",
+    "Unknown"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "start_date",
-   "description": "Start of the shortage",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/\\d{4}"
+   },
+   "x_reviewed": true
   },
   {
    "name": "expected_resolution",
-   "description": "Expected resolution",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "first_published",
-   "description": "First published by EMA",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/\\d{4}"
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Last updated by EMA",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/\\d{4}"
+   },
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "EMA shortage page",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -86,5 +99,12 @@
  "x_inference": {
   "records": 86,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key url: EMA publishes no shortage id and medicine repeats (Respreeza has two shortage pages), so the EMA page URL is the only unique field.",
+  "start_date, first_published, last_updated are DD/MM/YYYY as EMA publishes them (the collector does not convert them): string + pattern. OPEN, phase B: the collector converts them to YYYY-MM-DD (spec section 3) and says so in the modification note; the type then becomes date. Every value changes form in that release, so G7 must treat it as an intended conversion, not a schema break.",
+  "expected_resolution is free text (e.g. 'End of 2025', 'Expected to continue until Q1 2027.', '2028'), not a date: string.",
+  "alternatives_available: 'Unknown' (4 rows) and 'Not stated' (1 row) are legacy placeholders.",
+  "inn, forms and strengths hold ';'-joined values as one string in the JSON copy too, so they stay string."
+ ]
 }

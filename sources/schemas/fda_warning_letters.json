@@ -3,86 +3,100 @@
  "fields": [
   {
    "name": "company",
-   "description": "Company (legal entity, with any 'dba' trading name) the letter was issued to, as FDA lists it; empty when the recipient is or may be an individual (see company_withheld)",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "company_withheld",
-   "description": "\"yes\" when Airmid blanked the recipient name, URL and case number because the recipient is or may be a person (clinical investigator or IRB subject, credentials such as M.D. or Ph.D., or no sign of an organisation in the name); else \"no\"",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "issuing_office",
-   "description": "FDA centre or office that issued the letter, as FDA lists it (e.g. Center for Drug Evaluation and Research (CDER), Center for Devices and Radiological Health)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "subject",
-   "description": "Subject line FDA gives the letter (e.g. CGMP/Finished Pharmaceuticals/Adulterated)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "product_area",
-   "description": "Human medical product area(s) the letter concerns, derived by Airmid from the issuing office and subject: drugs, biologics, devices",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "letter_issue_date",
-   "description": "Date FDA issued the letter (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "posted_date",
-   "description": "Date FDA posted the letter on fda.gov (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "response_letter_date",
-   "description": "Date of the company's posted response letter, if FDA posted one; empty otherwise (a non-empty value is the response letter flag)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "closeout_date",
-   "description": "Date of FDA's close-out letter (FDA judged the violations addressed); empty while not closed out",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "fda_case_number",
-   "description": "FDA case (MARCS-CMS) number taken from the letter's URL; empty when withheld",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d+"
+   },
+   "x_vocabulary": "FDA MARCS-CMS case number",
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "Letter page on fda.gov; empty when withheld",
    "type": "string",
-   "format": "uri"
+   "format": "uri",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
  "x_primary_key": "airmid_row_id",
+ "x_keep_exact_duplicates": "Each row is one warning letter. When the recipient may be a person, the company name, the letter URL and the FDA case number are blanked (company_withheld = yes), so two letters with the same office, subject and dates can be identical rows; they are kept as separate records.",
  "x_inference": {
   "records": 1768,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "Key: airmid_row_id. url and fda_case_number are empty on the 143 withheld rows, and fda_case_number repeats (719809 on letters to two companies; 672951 and 625254 listed twice with different posted dates); no natural key.",
+  "9 CSV rows are exact copies of another row (5 groups, 14 rows, all company_withheld = yes; e.g. 5 identical CDER rows of 2025-09-09). The collector writes one row per letter and blanks name, URL and case number when the name may be a person, so these are 9 distinct letters: x_keep_exact_duplicates tells the release not to drop them, and each copy gets its own airmid_row_id (occurrence number appended to the canonical row).",
+  "fda_case_number: string (an identifier), pattern ^\\d+$ (6 digits today).",
+  "company_withheld: boolean with trueValues [\"yes\"] / falseValues [\"no\"], exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are).",
+  "issuing_office names FDA units, not companies: no x_entity."
+ ]
 }

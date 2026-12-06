@@ -11,7 +11,8 @@ Reads <out>/<key>/<key>.json (the authoritative copy: lists are real lists, numb
 - the primary key is the first single field, or pair of fields, that is non-empty and unique in every row; when there
   is none, the schema asks for the content-derived `airmid_row_id`.
 Every proposal that needs a human look is listed under `x_review`. Re-running keeps hand edits: fields whose schema
-entry carries `"x_reviewed": true` are left exactly as they are.
+entry carries `"x_reviewed": true` are left exactly as they are, and a reviewed dataset (one with `x_decisions`)
+keeps its primaryKey / x_primary_key / x_natural_key and decisions unless a key field has gone from the data.
 """
 
 import csv
@@ -31,7 +32,8 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 DATETIME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$")
 YEAR_RE = re.compile(r"^(1[89]|20)\d{2}$")
 YEARMONTH_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
-PARTIAL_DATE_RE = r"^\d{4}(-\d{2}(-\d{2})?)?$"
+# Patterns written into schemas carry no ^/$ (XML Schema style, ADS-1); they are applied with re.fullmatch.
+PARTIAL_DATE_RE = r"\d{4}(-\d{2}(-\d{2})?)?"
 URL_RE = re.compile(r"^https?://\S+$")
 
 # Field names that hold codes or identifiers: always string, never integer (leading zeros, check digits, schemes).
@@ -42,14 +44,14 @@ CODE_NAME = re.compile(r"(^|_)(id|ids|code|codes|number|numbers|no|ndc|nct|din|f
 
 # Identifier patterns (ADS-1 section 5.1). Added only when every value matches.
 PATTERNS = [
-    (re.compile(r"(^|_)atc(_code)?s?$", re.I), r"^[A-Z](\d{2}([A-Z]([A-Z](\d{2})?)?)?)?$", "ATC"),
-    (re.compile(r"(^|_)nct(_id)?s?$", re.I), r"^NCT\d{8}$", "NCT ID"),
-    (re.compile(r"(^|_)lei$", re.I), r"^[A-Z0-9]{18}\d{2}$", "GLEIF LEI"),
-    (re.compile(r"(^|_)(wikidata_)?qid$", re.I), r"^Q[1-9]\d*$", "Wikidata QID"),
-    (re.compile(r"(^|_)ror(_id)?$", re.I), r"^0[a-z0-9]{6}\d{2}$", "ROR"),
-    (re.compile(r"(^|_)unii$", re.I), r"^[A-Z0-9]{10}$", "UNII"),
-    (re.compile(r"(^|_)(country_)?iso2$|(^|_)country_code$", re.I), r"^[A-Z]{2}$", "ISO 3166-1 alpha-2"),
-    (re.compile(r"(^|_)eu_(product_)?number$", re.I), r"^EU/[1-2]/\d{2}/\d{3,4}(/\d{3,4})?$", "EU product number"),
+    (re.compile(r"(^|_)atc(_code)?s?$", re.I), r"[A-Z](\d{2}([A-Z]([A-Z](\d{2})?)?)?)?", "ATC"),
+    (re.compile(r"(^|_)nct(_id)?s?$", re.I), r"NCT\d{8}", "NCT ID"),
+    (re.compile(r"(^|_)lei$", re.I), r"[A-Z0-9]{18}\d{2}", "GLEIF LEI"),
+    (re.compile(r"(^|_)(wikidata_)?qid$", re.I), r"Q[1-9]\d*", "Wikidata QID"),
+    (re.compile(r"(^|_)ror(_id)?$", re.I), r"0[a-z0-9]{6}\d{2}", "ROR"),
+    (re.compile(r"(^|_)unii$", re.I), r"[A-Z0-9]{10}", "UNII"),
+    (re.compile(r"(^|_)(country_)?iso2$|(^|_)country_code$", re.I), r"[A-Z]{2}", "ISO 3166-1 alpha-2"),
+    (re.compile(r"(^|_)eu_(product_)?number$", re.I), r"EU/[1-2]/\d{2}/\d{3,4}(/\d{3,4})?", "EU product number"),
 ]
 
 
@@ -85,13 +87,15 @@ def infer_field(name: str, values: list, doc: str) -> tuple:
             review.append("list with ';' inside an item: kept as string (JSON copy is authoritative)")
         else:
             field.update(type="list", delimiter="; ")
-            sub, _ = infer_field(name + "[]", items, "")
+            sub, sub_review = infer_field(name + "[]", items, "")
             field["itemType"] = sub["type"] if sub["type"] in ("string", "integer", "number", "date", "boolean") else "string"
-        return field, review
+            review.extend(f"list items: {r}" for r in sub_review)  # e.g. 8-K item numbers "1.01" are codes
+        return _required(field, values, n_empty), review
 
     if present and all(isinstance(v, bool) for v in present):
-        field["type"] = "boolean"
-        return field, review
+        # the CSV writer turns JSON true/false into True/False (output._cell keeps the value, csv writes str())
+        field.update(type="boolean", trueValues=["True"], falseValues=["False"])
+        return _required(field, values, n_empty), review
 
     strs = [_str(v) for v in present]
     is_code = bool(CODE_NAME.search(name))
@@ -110,7 +114,7 @@ def infer_field(name: str, values: list, doc: str) -> tuple:
         field.update(type="yearmonth")
     elif _all(strs, lambda s: YEAR_RE.match(s)) and re.search(r"year|period", name, re.I):
         field.update(type="year")
-    elif _all(strs, lambda s: re.match(PARTIAL_DATE_RE, s)) and re.search(r"date|_at$|period", name, re.I):
+    elif _all(strs, lambda s: re.fullmatch(PARTIAL_DATE_RE, s)) and re.search(r"date|_at$|period", name, re.I):
         field.update(type="string", constraints={"pattern": PARTIAL_DATE_RE})
         review.append("partial dates (YYYY / YYYY-MM / YYYY-MM-DD) in one column: string + pattern")
     elif _all(strs, lambda s: INT_RE.match(s)) and not is_code:
@@ -134,7 +138,7 @@ def infer_field(name: str, values: list, doc: str) -> tuple:
         for name_rx, pattern, vocab in PATTERNS:
             if name_rx.search(name):
                 rx = re.compile(pattern)
-                bad = [s for s in strs if not rx.match(s)]
+                bad = [s for s in strs if not rx.fullmatch(s)]
                 if not bad:
                     field.setdefault("constraints", {})["pattern"] = pattern
                     field["x_vocabulary"] = vocab
@@ -144,9 +148,14 @@ def infer_field(name: str, values: list, doc: str) -> tuple:
                                   f"e.g. {sorted(set(bad))[:5]}; no pattern set")
                 break
 
+    return _required(field, values, n_empty), review
+
+
+def _required(field: dict, values: list, n_empty: int) -> dict:
+    """Mark a field required when it is never empty today."""
     if n_empty == 0 and values:
         field.setdefault("constraints", {})["required"] = True
-    return field, review
+    return field
 
 
 def primary_key(names: list, records: list, dimension_types: dict = None) -> list:
@@ -224,19 +233,38 @@ def infer(key: str, out_dir: Path, registry: dict, previous: dict = None) -> dic
         "fields": fields,
         "missingValues": [""],
     }
-    pk = (previous or {}).get("primaryKey") if (previous or {}).get("x_reviewed_primary_key") else primary_key(names, records, {f["name"]: f["type"] for f in fields})
-    if pk:
-        schema["primaryKey"] = pk
+    prev = previous or {}
+    # A reviewed dataset (it carries x_decisions, or the older x_reviewed_primary_key flag) keeps its hand-chosen key
+    # and decisions; the key is re-inferred only when one of its fields has gone from the data.
+    reviewed_root = "x_decisions" in prev or bool(prev.get("x_reviewed_primary_key"))
+    key_fields = list(prev.get("primaryKey") or []) + list(prev.get("x_natural_key") or [])
+    if reviewed_root and (prev.get("primaryKey") or prev.get("x_primary_key")) and set(key_fields) <= set(names):
+        for k in ("primaryKey", "x_primary_key", "x_natural_key", "x_reviewed_primary_key"):
+            if k in prev:
+                schema[k] = prev[k]
     else:
-        schema["x_primary_key"] = "airmid_row_id"
-        natural = natural_key(names, records, {f["name"]: f["type"] for f in fields})
-        if natural:
-            # unique, but some of these fields are empty in some rows (not applicable), which a primaryKey forbids
-            schema["x_natural_key"] = natural
-            review["_primary_key"] = [f"airmid_row_id; rows are unique on {natural} (some empty where not applicable)"]
+        if reviewed_root:
+            review["_primary_key"] = ["the reviewed key names a field that is no longer in the data: key re-inferred"]
+        pk = primary_key(names, records, {f["name"]: f["type"] for f in fields})
+        if pk:
+            schema["primaryKey"] = pk
         else:
-            review["_primary_key"] = ["no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"]
-    schema["x_inference"] = {"records": len(records), "inferred_on": dt.date.today().isoformat()}
+            schema["x_primary_key"] = "airmid_row_id"
+            natural = natural_key(names, records, {f["name"]: f["type"] for f in fields})
+            if natural:
+                # unique, but some of these fields are empty in some rows (not applicable), which a primaryKey forbids
+                schema["x_natural_key"] = natural
+                review.setdefault("_primary_key", []).append(
+                    f"airmid_row_id; rows are unique on {natural} (some empty where not applicable)")
+            else:
+                review.setdefault("_primary_key", []).append(
+                    "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)")
+    if reviewed_root and not review and "x_inference" in prev:
+        schema["x_inference"] = prev["x_inference"]  # nothing new was inferred: a re-run leaves the file as it was
+    else:
+        schema["x_inference"] = {"records": len(records), "inferred_on": dt.date.today().isoformat()}
+    if "x_decisions" in prev:
+        schema["x_decisions"] = prev["x_decisions"]
     if review:
         schema["x_review"] = review
     return schema
@@ -255,7 +283,8 @@ def main(argv):
         except Exception as e:  # one bad dataset must not stop the rest
             print(f"FAIL {key}: {e}")
             continue
-        target.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        with open(target, "w", encoding="utf-8", newline="\n") as fh:  # LF on Windows too (repo files are LF)
+            fh.write(json.dumps(s, ensure_ascii=False, indent=1) + "\n")
         types = {}
         for f in s["fields"]:
             types[f["type"]] = types.get(f["type"], 0) + 1

@@ -3,102 +3,126 @@
  "fields": [
   {
    "name": "recall_number",
-   "description": "FDA recall number for the product (Z-NNNN-YYYY)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "Z-\\d{4}-\\d{4}"
+   },
+   "x_vocabulary": "FDA recall number",
+   "x_reviewed": true
   },
   {
    "name": "event_id",
-   "description": "FDA recall event id; one event can cover several products",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d+"
+   },
+   "x_reviewed": true
   },
   {
    "name": "classification",
-   "description": "FDA recall class: Class I (most serious), II or III",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Recall status (Ongoing, Completed, Terminated)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "recalling_firm",
-   "description": "Company that recalled the product",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "firm_country",
-   "description": "Country of the recalling firm",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "product_code",
-   "description": "FDA three-letter device product code (from the device recall endpoint, joined on recall number; empty if not matched)",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "N/A",
+    "NA"
+   ],
+   "x_vocabulary": "FDA device product code",
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "product_description",
-   "description": "Product description, shortened to 300 characters",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "reason_for_recall",
-   "description": "Reason for the recall, shortened to 1,000 characters",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "XXX"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "root_cause",
-   "description": "FDA-assigned root cause category (from the device recall endpoint; empty if not matched)",
-   "type": "string"
+   "type": "string",
+   "x_missing_meaning": {
+    "Pending": "root cause shown as 'Pending' by FDA (as published); kept as a value because empty means no match in the device recall endpoint"
+   },
+   "x_reviewed": true
   },
   {
    "name": "voluntary_mandated",
-   "description": "Whether the recall was voluntary (firm initiated) or FDA mandated",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "N/A"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "recall_initiation_date",
-   "description": "Date the recall was initiated (window: 2018-01-01 onwards)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "classification_date",
-   "description": "Date FDA classified the recall",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "report_date",
-   "description": "Date the recall appeared in the FDA Enforcement Report",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "termination_date",
-   "description": "Date FDA terminated the recall; empty while open",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -110,5 +134,13 @@
  "x_inference": {
   "records": 24284,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key recall_number (FDA's product recall number, Z-NNNN-YYYY, unique and never empty).",
+  "event_id: digits only today, kept as string (identifier) with pattern.",
+  "product_code: 'N/A' (64 rows) and 'NA' (5 rows) are legacy placeholders. Empty also means 'not matched to the device recall endpoint' (field_docs), so blanking them in 2.0.0 merges the two cases. No pattern: 1 published value 'DZi' (lower-case i) does not match ^[A-Z]{3}$.",
+  "reason_for_recall: 'XXX' (140 rows, 120 of them event 91134) is a legacy placeholder for no reason text.",
+  "voluntary_mandated: 'N/A' (1 row, Z-2636-2023) is a legacy placeholder.",
+  "root_cause: 'Pending' (53 rows) is kept as a published value in x_missing_meaning, not a placeholder, because empty already means 'not matched'."
+ ]
 }

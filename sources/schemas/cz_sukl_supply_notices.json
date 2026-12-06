@@ -3,97 +3,120 @@
  "fields": [
   {
    "name": "sukl_code",
-   "description": "SUKL code of the product variant",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{7}"
+   },
+   "x_vocabulary": "SUKL code",
+   "x_reviewed": true
   },
   {
    "name": "name",
-   "description": "Product name",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "pack_detail",
-   "description": "Strength, form and pack as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "registration_status_code",
-   "description": "SUKL registration status code",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "atc",
-   "description": "ATC code",
    "type": "string",
    "constraints": {
-    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$",
-    "required": true
+    "required": true,
+    "pattern": "[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?"
    },
-   "x_vocabulary": "ATC"
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "notice_type",
-   "description": "start, interruption, end or resumption of supply",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "(start|interruption|end|resumption)"
+   },
+   "x_reviewed": true
   },
   {
    "name": "effective_from",
-   "description": "Date the notice takes effect",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "notified_on",
-   "description": "Date of the notice",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "latest",
-   "description": "yes when this is the most recent valid notice for the product",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "replacement_sukl_code",
-   "description": "SUKL code of a suggested replacement, when given",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{6,7}(, \\d{6,7})*"
+   },
+   "x_vocabulary": "SUKL code",
+   "x_reviewed": true
   },
   {
    "name": "replacement_note",
-   "description": "Note on replacement, in Czech as published",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "."
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "reason",
-   "description": "Reason given for the interruption or end, in Czech as published",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "."
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "expected_resumption",
-   "description": "Expected date of resumption, when given",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -104,9 +127,11 @@
   "records": 84269,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "No natural key: 90 combinations of sukl_code, notice_type, effective_from and notified_on repeat with a different expected_resumption, latest flag or note (separate notices in SUKL's file; the collector already drops exact duplicates), so airmid_row_id.",
+  "replacement_sukl_code: one or more SUKL codes joined with ', ' as published (3 codes have 6 digits); kept as one string with a pattern, not a '; ' list.",
+  "replacement_note '.' (18 rows) and reason '.' (1 row): legacy placeholders meaning no text.",
+  "notice_type: closed list written by the collector (an unknown type refuses the run): pattern.",
+  "latest: boolean with trueValues [\"yes\"] / falseValues [\"no\"], exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are)."
+ ]
 }

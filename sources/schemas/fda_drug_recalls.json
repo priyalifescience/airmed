@@ -3,126 +3,148 @@
  "fields": [
   {
    "name": "recall_number",
-   "description": "FDA recall number for the product (D-NNNN-YYYY); a record without one (not yet classified) is left out",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "FDA recall number",
+   "x_reviewed": true
   },
   {
    "name": "event_id",
-   "description": "FDA recall event id; one event can cover several products",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d+"
+   },
+   "x_vocabulary": "FDA recall event id",
+   "x_reviewed": true
   },
   {
    "name": "classification",
-   "description": "FDA recall class: Class I (most serious), II or III",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "Class (I|II|III)"
+   },
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Recall status (Ongoing, Completed, Terminated)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "recalling_firm",
-   "description": "Company that recalled the product, as FDA writes it. Blanked when the name does not read as an organisation (it may be a person); Airmid never publishes personal names, and a few small firms are blanked as a result",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "firm_withheld",
-   "description": "yes = the recalling firm's name was blanked by the privacy rule; no = the name is shown",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "firm_country",
-   "description": "Country of the recalling firm",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "product_description",
-   "description": "Product description, shortened to 300 characters; firm phone numbers / e-mail addresses replaced by \"[phone removed]\" / \"[e-mail removed]\"; blanked when the firm is withheld and the text repeats its name",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "reason_for_recall",
-   "description": "Reason for the recall, shortened to 1,000 characters (same marker and blanking rules as product_description)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "voluntary_mandated",
-   "description": "Whether the recall was voluntary (firm initiated) or FDA mandated",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "N/A"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "initial_firm_notification",
-   "description": "How the firm first notified customers (Letter, E-Mail, Press Release, ...)",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "N/A"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "product_ndc",
-   "description": "Product NDCs (labeler-product) that openFDA matched to the recall; filled for about one recall in six. Joins to fda_ndc_directory.product_ndc",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_vocabulary": "NDC (labeler-product)",
+   "x_reviewed": true
   },
   {
    "name": "brand_name",
-   "description": "Brand names from openFDA's match (same coverage as product_ndc)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "generic_name",
-   "description": "Generic names from openFDA's match (same coverage as product_ndc)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "recall_initiation_date",
-   "description": "Date the recall was initiated (all years openFDA holds; earliest 2004)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "classification_date",
-   "description": "Date FDA classified the recall",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "report_date",
-   "description": "Date the recall appeared in the FDA Enforcement Report",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "termination_date",
-   "description": "Date FDA terminated the recall; empty while open",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -134,5 +156,13 @@
  "x_inference": {
   "records": 18201,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key recall_number: FDA's product recall number, unique and never empty (18,201 rows, no exact duplicate rows). No pattern: 2,595 values do not follow D-NNNN-YYYY (older forms such as D-298-2016, D1834-2015, D-66637-001, D-1211-216).",
+  "recall_number: one row (event 89918, recall initiated 2022-04-04) holds 'N/A' as published by openFDA. It is unique, so it stays a key value; the collector skips only records with an empty recall number, so this is flagged for the collector, not changed here.",
+  "firm_withheld: boolean with trueValues ['yes'] / falseValues ['no'] as the CSV holds them (spec 4.2 _withheld booleans). recalling_firm is empty in exactly the 96 withheld rows.",
+  "voluntary_mandated 'N/A' (23 rows) and initial_firm_notification 'N/A' (199 rows) are legacy placeholders for a missing value: field missingValues until 2.0.0, data unchanged (as in fda_device_recalls). 'Other' (182 rows) is a real category.",
+  "product_ndc, brand_name, generic_name: JSON lists with no ';' inside an item: list. Every product_ndc item is a labeler-product NDC (4-5 digits, hyphen, 3-4 digits).",
+  "firm_country: country names as FDA writes them (e.g. 'Korea (the Republic of)'), not codes: no x_vocabulary; empty in 1 row."
+ ]
 }

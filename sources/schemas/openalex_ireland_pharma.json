@@ -3,117 +3,147 @@
  "fields": [
   {
    "name": "openalex_id",
-   "description": "OpenAlex work id (W...)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "W[1-9]\\d*"
+   },
+   "x_vocabulary": "OpenAlex work ID",
+   "x_reviewed": true
   },
   {
    "name": "doi",
-   "description": "DOI, without the https://doi.org/ prefix",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "10\\.\\d{4,9}/\\S+"
+   },
+   "x_vocabulary": "DOI",
+   "x_reviewed": true
   },
   {
    "name": "title",
-   "description": "Work title",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "publication_year",
-   "description": "Publication year",
-   "type": "integer",
+   "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "publication_date",
-   "description": "Publication date (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "type",
-   "description": "OpenAlex work type (article, review, preprint, ...)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "venue",
-   "description": "Journal, repository or other source of the primary location",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "oa_status",
-   "description": "Open-access status (gold, green, hybrid, bronze, diamond, closed)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "is_oa",
-   "description": "Whether the work is open access",
-   "type": "boolean"
+   "type": "boolean",
+   "trueValues": [
+    "True"
+   ],
+   "falseValues": [
+    "False"
+   ],
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "cited_by_count",
-   "description": "Citations counted by OpenAlex on the retrieval date",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "irish_institutions",
-   "description": "Institutions in Ireland (country code IE) on the work's affiliations",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "primary_topic",
-   "description": "OpenAlex primary topic",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "primary_subfield",
-   "description": "Subfield of the primary topic",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "matched_topics",
-   "description": "The work's topics that matched the filter (field 'Pharmacology, Toxicology and Pharmaceutics', or the medicinal-chemistry topics T10211/T10274)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "filter_basis",
-   "description": "field30 = has a topic in OpenAlex field 30 'Pharmacology, Toxicology and Pharmaceutics'; medchem = no field-30 topic but has topic 'Computational Drug Discovery Methods' or 'Synthesis and biological activity'",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "is_retracted",
-   "description": "Whether OpenAlex marks the work as retracted",
-   "type": "boolean"
+   "type": "boolean",
+   "trueValues": [
+    "True"
+   ],
+   "falseValues": [
+    "False"
+   ],
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -125,5 +155,10 @@
  "x_inference": {
   "records": 3575,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "publication_year: calendar year typed year (the JSON copy holds integers; always the year of publication_date).",
+  "Booleans: trueValues/falseValues are the CSV text True/False (the JSON copy holds real booleans).",
+  "irish_institutions: list of institution names (x_entity organisation); no item contains ';'. venue is a journal or repository, not an organisation column."
+ ]
 }

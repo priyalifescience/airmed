@@ -3,81 +3,83 @@
  "fields": [
   {
    "name": "dataset",
-   "description": "hlth_sha11_hc = by function (ICHA-HC); hlth_sha11_hf = by financing scheme (ICHA-HF)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat table code",
+   "x_reviewed": true
   },
   {
    "name": "country_code",
-   "description": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
    "type": "string",
-   "x_vocabulary": "ISO 3166-1 alpha-2",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "([A-Z]{2}|E[AU]\\d{2}(_\\d{4})?)"
+   },
+   "x_vocabulary": "Eurostat geo",
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Country or aggregate as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Reference year",
    "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "category_code",
-   "description": "ICHA-HC function code (hc table, e.g. TOT_HC, HC51 pharmaceuticals) or ICHA-HF financing scheme code (hf table, e.g. HF1 government/compulsory, HF3 out-of-pocket)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "ICHA-HC / ICHA-HF (SHA 2011), Eurostat codes",
+   "x_reviewed": true
   },
   {
    "name": "category",
-   "description": "Function or financing scheme as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit_code",
-   "description": "MIO_EUR = million euro, EUR_HAB = euro per inhabitant, PPS_HAB = PPS per inhabitant, PC_GDP = % of GDP, PC_CHE = % of current health expenditure",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat unit",
+   "x_reviewed": true
   },
   {
    "name": "unit",
-   "description": "Unit as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "value",
-   "description": "Value as published; empty when Eurostat publishes no value (see flags)",
    "type": "number",
-   "constraints": {
-    "required": true
-   }
+   "x_reviewed": true
   },
   {
    "name": "flags",
-   "description": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status",
-   "type": "string"
+   "type": "string",
+   "x_vocabulary": "Eurostat observation status flags",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -94,9 +96,9 @@
   "records": 156526,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "country_code": [
-   "ISO 3166-1 alpha-2: 5871 of 156526 values do not match the pattern, e.g. ['EA19', 'EA20', 'EA21', 'EU15', 'EU27_2007']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "country_code is Eurostat's GEO code, not ISO 3166-1 alpha-2: Greece is EL, and EU/euro-area aggregates (EU27_2020, EU28, EU27_2007, EU15, EA19, EA20, EA21; 5,871 rows) are not countries. x_vocabulary 'Eurostat geo' and pattern ^([A-Z]{2}|E[AU]\\d{2}(_\\d{4})?)$, the same as in every Eurostat table, which matches all 156,526 values. An ISO column (_iso2) is v1.9 scope.",
+  "value: not required although never empty today: the collector writes an empty value when Eurostat publishes a flag without a figure (field_docs). No x_unit or x_currency: the unit differs per row (unit_code MIO_EUR, EUR_HAB, PPS_HAB, PC_GDP, PC_CHE).",
+  "Key: dataset + country_code + year + category_code + unit_code, unique and never empty."
+ ]
 }

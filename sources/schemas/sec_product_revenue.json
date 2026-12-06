@@ -3,181 +3,200 @@
  "fields": [
   {
    "name": "company",
-   "description": "SEC registrant name, from the submissions API",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "company_slug",
-   "description": "Priya Life Science company key (the company list is fixed in the collector)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "cik",
-   "description": "SEC Central Index Key, 10 digits",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{10}"
+   },
+   "x_vocabulary": "SEC CIK",
+   "x_reviewed": true
   },
   {
    "name": "concept",
-   "description": "XBRL revenue element the fact is tagged with (us-gaap or ifrs-full), e.g. us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "XBRL element (us-gaap / ifrs-full)",
+   "x_reviewed": true
   },
   {
    "name": "axis",
-   "description": "Product dimension of the fact: srt:ProductOrServiceAxis, ifrs-full:ProductsAndServicesAxis, or a company axis whose name contains 'Product'",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "member",
-   "description": "Product member exactly as tagged (QName). Company members (e.g. pfe:IbranceMember) are usually a medicine or product group; standard members (us-gaap:ProductMember, us-gaap:RoyaltyMember) are revenue types",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "member_label",
-   "description": "The company's own standard label for the member, from the filing's label linkbase (e.g. 'Ibrance [Member]'); empty when the filing gives none",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "geography",
-   "description": "Member of the geographical axis on the same fact (e.g. country:US, srt:NonUsMember); empty when the fact has no geography (usually the worldwide figure)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "other_dimensions",
-   "description": "All other dimensions on the fact, as 'axis=member' (geography, segment, reporting unit, consolidation item)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "period_start",
-   "description": "First day of the reporting period (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "period_end",
-   "description": "Last day of the reporting period (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "period_months",
-   "description": "Length of the period in months, rounded (3 = quarter, 6/9 = year to date, 12 = year)",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "mo",
+   "x_reviewed": true
   },
   {
    "name": "value",
-   "description": "Amount as tagged, in the unit given (not scaled; 'decimals' gives the rounding)",
    "type": "number",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit",
-   "description": "Unit of the value, e.g. iso4217:USD, iso4217:DKK, iso4217:GBP",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "iso4217:[A-Z]{3}"
+   },
+   "x_vocabulary": "ISO 4217 (XBRL iso4217 unit)",
+   "x_reviewed": true
   },
   {
    "name": "decimals",
-   "description": "XBRL decimals attribute: -6 means rounded to millions",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "(-?\\d+|INF)"
+   },
+   "x_reviewed": true
   },
   {
    "name": "form",
-   "description": "Form of the report the value was taken from (the most recently filed report for that period)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "filing_fiscal_year",
-   "description": "dei:DocumentFiscalYearFocus of that report",
    "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "filing_fiscal_period",
-   "description": "dei:DocumentFiscalPeriodFocus of that report (Q1, Q2, Q3, FY)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "accession",
-   "description": "SEC accession number of that report",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{10}-\\d{2}-\\d{6}"
+   },
+   "x_vocabulary": "SEC accession number",
+   "x_reviewed": true
   },
   {
    "name": "filed",
-   "description": "Filing date of that report (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "filing_url",
-   "description": "Folder of that report on sec.gov",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
  "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "cik",
+  "concept",
+  "axis",
+  "member",
+  "other_dimensions",
+  "period_start",
+  "period_end",
+  "unit"
+ ],
  "x_inference": {
   "records": 23494,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "decimals": [
-   "23474/23494 values parse as number; failing examples ['INF', 'INF', 'INF', 'INF', 'INF']"
-  ],
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "Key: airmid_row_id. The collector keeps one row per cik + concept + axis + member + other_dimensions + period_start + period_end + unit (x_natural_key; unique in all 23,494 rows), but other_dimensions is empty on 5,658 rows, which a primaryKey forbids.",
+  "decimals: string. It is the XBRL decimals attribute, an integer or 'INF' (exact value; 20 rows): a code, not a quantity. Pattern ^(-?\\d+|INF)$.",
+  "value: no x_currency, because the currency differs per row (unit: iso4217:USD, DKK, EUR, JPY, GBP); amounts are not scaled. value is negative on 85 rows: no minimum.",
+  "period_months: x_unit 'mo', minimum 0."
+ ]
 }

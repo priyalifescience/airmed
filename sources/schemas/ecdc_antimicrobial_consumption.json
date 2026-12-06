@@ -3,88 +3,93 @@
  "fields": [
   {
    "name": "table",
-   "description": "ECDC table number in the downloadable tables (D1-D24)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "D\\d{1,2}"
+   },
+   "x_reviewed": true
   },
   {
    "name": "table_title",
-   "description": "ECDC table title as published (states the sector, ATC group, years and unit)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "sector",
-   "description": "Community (primary care), Hospital, or Community and hospital (total care)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "WHO ATC code or group (e.g. J01A, J01DH, J02AA01); two codes joined by + where ECDC reports them together; empty for the AWaRe 'Reserve' share (D24)",
    "type": "string",
-   "x_vocabulary": "ATC"
+   "constraints": {
+    "pattern": "[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?(\\+[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?)?"
+   },
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "atc_group",
-   "description": "Name of the antimicrobial group as worded by ECDC",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Country, or EU/EEA population-weighted mean ('EU/EEA' = countries with consistent reporting for all years of the table, 'Reported EU/EEA' = all reported data); footnote markers removed",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "country_label",
-   "description": "Country label exactly as in the ECDC table, including footnote markers: (a) Finland includes remote primary healthcare centres and nursing homes; (b) Portugal covers public hospitals in mainland and Madeira; * and ** mark the different EU/EEA means",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Year of consumption",
    "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "value",
-   "description": "Consumption as published; empty = not reported by the country for that sector and year",
-   "type": "number"
+   "type": "number",
+   "x_reviewed": true
   },
   {
    "name": "unit",
-   "description": "DDD per 1 000 inhabitants per day (WHO defined daily doses), or for D24 the share of 'Reserve' antibiotics in all hospital antibiotic consumption as a fraction (0.05 = 5%)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "ecdc_trend",
-   "description": "ECDC's own trend test over the table's period: increase, decrease, no significant trend, or not assessed (missing data or data-source change); empty in D17",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "ecdc_cagr",
-   "description": "ECDC's compound annual growth rate over the table's period, as a fraction (-0.026 = -2.6% a year); empty where ECDC did not calculate it",
-   "type": "number"
+   "type": "number",
+   "x_unit": "1",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -92,19 +97,18 @@
  ],
  "primaryKey": [
   "table",
-  "sector",
   "atc_group",
   "country",
-  "year",
-  "unit"
+  "year"
  ],
  "x_inference": {
   "records": 6192,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "atc_code": [
-   "ATC: 26 of 5892 values do not match the pattern, e.g. ['A07AA09+A07AA12']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "value: the unit differs by row (DDD per 1 000 inhabitants per day, or a 0-1 share in table D24) and is given in the unit column, so there is no single x_unit",
+  "atc_code: 26 values are two ATC codes joined by '+' (A07AA09+A07AA12), as ECDC reports them together (registry field_docs); the pattern allows one code or two joined by '+'",
+  "ecdc_cagr: a fraction (-0.026 = -2.6% a year), x_unit 1",
+  "primary key: table + atc_group + country + year (sector and unit follow from the table; table D17 has two ATC groups per country and year); unique on every row"
+ ]
 }

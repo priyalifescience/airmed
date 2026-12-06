@@ -3,68 +3,74 @@
  "fields": [
   {
    "name": "freq",
-   "description": "A = annual (all partners); M = monthly (partners WORLD, EXT_EU27_2020 and INT_EU27_2020 only)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "SDMX frequency code (CL_FREQ)",
+   "x_reviewed": true
   },
   {
    "name": "period",
-   "description": "Year (YYYY) or month (YYYY-MM)",
    "type": "string",
    "constraints": {
-    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{4}(-(0[1-9]|1[0-2]))?"
+   },
+   "x_reviewed": true
   },
   {
    "name": "reporter_code",
-   "description": "Reporting (declaring) country, Eurostat Comext code (GR = Greece); EU27_2020 = the EU as a whole",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "([A-Z]{2}|EU27_2020)"
+   },
+   "x_vocabulary": "Eurostat Comext reporter code",
+   "x_reviewed": true
   },
   {
    "name": "reporter",
-   "description": "Reporting country as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "partner_code",
-   "description": "Partner country or grouping, Eurostat Comext code (WORLD, EXT_EU27_2020 = extra-EU, INT_EU27_2020 = intra-EU, country codes and other groupings)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "Eurostat Comext partner code",
+   "x_reviewed": true
   },
   {
    "name": "partner",
-   "description": "Partner country or grouping as labelled by Eurostat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "flow",
-   "description": "import or export, as declared by the reporter",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "value_eur",
-   "description": "Trade value of SITC 54 medicinal and pharmaceutical products in euro (not thousands); cells Eurostat does not publish are left out",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_currency": "EUR",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -74,18 +80,16 @@
   "freq",
   "period",
   "reporter_code",
-  "reporter",
   "partner_code",
-  "partner",
   "flow"
  ],
  "x_inference": {
   "records": 207443,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "period": [
-   "partial dates (YYYY / YYYY-MM / YYYY-MM-DD) in one column: string + pattern"
-  ]
- }
+ "x_decisions": [
+  "Primary key freq + period + reporter_code + partner_code + flow (the SDMX series key plus time; product SITC 54 and the euro indicator are fixed). The labels reporter and partner follow their codes, so they are left out of the key the inference proposed.",
+  "period: mixed annual (YYYY, freq A) and monthly (YYYY-MM, freq M) periods: string + pattern; freq gives the precision.",
+  "partner_code: country codes plus groupings (WORLD, EXT_EU27_2020, INT_EU27_2020, EXT_EA, EXT_EA21, EXT_EU, INT_EA, INT_EA21, INT_EU); no pattern."
+ ]
 }

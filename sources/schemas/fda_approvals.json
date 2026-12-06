@@ -3,71 +3,95 @@
  "fields": [
   {
    "name": "application_number",
-   "description": "FDA application number",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z]{3,4}\\d{6}"
+   },
+   "x_vocabulary": "FDA application number",
+   "x_reviewed": true
   },
   {
    "name": "application_type",
-   "description": "NDA (new drug), BLA (biologic) or ANDA (generic)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "sponsor_name",
-   "description": "Sponsor",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "brand_names",
-   "description": "Brand names of the products",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "active_ingredients",
-   "description": "Active ingredients",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "dosage_forms",
-   "description": "Dosage forms",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "missingValues": [
+    "",
+    "N/A",
+    "UNKNOWN"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "routes",
-   "description": "Routes",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "missingValues": [
+    "",
+    "N/A",
+    "UNKNOWN"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "approval_date",
-   "description": "Approval date of the original submission (all years openFDA holds; earliest 1939). If an application lists several approved ORIG submissions, the earliest is used",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "review_priority",
-   "description": "STANDARD or PRIORITY review",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "N/A",
+    "UNKNOWN"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "submission_class",
-   "description": "Submission class (e.g. Type 1 - New Molecular Entity)",
-   "type": "string"
+   "type": "string",
+   "x_missing_meaning": {
+    "Not Applicable": "Submission class published by FDA as 'Not Applicable' (517 rows, all ANDA applications); a value, not missing"
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -80,9 +104,11 @@
   "records": 25520,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "brand_names": [
-   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
-  ]
- }
+ "x_decisions": [
+  "Key: application_number (unique, never empty).",
+  "brand_names: 16 brand names contain ';' themselves (e.g. 'EFAVIRENZ; EMTRICITABINE; TENOFOVIR DISOPROXIL FUMARATE'), so the CSV cell cannot be split safely: string; the JSON copy (a list) is authoritative.",
+  "review_priority: 'UNKNOWN' (174 rows) and 'N/A' (2) are openFDA placeholders for a priority that is not recorded (field_docs: STANDARD or PRIORITY): field-level missing values, data unchanged.",
+  "routes and dosage_forms: whole-cell 'N/A' / 'UNKNOWN' (routes 18 rows, dosage_forms 2) declared as missing values; one routes list holds 'N/A' as an item beside INJECTION (ANDA077393), which missingValues cannot cover.",
+  "submission_class 'Not Applicable' (517 rows, all ANDA) is the class FDA publishes, not a missing value: x_missing_meaning."
+ ]
 }

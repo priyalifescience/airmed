@@ -3,139 +3,138 @@
  "fields": [
   {
    "name": "country_code",
-   "description": "ISO 3166-1 alpha-3 code as used by the OECD (XKV = Kosovo)",
    "type": "string",
-   "x_vocabulary": "ISO 3166-1 alpha-2",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z]{3}"
+   },
+   "x_vocabulary": "ISO 3166-1 alpha-3",
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Country as labelled by the OECD",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "function_code",
-   "description": "SHA health function: HC51 pharmaceuticals and other medical non-durable goods (the OECD 'pharmaceutical spending' indicator), HC511 prescribed medicines, HC512 over-the-counter medicines, HC513 other medical non-durable goods",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "SHA health function",
+   "x_reviewed": true
   },
   {
    "name": "function",
-   "description": "Health function label",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "financing_code",
-   "description": "Financing scheme: _T total, HF1 government/compulsory schemes, HF2 voluntary schemes, HF3 household out-of-pocket payments",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "SHA financing scheme",
+   "x_reviewed": true
   },
   {
    "name": "financing",
-   "description": "Financing scheme label",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit_code",
-   "description": "PT_EXP_HLTH % of current health expenditure, PT_B1GQ % of GDP, USD_PPP_PS US dollars per person PPP, XDC national currency",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit",
-   "description": "Unit label",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "price_base",
-   "description": "Current prices, Constant prices (base year in base_year), or Not applicable for shares",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_missing_meaning": {
+    "Not applicable": "No price base: the unit is a share (% of current health expenditure or % of GDP)"
+   },
+   "x_reviewed": true
   },
   {
    "name": "base_year",
-   "description": "Base year for constant prices; empty otherwise",
-   "type": "year"
+   "type": "year",
+   "x_reviewed": true
   },
   {
    "name": "unit_multiplier",
-   "description": "Units or Millions (national-currency values are in millions)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Reference year",
    "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "value",
-   "description": "Value as published by the OECD",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "minimum": 0
+   },
+   "x_reviewed": true
   },
   {
    "name": "flags",
-   "description": "OECD observation status codes, ';'-joined: B break in series, D definition differs, E estimated, P provisional",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
- "x_primary_key": "airmid_row_id",
- "x_natural_key": [
+ "primaryKey": [
   "country_code",
-  "country",
   "function_code",
-  "function",
   "financing_code",
-  "financing",
   "unit_code",
-  "unit",
-  "base_year",
-  "unit_multiplier",
+  "price_base",
   "year"
  ],
  "x_inference": {
   "records": 71250,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "country_code": [
-   "ISO 3166-1 alpha-2: 71250 of 71250 values do not match the pattern, e.g. ['AUS', 'AUT', 'BEL', 'BGR', 'BIH']; no pattern set"
-  ],
-  "_primary_key": [
-   "airmid_row_id; rows are unique on ['country_code', 'country', 'function_code', 'function', 'financing_code', 'financing', 'unit_code', 'unit', 'base_year', 'unit_multiplier', 'year'] (some empty where not applicable)"
-  ]
- }
+ "x_decisions": [
+  "Primary key: the OECD series key (REF_AREA, FUNCTION, FINANCING_SCHEME, UNIT_MEASURE, PRICE_BASE) plus year, which the collector already refuses to repeat; unique and never empty in all 71,250 rows (price_base is the label of PRICE_BASE; base_year is empty except at constant prices).",
+  "country_code: ISO 3166-1 alpha-3 as used by the OECD, not alpha-2 as proposed (field_docs: XKV = Kosovo, not an ISO code; no XKV row at present); pattern ^[A-Z]{3}$, 100% match.",
+  "value: no single x_unit or x_currency: the unit varies by row (unit_code: % of current health expenditure, % of GDP, US dollars per person PPP, national currency in millions per unit_multiplier). minimum 0 holds. Not required: the collector writes an empty value when an OECD row has no OBS_VALUE (none at present), as in oecd_pharma_sales.",
+  "price_base 'Not applicable' is the OECD label for shares, declared in x_missing_meaning, not a missing value.",
+  "flags: OECD status codes joined with ';' without a space (e.g. 'B;D'): type string."
+ ]
 }

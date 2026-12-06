@@ -3,92 +3,103 @@
  "fields": [
   {
    "name": "latin_name",
-   "description": "Latin name of the herbal substance (pharmacopoeial style, e.g. Fragariae folium); several joined by ';' for combinations",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "english_name",
-   "description": "English common name",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "botanical_name",
-   "description": "Botanical name(s) of the plant(s) with author, separated by '; '",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "combination",
-   "description": "Combination of herbal substances (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_area",
-   "description": "Therapeutic areas as EMA words them (not MeSH)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Assessment status, with EMA's letter code (e.g. 'F: Assessment finalised', 'C: ongoing call for scientific data')",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "assessment_outcome",
-   "description": "Outcome of the European assessment (EU herbal monograph, EU list entry, public statement), several separated by '; '",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "additional_information",
-   "description": "Additional information as EMA writes it (e.g. dates of list-entry adoption)",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "The European Medicines Agency is currently developing this information."
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "inventory_date",
-   "description": "Date added to the HMPC inventory",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "priority_list_date",
-   "description": "Date added to the HMPC priority list",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "EMA herbal medicine page",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "first_published",
-   "description": "First published by EMA",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Last updated by EMA",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -100,5 +111,11 @@
  "x_inference": {
   "records": 204,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Key: url (EMA's page for the substance). EMA gives no other identifier; latin_name repeats ('Taraxaci officinalis radix' on two rows).",
+  "botanical_name and assessment_outcome are '; '-joined strings in the JSON copy too (not lists): string. therapeutic_area is a JSON list with no ';' inside an item: list.",
+  "additional_information: EMA's sentence 'The European Medicines Agency is currently developing this information.' (1 row) means no information yet: field-level missing value, data unchanged.",
+  "combination: boolean with trueValues [\"yes\"] / falseValues [\"no\"] (collector util.yes), exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are)."
+ ]
 }

@@ -3,116 +3,128 @@
  "fields": [
   {
    "name": "quarter",
-   "description": "Reference quarter (YYYY-Qn), from HMRC's MonthId (201301 = Q1 2013)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{4}-Q[1-4]"
+   },
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Reference year (YYYY)",
    "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "quarter_number",
-   "description": "Quarter of the year (1-4)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[1-4]"
+   },
+   "x_reviewed": true
   },
   {
    "name": "flow",
-   "description": "Imports or Exports. In RTS HMRC codes every import 3 and every export 4 for all partners; its shared FlowType lookup words these 'Non-EU Imports/Exports', which does not apply to RTS",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "flow_type_id",
-   "description": "HMRC FlowTypeId as published (3 = imports, 4 = exports)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d+"
+   },
+   "x_vocabulary": "HMRC FlowTypeId",
+   "x_reviewed": true
   },
   {
    "name": "region_code",
-   "description": "HMRC region code (e.g. NI = Northern Ireland, LO = London)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z]{2}"
+   },
+   "x_vocabulary": "HMRC region code",
+   "x_reviewed": true
   },
   {
    "name": "region",
-   "description": "UK region as named by HMRC, including 'Unallocated - Known' and 'Unallocated - Unknown'",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "country_code",
-   "description": "Partner country, ISO 3166-1 alpha-2 as given by HMRC (IE = Ireland)",
    "type": "string",
    "constraints": {
-    "pattern": "^[A-Z]{2}$"
+    "pattern": "[A-Z]{2}"
    },
-   "x_vocabulary": "ISO 3166-1 alpha-2"
+   "x_vocabulary": "HMRC country code (CountryCodeAlpha)",
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Partner country as named by HMRC",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "country_group",
-   "description": "HMRC's first area group for the partner (e.g. European Union)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "sitc_code",
-   "description": "SITC division code (54)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{1,5}"
+   },
+   "x_vocabulary": "SITC",
+   "x_reviewed": true
   },
   {
    "name": "sitc",
-   "description": "SITC division as named by HMRC (Medicinal & pharmaceutical products)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "value_gbp",
-   "description": "Trade value in pounds sterling, as published",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_currency": "GBP",
+   "x_reviewed": true
   },
   {
    "name": "net_mass_kg",
-   "description": "Net mass in kilograms, as published",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "kg",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -120,19 +132,20 @@
  ],
  "primaryKey": [
   "quarter",
-  "year",
-  "quarter_number",
-  "flow",
   "flow_type_id",
   "region_code",
-  "region",
   "country",
-  "country_group",
-  "sitc_code",
-  "sitc"
+  "country_group"
  ],
  "x_inference": {
   "records": 105566,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key quarter + flow_type_id + region_code + country + country_group: unique and never empty in all 105,566 rows (no exact duplicate rows). country_code cannot be part of it: it is empty for HMRC's 'Other ...' partner groups (5,132 rows). country_group separates HMRC codes QR and QS, which share the name 'Stores & Provis.'. year, quarter_number and flow follow from quarter and flow_type_id, sitc_code is always 54 and the labels follow their codes, so they are left out of the key the inference proposed.",
+  "country_code: HMRC CountryCodeAlpha, ISO 3166-1 alpha-2 except XS = Serbia (ISO RS) and QR/QS = stores and provisions: x_vocabulary names the HMRC list, not ISO; pattern ^[A-Z]{2}$ holds for all.",
+  "quarter: YYYY-Qn, string with a pattern. quarter_number: the quarter of the year (1-4), a period label, not a quantity: string with pattern ^[1-4]$.",
+  "value_gbp (x_currency GBP) and net_mass_kg (x_unit kg): never empty and never negative today; whole numbers are written as '123.0', so number, not integer.",
+  "flow_type_id (3 imports, 4 exports), region_code and sitc_code are codes: string with patterns."
+ ]
 }

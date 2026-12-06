@@ -3,93 +3,109 @@
  "fields": [
   {
    "name": "ndc",
-   "description": "National Drug Code, 11 digits without hyphens (5-4-2), as CMS publishes it",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{11}"
+   },
+   "x_vocabulary": "NDC",
+   "x_reviewed": true
   },
   {
    "name": "ndc_description",
-   "description": "CMS description of the drug product (name, strength, form)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "nadac_per_unit",
-   "description": "National Average Drug Acquisition Cost in US dollars per pricing unit",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_currency": "USD",
+   "x_reviewed": true
   },
   {
    "name": "pricing_unit",
-   "description": "Unit the NADAC is priced per: EA (each, e.g. tablet), ML (millilitre) or GM (gram)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "effective_date",
-   "description": "Date this NADAC took effect (YYYY-MM-DD); it changes when CMS revises the rate",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "pharmacy_type_indicator",
-   "description": "Pharmacy type the rate is based on, as CMS codes it (C/I = chain and independent retail pharmacies)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "otc",
-   "description": "Y if the product is over-the-counter, N if not",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "Y"
+   ],
+   "falseValues": [
+    "N"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "classification_for_rate_setting",
-   "description": "CMS classification used for rate setting: G (generic), B (brand), B-ANDA (brand approved through an abbreviated new drug application), B-BIO (brand biologic)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "explanation_code",
-   "description": "CMS explanation code(s) describing how the rate was set, comma separated; meanings are in CMS's NADAC methodology on medicaid.gov",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d+(, \\d+)*"
+   },
+   "x_vocabulary": "CMS NADAC explanation code",
+   "x_reviewed": true
   },
   {
    "name": "corresponding_generic_drug_nadac_per_unit",
-   "description": "For a brand product, the NADAC per unit of the corresponding generic, when CMS gives one",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "USD",
+   "x_reviewed": true
   },
   {
    "name": "corresponding_generic_drug_effective_date",
-   "description": "Effective date of that corresponding generic NADAC (YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "as_of_date",
-   "description": "Date of the weekly NADAC file the row comes from (YYYY-MM-DD); the same for every row",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -102,12 +118,10 @@
   "records": 30032,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "nadac_per_unit": [
-   "numbers stored as text in JSON: check it is a quantity, not a code"
-  ],
-  "corresponding_generic_drug_nadac_per_unit": [
-   "numbers stored as text in JSON: check it is a quantity, not a code"
-  ]
- }
+ "x_decisions": [
+  "nadac_per_unit, corresponding_generic_drug_nadac_per_unit: prices in US dollars per pricing unit (field_docs), real quantities, not codes: type number, x_currency USD, minimum 0 holds (0.00153 to 29,843.84). The JSON copy keeps the decimal text CMS publishes (e.g. '0.02569'); the CSV cell is the contract and parses as a number in every row. No x_unit: the unit is per row in pricing_unit (EA, ML or GM).",
+  "ndc: 11 digits without hyphens as CMS publishes it, kept as text (leading zeros): pattern ^\\d{11}$, 100% match. Primary key: ndc, unique and never empty (the file holds one row per NDC).",
+  "otc: boolean with trueValues [\"Y\"] / falseValues [\"N\"] (Y/N text as published by CMS), exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are).",
+  "explanation_code: CMS codes joined with ', ' by CMS (e.g. '1, 5, 6'), not the ADS list delimiter, so string with pattern ^\\d+(, \\d+)*$, 100% match."
+ ]
 }

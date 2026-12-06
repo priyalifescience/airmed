@@ -3,95 +3,112 @@
  "fields": [
   {
    "name": "assessment",
-   "description": "SMR (service médical rendu, actual clinical benefit; CIS_HAS_SMR_bdpm.txt) or ASMR (amélioration du service médical rendu, improvement in actual benefit; CIS_HAS_ASMR_bdpm.txt)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "cis_code",
-   "description": "Code CIS of the medicine; joins fr_bdpm_medicines. One HAS opinion covering several medicines appears once per CIS",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{8}"
+   },
+   "x_vocabulary": "BDPM CIS code",
+   "x_reviewed": true
   },
   {
    "name": "medicine_name",
-   "description": "Dénomination du médicament, copied from CIS_bdpm.txt (empty when the medicine is no longer in the specialities file, e.g. withdrawn more than two years ago)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "has_file_code",
-   "description": "Code de dossier HAS (e.g. CT-19532)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "CT-\\d+"
+   },
+   "x_vocabulary": "HAS file code (code de dossier)",
+   "x_reviewed": true
   },
   {
    "name": "evaluation_reason",
-   "description": "Motif d'évaluation as published (e.g. Inscription (CT), Renouvellement d'inscription (CT), Extension d'indication)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "opinion_date",
-   "description": "Date de l'avis de la Commission de la transparence, converted from YYYYMMDD to YYYY-MM-DD",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "rating",
-   "description": "Valeur du SMR (e.g. Important, Modéré, Faible, Insuffisant) or de l'ASMR (I to V, or the HAS wording when not graded), as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_missing_meaning": {
+    "Non précisé": "SMR value 'not specified' as published in CIS_HAS_SMR_bdpm.txt (88 rows): no SMR level is stated for that opinion and rating_text gives the HAS wording; kept as a value"
+   },
+   "x_reviewed": true
   },
   {
    "name": "rating_text",
-   "description": "Libellé du SMR / de l'ASMR: the HAS wording exactly as published (French; often ends with \" ;\")",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "has_opinion_url",
-   "description": "Link to the Commission de la transparence opinion page on has-sante.fr from HAS_LiensPageCT_bdpm.txt, joined by has_file_code; empty when the BDPM publishes no link (~14% of rows)",
    "type": "string",
-   "format": "uri"
+   "format": "uri",
+   "x_reviewed": true
   },
   {
    "name": "source_updated",
-   "description": "Update date (YYYY-MM-DD) of the SMR or ASMR file as shown on the BDPM download page; cited as the BDPM licence requires",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
- "primaryKey": [
+ "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
   "assessment",
   "cis_code",
   "has_file_code",
   "evaluation_reason",
   "opinion_date",
   "rating",
-  "rating_text",
+  "rating_text"
+ ],
+ "x_row_id_exclude": [
   "source_updated"
  ],
  "x_inference": {
   "records": 25741,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key: airmid_row_id. The BDPM gives no id for an opinion line: assessment + cis_code + has_file_code repeats 2,809 times (one opinion can have several lines, e.g. one per indication), adding evaluation_reason, opinion_date and rating still repeats 48 times, and only adding the full HAS wording (rating_text, up to 2,019 characters) makes rows unique. That free-text combination is kept as x_natural_key (unique and never empty in all 25,741 rows); source_updated was dropped from the inferred key because it is one date per file.",
+  "cis_code: 8 digits, pattern ^\\d{8}$; has_file_code: CT- + digits, pattern ^CT-\\d+$; both 100% match and kept as text.",
+  "rating 'Non précisé' (88 SMR rows) is the published SMR value, not an Airmid placeholder; the BDPM licence forbids altering the data: x_missing_meaning. 'Commentaires' (SMR) and 'Commentaires sans chiffrage de l'ASMR' are published values too.",
+  "medicine_name: empty in 6,488 rows whose CIS is no longer in the specialities file (field_docs); has_opinion_url: empty in 3,623 rows with no BDPM link.",
+  "airmid_row_id leaves out source_updated (x_row_id_exclude): file-level date of the source file (field_docs), 2026-11-20 on all 25,741 rows in the 1.8.1 data, so the id no longer changes for every row each time the source republishes. Distinct rows with and without it: 25,741, so no new id repeats."
+ ]
 }

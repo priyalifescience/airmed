@@ -3,90 +3,101 @@
  "fields": [
   {
    "name": "snapshot_date",
-   "description": "Date of the NTPF monthly waiting list snapshot (YYYY-MM-DD, the file's ArchiveDate)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "list_type",
-   "description": "Outpatient, Inpatient/Day Case (GI endoscopy excluded), or GI Endoscopy",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "report",
-   "description": "NTPF Open Data report: OPNational01 = outpatient by hospital; OPNational02 = outpatient by specialty; IPDCNational01 = inpatient/day case by hospital; IPDCNational02 = inpatient/day case by specialty; IPDCNational03 = inpatient/day case by hospital and case type; IPDCNational04 = GI endoscopy by hospital. Reports are different cuts of the same lists: never add reports together",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "adult_child",
-   "description": "Adult or Child waiting list",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "hospital",
-   "description": "Public hospital (organisation) as named by the NTPF; 'Small Volume' groups small cells; empty in by-specialty reports",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "specialty",
-   "description": "Specialty as named by the NTPF; empty in by-hospital reports",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "case_type",
-   "description": "Inpatient or Day Case (IPDCNational03 only); empty otherwise",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "waiting_0_6_months",
-   "description": "Number of people waiting 0-6 months",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "waiting_6_12_months",
-   "description": "Number of people waiting 6-12 months",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "waiting_12_18_months",
-   "description": "Number of people waiting 12-18 months",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "waiting_18_plus_months",
-   "description": "Number of people waiting 18 months or more",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "total",
-   "description": "Total number of people waiting, as published (NTPF rounding means bands may not add up exactly)",
    "type": "integer",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -95,7 +106,6 @@
  "x_primary_key": "airmid_row_id",
  "x_natural_key": [
   "snapshot_date",
-  "list_type",
   "report",
   "adult_child",
   "hospital",
@@ -106,9 +116,8 @@
   "records": 9930,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "_primary_key": [
-   "airmid_row_id; rows are unique on ['snapshot_date', 'list_type', 'report', 'adult_child', 'hospital', 'specialty', 'case_type'] (some empty where not applicable)"
-  ]
- }
+ "x_decisions": [
+  "No primaryKey: hospital, specialty and case_type are empty where a report does not split by them. Rows are unique on x_natural_key; list_type is left out because each report has one list_type.",
+  "hospital: public hospitals (x_entity organisation). 'Small Volume Hospitals' and 'Small Volume Specialties' are NTPF groupings of small cells, kept as published."
+ ]
 }

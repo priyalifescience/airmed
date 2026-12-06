@@ -3,203 +3,255 @@
  "fields": [
   {
    "name": "fest_date",
-   "description": "FEST extract date (HentetDato, YYYY-MM-DD); prices are those valid on this date",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "varenr",
-   "description": "Norwegian package number (Varenr, Nordic article number), unique per package in the file",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{6}"
+   },
+   "x_vocabulary": "Nordic article number",
+   "x_reviewed": true
   },
   {
    "name": "ean",
-   "description": "EAN/GTIN barcodes of the package as published (Ean), list",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_vocabulary": "GTIN",
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "ATC code of the package (Atc V), e.g. C10AA05; joins with ATC codes in hpra_medicines, fi_fimea_medicines and others",
    "type": "string",
-   "x_vocabulary": "ATC"
+   "constraints": {
+    "pattern": "([A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?|WITHOUT)"
+   },
+   "x_vocabulary": "ATC",
+   "x_missing_meaning": {
+    "WITHOUT": "FEST code for a product with no ATC code (its atc_name is 'Ikke relevant', not relevant)"
+   },
+   "x_reviewed": true
   },
   {
    "name": "atc_name",
-   "description": "ATC name in Norwegian as published (Atc DN), e.g. Atorvastatin, Semaglutid",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "name_form_strength",
-   "description": "Name, form and strength text as published (NavnFormStyrke), e.g. Lipitor tab 80 mg",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "brand_name",
-   "description": "Brand name (LegemiddelMerkevare Varenavn) of the product the package belongs to",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "company",
-   "description": "Company named for the brand product (ProduktInfo Produsent), as published; an organisation (FEST sometimes adds a suffix such as \"(2)\")",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "Ukjent"
+   ],
+   "x_entity": "organisation",
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "reference_product",
-   "description": "Original (reference) product for generics and biosimilars as published (Referanseprodukt), e.g. Lipitor, Xolair",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "product_type",
-   "description": "Product type in Norwegian as published (Preparattype DN), e.g. Legemiddel, Krever godkj. Fritak (unlicensed, needs exemption approval), NAF-preparat",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "prescription_group",
-   "description": "Norwegian prescription group (Reseptgruppe V): A, B or C (prescription-only; A and B are controlled drugs), F (non-prescription), K (dietary supplements, Kosttilskudd)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "dosage_form",
-   "description": "Short dosage form in Norwegian as published (LegemiddelformKort DN), e.g. Tablett, Injeksjonsvæske, oppløsning",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "routes",
-   "description": "Routes of administration of the brand product in Norwegian as published (Administrasjonsvei DN), e.g. Oral bruk, Subkutan bruk",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "active_substances",
-   "description": "Active substances of the brand product: FEST's English substance name (NavnEngelsk) where given, else the Norwegian name",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "pack_size",
-   "description": "Pack size as published (Pakningsstr), text (e.g. 100, 1.5, \"5 x 5\"); for kits the first component",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "pack_unit",
-   "description": "Unit of the pack size (EnhetPakning V), e.g. stk (pieces), ml, g, doser",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "pack_type",
-   "description": "Container type in Norwegian as published (Pakningstype DN), e.g. Blisterpakning, Ferdigfylt penn",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "marketing_date",
-   "description": "Date the package was marketed (Markedsforingsdato)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "temporarily_unavailable_from",
-   "description": "Date from which the package is recorded as temporarily unavailable (MidlUtgattDato); empty when not",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "black_triangle",
-   "description": "yes/no: medicine under additional monitoring (SvartTrekant)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "aup_nok",
-   "description": "AUP, maximum pharmacy retail price in NOK valid on fest_date (PrisVare type AUP); empty if none",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "NOK",
+   "x_reviewed": true
   },
   {
    "name": "aip_nok",
-   "description": "AIP, pharmacy purchase price in NOK valid on fest_date (PrisVare type AIP); empty if none",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "NOK",
+   "x_reviewed": true
   },
   {
    "name": "reimbursement_price_nok",
-   "description": "Refusjonspris, the price the reimbursement is based on, NOK, valid on fest_date; empty if none",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "NOK",
+   "x_reviewed": true
   },
   {
    "name": "step_price_nok",
-   "description": "Trinnpris, stepped price for generic competition, NOK, valid on fest_date; empty if none",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "NOK",
+   "x_reviewed": true
   },
   {
    "name": "aup_valid_from",
-   "description": "Start date of the AUP price kept (GyldigFraDato)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "reimbursed",
-   "description": "yes when the package is linked to at least one reimbursement group in FEST (pre-approved reimbursement, 'blue prescription'), else no",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "reimbursement_groups",
-   "description": "Reimbursement group numbers the package belongs to (Refusjonsgruppe GruppeNr), e.g. C10AA05_1, list",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "reimbursement_basis",
-   "description": "Legal basis of those groups as published (Refusjonshjemmel DN), e.g. §5-14 §2 (Blue prescription regulation), list",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "substitution_group",
-   "description": "Generic substitution group code (Byttegruppe Kode V); packages in the same group are interchangeable at the pharmacy. Empty when none",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{6}"
+   },
+   "x_reviewed": true
   },
   {
    "name": "substitution_group_name",
-   "description": "Substitution group name as published in Norwegian capitals (Byttegruppe Kode DN), e.g. ATORVASTATIN TABLETTER 80MG",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -212,9 +264,15 @@
   "records": 10905,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "atc_code": [
-   "ATC: 20 of 10632 values do not match the pattern, e.g. ['WITHOUT']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "Primary key varenr (Nordic article number, unique per package and never empty).",
+  "atc_code: 'WITHOUT' (20 rows, atc_name 'Ikke relevant') is FEST's code for products without an ATC code: declared in x_missing_meaning and allowed by the pattern, not a placeholder.",
+  "ean: list of GTIN strings, never numbers; 31 items have 11 digits as published (e.g. '85412602349').",
+  "company: 'Ukjent' (Norwegian for 'unknown', 5 rows) is a legacy placeholder.",
+  "aup_nok, aip_nok, reimbursement_price_nok, step_price_nok: money in NOK (x_currency), minimum 0 (7 AUP and 7 AIP prices are 0 as published).",
+  "pack_size: text as published (e.g. '10 x 1', '1.5'), string.",
+  "substitution_group: 6-digit code with leading zeros, string.",
+  "routes and active_substances: lists, required (no empty cell in the data).",
+  "black_triangle, reimbursed: boolean with trueValues [\"yes\"] / falseValues [\"no\"], exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are)."
+ ]
 }

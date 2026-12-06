@@ -3,106 +3,112 @@
  "fields": [
   {
    "name": "decision_number",
-   "description": "EMA decision number (P/nnnn/yyyy, or EMA/PE/... for newer decisions)",
    "type": "string",
-   "constraints": {
-    "required": true
-   }
+   "missingValues": [
+    "",
+    "-"
+   ],
+   "x_vocabulary": "EMA PIP decision number",
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "pip_number",
-   "description": "PIP procedure number",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "EMA PIP procedure number",
+   "x_reviewed": true
   },
   {
    "name": "active_substance",
-   "description": "Active substance(s), separated by ';'",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "invented_name",
-   "description": "Invented (brand) name, where EMA publishes one",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "condition_indication",
-   "description": "Condition or indication the decision covers",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_area",
-   "description": "Therapeutic area",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "pharmaceutical_forms",
-   "description": "Pharmaceutical form(s), separated by ';'",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "routes_of_administration",
-   "description": "Route(s) of administration",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "decision_type_code",
-   "description": "Decision type code: P (PIP agreed), PM (modification), W (full waiver), RP / RPM / RW (refusals)",
-   "type": "string"
+   "type": "string",
+   "x_vocabulary": "EMA PIP decision type code",
+   "x_reviewed": true
   },
   {
    "name": "decision_type",
-   "description": "Decision type as EMA words it",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "decision_date",
-   "description": "Date of the decision",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "compliance_outcome",
-   "description": "Outcome of the PIP compliance check, if one has been done",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "compliance_opinion_date",
-   "description": "Date of the compliance opinion",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "compliance_procedure_number",
-   "description": "Compliance check procedure number",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "organisation",
-   "description": "Company or institution named for public enquiries (usually the applicant, sometimes a regulatory consultancy); blank when it is not clearly an organisation",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "EMA page for the decision",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "first_published",
-   "description": "First published by EMA",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Last updated by EMA",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -114,5 +120,13 @@
  "x_inference": {
   "records": 3436,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key: url (EMA's page for the decision), unique and never empty in all 3,436 rows (no exact duplicate rows). EMA publishes some decisions on two pages, the second with a '-0' suffix (e.g. .../emea-002183-pip03-23 and .../emea-002183-pip03-23-0), so pip_number repeats 16 times and decision_number 17 times, and pip_number + decision_number still repeats 12 times: the page URL is the only identifier that is unique.",
+  "decision_number: 2 rows hold '-' (PIPs EMEA-000869-PIP01-10 and EMEA-001218-PIP01-11), a legacy placeholder for a missing number: field missingValues ['', '-'] with x_airmid_placeholder_until 2.0.0 (data unchanged), so the field is not required.",
+  "decision_number: no pattern. Most values are P/nnnn/yyyy or EMA/PE/nnnnnnnnnn, but 24 rows hold a PIP number (e.g. EMEA-002183-PIP03-23) and EMA also publishes '002634-PIP01-19', 'P/0178/213', 'P/256/09', 'P/89/09', 'P228/2011' and 'W/185/2009'.",
+  "pip_number: no pattern. EMEA-nnnnnn-PIPnn-yy (optionally -Mnn) or EMA/PE/nnnnnnnnnn, plus 10 irregular published forms: 'EMEA- 002191-PIP02-17', 'EMEA-000039-PIP01-2007', 'EMEA-000337- PIP01-08', 'EMEA000967-PIP01-10-M01', 'EMEA-000283-PIP-01-08', 'EMA-000554-PIP01-09', 'EMEA-000552-PIP01-0', 'EMEA- 000509-PIP02-09-M02', 'EMA-000699-PIP01-09', 'EMEA-000198 PIP01-08'. compliance_procedure_number mixes EMEA-C-..., EMEA-... and EMA/PE/... forms: no pattern either.",
+  "active_substance, condition_indication, therapeutic_area, pharmaceutical_forms, routes_of_administration: EMA's own ';'-joined text (no space after ';'), kept as published: type string, not list.",
+  "organisation: x_entity organisation (company or institution for public enquiries); empty in 217 rows where the name is not clearly an organisation (field_docs)."
+ ]
 }

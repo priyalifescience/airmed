@@ -3,69 +3,73 @@
  "fields": [
   {
    "name": "setid",
-   "description": "SPL set id: stable identifier of the label across versions",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "DailyMed SPL set ID",
+   "x_reviewed": true
   },
   {
    "name": "spl_version",
-   "description": "Version number of the current label in DailyMed",
-   "type": "integer",
+   "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d+"
+   },
+   "x_reviewed": true
   },
   {
    "name": "title",
-   "description": "Label title as DailyMed lists it (product names, dosage form and the labeler in square brackets); HTML entities decoded. Where the labeler is an individual, the bracketed name reads [labeler withheld]",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "labeler",
-   "description": "Company responsible for the label, taken from the square brackets at the end of the title; empty if the title has none or the labeler is an individual trading under their own name",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "published_date",
-   "description": "Date DailyMed published this version (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "document_type",
-   "description": "SPL document type; always HUMAN PRESCRIPTION DRUG LABEL (LOINC 34391-3) in this dataset",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "rxcuis",
-   "description": "RxNorm concept ids (RXCUI) the label maps to, from NLM's DailyMed RxNorm mapping file; empty if unmapped",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "integer"
+   "itemType": "string",
+   "x_vocabulary": "RxNorm RXCUI",
+   "x_reviewed": true
   },
   {
    "name": "rxnorm_names",
-   "description": "RxNorm clinical or branded drug (or pack) names, in the same order as rxcuis",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "Label page on DailyMed",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -78,12 +82,11 @@
   "records": 52545,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "spl_version": [
-   "integers stored as text in JSON: check it is a quantity, not a code"
-  ],
-  "rxnorm_names": [
-   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
-  ]
- }
+ "x_decisions": [
+  "spl_version: a version number, not a quantity: string with pattern ^\\d+$ (values include 20191012 and 1111777777 as published).",
+  "setid: no pattern. 5 published set ids are not in 8-4-4-4-12 UUID form: 'bed3c03f4-2829-423f-a595-dc09c9cc0e40', 'adb54fe50fcc4a01afc64aa3d3db45bb', 'lf69f100f-c766-490f-9143-5e8e0c8cb7c9', 'le72300d9-89b4-48c7-98a5-ea5d7772305e', 'l32a4888a-b07d-4dcc-9c41-1fde50c50419'; the DailyMed url is built from them unchanged.",
+  "rxcuis: RxNorm codes (strings of digits in the JSON copy): list with itemType string, not integer.",
+  "rxnorm_names: kept string because some names contain ';' (e.g. 'Symdeko (100 MG / 150 MG; 150 MG)'); the JSON copy, a list in the same order as rxcuis, is authoritative.",
+  "labeler: company name (x_entity organisation); the 2 empty values are labelers withheld as individuals."
+ ]
 }

@@ -3,82 +3,89 @@
  "fields": [
   {
    "name": "country_code",
-   "description": "ISO 3166-1 alpha-3 code as used by the OECD",
    "type": "string",
-   "x_vocabulary": "ISO 3166-1 alpha-2",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z]{3}"
+   },
+   "x_vocabulary": "ISO 3166-1 alpha-3",
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Country as labelled by the OECD",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "ATC group as selected by the OECD (main groups A, B, C, G, H, J, M, N, R and selected 3-4 character groups such as A10, A10A, A10B, C10, J01, N06A); _T total, _O products not elsewhere classified (sales only)",
    "type": "string",
-   "x_vocabulary": "ATC",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "([A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?|_T|_O)"
+   },
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "atc_group",
-   "description": "ATC group label",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit_code",
-   "description": "XDC national currency, USD_PPP US dollars PPP converted, USD_EXC US dollars exchange-rate converted, USD_PPP_PS / USD_EXC_PS the same per person, PT_SL_VAL % of total pharmaceutical sales value",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "OECD SDMX UNIT_MEASURE",
+   "x_reviewed": true
   },
   {
    "name": "unit",
-   "description": "Unit label",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit_multiplier",
-   "description": "Units or Millions (national-currency and US-dollar totals are in millions)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Reference year",
    "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "value",
-   "description": "Value as published by the OECD; empty when the OECD publishes a flag without a value",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "minimum": 0
+   },
+   "x_reviewed": true
   },
   {
    "name": "flags",
-   "description": "OECD observation status codes, ';'-joined: B break in series, D definition differs, E estimated, P provisional",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "[A-Z](;[A-Z])*"
+   },
+   "x_vocabulary": "OECD SDMX OBS_STATUS",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -94,12 +101,11 @@
   "records": 138288,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "country_code": [
-   "ISO 3166-1 alpha-2: 138288 of 138288 values do not match the pattern, e.g. ['AUS', 'AUT', 'BEL', 'CAN', 'CHE']; no pattern set"
-  ],
-  "atc_code": [
-   "ATC: 7668 of 138288 values do not match the pattern, e.g. ['_O', '_T']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "country_code: OECD REF_AREA codes, ISO 3166-1 alpha-3 (the inference tagged alpha-2 by name).",
+  "atc_code: ATC groups plus the SDMX codes _T (total) and _O (not elsewhere classified), all in the pattern.",
+  "value: no x_unit / x_currency, because the unit differs by row (unit_code: national currency, US dollars, or % of sales value; unit_multiplier Millions or Units). Not required: field_docs say it is empty when the OECD publishes a flag without a value.",
+  "flags: OBS_STATUS codes joined with ';' (no space), so string + pattern, not list.",
+  "Primary key country_code + atc_code + unit_code + year (the collector's own key: REF_AREA, PHARMACEUTICAL, UNIT_MEASURE, TIME_PERIOD)."
+ ]
 }

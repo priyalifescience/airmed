@@ -3,116 +3,143 @@
  "fields": [
   {
    "name": "noc_number",
-   "description": "Notice of Compliance number",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[1-9]\\d*"
+   },
+   "x_reviewed": true
   },
   {
    "name": "noc_date",
-   "description": "Date of the Notice of Compliance (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "company",
-   "description": "Manufacturer named on the NOC",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "submission_type",
-   "description": "NDS new drug submission, SNDS supplement to an NDS, ANDS abbreviated (generic) submission, SANDS supplement to an ANDS",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "(NDS|SNDS|ANDS|SANDS)"
+   },
+   "x_reviewed": true
   },
   {
    "name": "is_supplement",
-   "description": "yes for supplements (SNDS, SANDS)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "submission_class",
-   "description": "Submission class, as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "product_type",
-   "description": "Product type (Prescription Pharmaceutical, Biologic, Nonprescription Pharmaceutical, Radiopharmaceutical)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_class",
-   "description": "Therapeutic class, as published. Health Canada last filled it on 2018-04-27; later notices have it empty (checked 13 November 2026).",
-   "type": "string"
+   "type": "string",
+   "missingValues": [
+    "",
+    "N/A"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "reason_supplement",
-   "description": "Reason for the supplement, as published (for example a new indication)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "reason_submission",
-   "description": "Reason for the submission, as published",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "with_conditions",
-   "description": "Issued under the NOC with conditions policy (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "brand_names",
-   "description": "Brand names on the NOC",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "dins",
-   "description": "Drug Identification Numbers on the NOC, as published (can be N/A)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "missingValues": [
+    "",
+    "N/A"
+   ],
+   "x_vocabulary": "Health Canada DIN",
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "ingredients",
-   "description": "Medicinal ingredients with strength and unit, as published (for example 'RIVASTIGMINE 9.5 MG per DAY')",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "reference_product",
-   "description": "Canadian reference product, for generic (ANDS/SANDS) submissions",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "reference_company",
-   "description": "Company of the Canadian reference product",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "reference_country",
-   "description": "Country of the reference product, as published",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -125,12 +152,12 @@
   "records": 23861,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "noc_number": [
-   "JSON integers but the name says code/identifier: string"
-  ],
-  "brand_names": [
-   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
-  ]
- }
+ "x_decisions": [
+  "noc_number: identifier, string with pattern (the JSON copy holds it as a JSON integer); primary key (unique and never empty).",
+  "brand_names: string, not list: 2 JSON list items contain '; ' themselves ('BOTOX; BOTOX COSMETIC', 'APO-MEDROXY; APO-MEDROXY TABLETS'), so the CSV cell cannot be split safely; the JSON copy is authoritative.",
+  "dins: a cell that is only 'N/A' (15,663 rows) is a legacy placeholder. 'N/A' is also an item in 328 multi-item lists, and 28 other items are not 8-digit DINs (e.g. 'NA', '.', '60 MG', 7-digit numbers such as '2537508'): kept as published, because Table Schema has no item-level placeholder or pattern.",
+  "therapeutic_class: 'N/A' (2 rows) is a legacy placeholder.",
+  "submission_type: closed list written by the collector (an unknown type refuses the run): pattern.",
+  "is_supplement, with_conditions: boolean with trueValues [\"yes\"] / falseValues [\"no\"], exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are)."
+ ]
 }

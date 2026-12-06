@@ -3,99 +3,112 @@
  "fields": [
   {
    "name": "indicator_code",
-   "description": "WDI indicator: SH.XPD.CHEX.GD.ZS current health expenditure (% of GDP); SH.XPD.CHEX.PC.CD current health expenditure per capita (current US$); SP.POP.TOTL population, total; SP.POP.65UP.TO.ZS population ages 65 and above (% of total); SP.DYN.LE00.IN life expectancy at birth, total (years); NY.GDP.PCAP.CD GDP per capita (current US$); TX.VAL.TECH.MF.ZS high-technology exports (% of manufactured exports)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "World Bank WDI indicator code",
+   "x_reviewed": true
   },
   {
    "name": "indicator",
-   "description": "Indicator name, as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "country_code",
-   "description": "World Bank economy code (ISO 3166-1 alpha-3 for countries; World Bank codes such as HIC, EUU, WLD for aggregates)",
    "type": "string",
-   "x_vocabulary": "ISO 3166-1 alpha-2",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z]{3}"
+   },
+   "x_vocabulary": "World Bank economy code",
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Economy or aggregate name, as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "is_aggregate",
-   "description": "yes for regional, income-group and other World Bank aggregates",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "region",
-   "description": "World Bank region of the economy (empty for aggregates)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "income_level",
-   "description": "World Bank income group of the economy (empty for aggregates)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Reference year",
-   "type": "integer",
+   "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "value",
-   "description": "Value as published by the World Bank",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_reviewed": true
   },
   {
    "name": "obs_status",
-   "description": "Observation status, as published (usually empty)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Date the World Bank last updated WDI, as given in the API reply",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
- "x_primary_key": "airmid_row_id",
+ "primaryKey": [
+  "indicator_code",
+  "country_code",
+  "year"
+ ],
  "x_inference": {
   "records": 41870,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "country_code": [
-   "ISO 3166-1 alpha-2: 41870 of 41870 values do not match the pattern, e.g. ['ABW', 'AFE', 'AFG', 'AFW', 'AGO']; no pattern set"
-  ],
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "primaryKey indicator_code + country_code + year: unique and non-empty in every row (the proposal missed it because year was typed integer).",
+  "country_code: ISO 3166-1 alpha-3 for economies except the World Bank codes CHI (Channel Islands) and XKX (Kosovo); aggregates (is_aggregate yes) use World Bank codes such as EUU, HIC, WLD. Pattern ^[A-Z]{3}$ holds for all; x_vocabulary names the World Bank code list, not ISO.",
+  "year: calendar year typed year (the JSON copy holds integers).",
+  "value: no single x_unit; the unit follows indicator_code (see its field_docs: % of GDP, current US$, population, years ...). 6 values use exponent notation as published (e.g. 3.271118397403e-05).",
+  "is_aggregate: boolean with the published text yes/no as trueValues/falseValues.",
+  "obs_status is empty in every row today; kept as string."
+ ]
 }

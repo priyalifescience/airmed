@@ -3,195 +3,264 @@
  "fields": [
   {
    "name": "table",
-   "description": "\"product\" (one row per human medicinal product in the register, current and withdrawn) or \"shortage\" (one row per shortage notice in Fimea's shortage list)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "(product|shortage)"
+   },
+   "x_reviewed": true
   },
   {
    "name": "register_date",
-   "description": "Run date of the register file (Versiotiedot/Ajopvm, YYYY-MM-DD): the date Fimea released this copy of the data, which Fimea's licence asks users to state",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "product_id",
-   "description": "Fimea's product reference in the register (Laakevalmiste id, e.g. REL9173); on shortage rows, the product the package belongs to (empty when the package number is not in the register)",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "REL\\d+"
+   },
+   "x_reviewed": true
   },
   {
    "name": "trade_name",
-   "description": "Trade name (Kauppanimi) as published",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "ATC code (ATC-koodi id), e.g. C10AA05; joins with ATC codes in hpra_medicines, no_fest_medicines and others",
    "type": "string",
    "constraints": {
-    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$"
+    "pattern": "[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?"
    },
-   "x_vocabulary": "ATC"
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "atc_name",
-   "description": "ATC level name in Finnish as published (e.g. atorvastatiini)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "strength",
-   "description": "Strength text as published (Vahvuus), e.g. 10 mg, 50 mikrog/ml",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "dosage_form",
-   "description": "Dosage form in Finnish as published (Laakemuoto), e.g. tabletti, kalvopäällysteinen",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "routes",
-   "description": "Routes of administration in Finnish as published (Antoreitti), e.g. Suun kautta (oral), Laskimoon (intravenous); often empty for old withdrawn products",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "active_substances",
-   "description": "Active substance names from the register's substance list (Aine), linked through the product's packages; the register uses English/Latin INN-style names, often including the salt (e.g. Atorvastatin calcium trihydrate)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "authorisation_type",
-   "description": "myyntilupa (marketing authorisation) or rekisteröinti (registration of a traditional herbal or homeopathic product); empty when the register gives neither",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "authorisation_number",
-   "description": "Fimea's marketing authorisation number (Lupanumero) or registration number (Rekisterointinumero). Centrally authorised products have no Fimea number: see eu_authorisation_number",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "eu_authorisation_number",
-   "description": "EU authorisation number for centrally authorised products (EU-lupanumero), e.g. EU/1/17/1251/002",
-   "type": "string"
+   "type": "string",
+   "x_vocabulary": "EU product number",
+   "x_reviewed": true
   },
   {
    "name": "holder",
-   "description": "On product rows: marketing authorisation / registration holder (Haltija). On shortage rows: the company that filed the shortage notice (Yritys). Organisations, as published",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "authorisation_status",
-   "description": "Authorisation status in Finnish as published (Tila), e.g. Myyntilupa myönnetty (granted), Myyntilupa peruuntunut (lapsed/withdrawn), Rekisteröinti myönnetty",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "procedure",
-   "description": "Authorisation procedure in Finnish as published (Prosessi): Kansallinen (national), Tunnustaminen (mutual recognition), Hajautettu (decentralised), Keskitetty (centralised)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "authorisation_date",
-   "description": "Date the authorisation or registration was granted (Myontamispaiva, YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "authorisation_end_date",
-   "description": "Date the authorisation or registration ended (Paattymispaiva), empty while in force",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "parallel_import",
-   "description": "yes/no: the product is a parallel import (RinnakkaisTuonti)",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "biological",
-   "description": "yes/no: biological medicinal product (Biologinen)",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "biosimilar",
-   "description": "yes/no: biosimilar (Biosimilaari)",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "narcotic",
-   "description": "Narcotic classification in Finnish as published (Huume), e.g. Huumausainelääke; empty when not a narcotic",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "additional_monitoring",
-   "description": "yes/no: medicine under additional monitoring (Lisaseurannassa, black triangle)",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "substitution_group",
-   "description": "Fimea's generic substitution group (Substituutioryhma); products with the same group are interchangeable in pharmacies (this is the content of Fimea's list of interchangeable medicines). Empty when not in a group",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{4}"
+   },
+   "x_reviewed": true
   },
   {
    "name": "packages",
-   "description": "Number of packages (VNR numbers) of the product in the register, current and withdrawn",
-   "type": "integer"
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "packages_marketed",
-   "description": "Number of the product's packages flagged as on the market (Kaupan = 1) on register_date",
-   "type": "integer"
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "packages_in_shortage",
-   "description": "Number of the product's packages flagged in the register as having an active availability disruption (Saatavuushairio = 1)",
-   "type": "integer"
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "vnr",
-   "description": "Shortage rows: Nordic article number of the package (VNR) as published in the shortage list",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "\\d{6}"
+   },
+   "x_vocabulary": "Nordic article number",
+   "x_reviewed": true
   },
   {
    "name": "package_size",
-   "description": "Shortage rows: package size text from the register (Pakkauskokoteksti), e.g. 5 x 2 ml; empty when the package is not in the register",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "shortage_in_force",
-   "description": "Shortage rows: yes = notice in force now (Voimassa K), no = announced shortage that starts later (Voimassa E)",
-   "type": "string"
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "shortage_start",
-   "description": "Shortage rows: estimated start of the availability disruption (SaatavuushairioAlkupaiva, YYYY-MM-DD)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "shortage_end",
-   "description": "Shortage rows: estimated end of the disruption (SaatavuushairioLoppupaiva)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "shortage_notified",
-   "description": "Shortage rows: date the company notified Fimea (Ilmoituspaiva)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
  "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "table",
+  "product_id",
+  "vnr"
+ ],
+ "x_row_id_exclude": [
+  "register_date"
+ ],
  "x_inference": {
   "records": 28823,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "Two row types in one table: product rows are unique on product_id (vnr empty), shortage rows on vnr (product_id empty in 4 rows whose package is not in the register); each identifying field is empty in the other row type, so airmid_row_id with x_natural_key [table, product_id, vnr].",
+  "eu_authorisation_number: no pattern; 3,555 of 6,366 values do not match the EU product number pattern because Fimea gives pack ranges or lists, or no pack part (e.g. 'EU/1/13/886/002-003', 'EU/1/04/281/003,005', 'EU/1/01/184/'), and 44 of them do not follow EU/n/yy/nnn/ at all (e.g. 'EU/1/13/825', 'EU/01/97/30/43-44', 'EU/1/98/69/01A, 03A').",
+  "authorisation_number: string without pattern (mostly digits, plus codes such as 'R157FI' and 'R515FI-vanha').",
+  "packages, packages_marketed, packages_in_shortage: counts ({count}, minimum 0), empty on shortage rows.",
+  "vnr: x_vocabulary 'Nordic article number', the same as no_fest_medicines.varenr, so the two can be joined.",
+  "substitution_group: 4-digit code with leading zeros, string.",
+  "table: two values set by the collector (pattern).",
+  "parallel_import, biological, biosimilar, additional_monitoring, shortage_in_force: boolean with trueValues [\"yes\"] / falseValues [\"no\"], exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are).",
+  "airmid_row_id leaves out register_date (x_row_id_exclude): file-level date of the source file (field_docs), 2026-11-30 on all 28,823 rows in the 1.8.1 data, so the id no longer changes for every row each time the source republishes. Distinct rows with and without it: 28,823, so no new id repeats."
+ ]
 }

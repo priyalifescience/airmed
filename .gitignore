@@ -39,3 +39,5 @@ build/
 Thumbs.db
 # 2026-10-20: test fixture whose name contains "key" (Key Trends); still caught by *key*.json without this line
 !tests/fixtures/doh_health_key_trends.json
+# 2026-12-06: ADS-1 schema file whose name contains "key"; same reason
+!sources/schemas/doh_health_key_trends.json

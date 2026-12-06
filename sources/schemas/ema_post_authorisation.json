@@ -3,183 +3,243 @@
  "fields": [
   {
    "name": "ema_product_number",
-   "description": "EMA product number (EMEA/H/C/...); joins to ema_medicines",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "EMEA/H/C/\\d{6}"
+   },
+   "x_vocabulary": "EMA product number",
+   "x_reviewed": true
   },
   {
    "name": "medicine_name",
-   "description": "Name of the medicine",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "inn",
-   "description": "International non-proprietary name or common name",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "active_substance",
-   "description": "Active substance",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "holder",
-   "description": "Marketing authorisation holder (company); blank when withheld (see holder_status) or not given",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "ATC code (human)",
    "type": "string",
-   "x_vocabulary": "ATC",
    "constraints": {
     "required": true
-   }
+   },
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_area",
-   "description": "Therapeutic areas (MeSH)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
   },
   {
    "name": "procedure_status",
-   "description": "Post-authorisation procedure status (e.g. Opinion, Application withdrawn)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "opinion_status",
-   "description": "Post-authorisation opinion status (e.g. Positive), where an opinion was given",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "opinion_date",
-   "description": "Date of the post-authorisation opinion",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "withdrawal_date",
-   "description": "Date the application was withdrawn",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "authorisation_date",
-   "description": "Marketing authorisation date of the medicine",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "orphan",
-   "description": "Orphan medicine (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "biosimilar",
-   "description": "Biosimilar (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "generic",
-   "description": "Generic (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "conditional_approval",
-   "description": "Conditional marketing authorisation (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "exceptional_circumstances",
-   "description": "Authorised under exceptional circumstances (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "accelerated_assessment",
-   "description": "Accelerated assessment (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "prime",
-   "description": "PRIME priority medicine (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "advanced_therapy",
-   "description": "Advanced therapy medicinal product (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "additional_monitoring",
-   "description": "Under additional monitoring (yes/no)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "EMA post-authorisation procedure page",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "first_published",
-   "description": "First published by EMA",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Last updated by EMA",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "holder_status",
-   "description": "Empty, or why the holder name was withheld (a name that looks like a person's)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -192,9 +252,10 @@
   "records": 142,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "atc_code": [
-   "ATC: 1 of 142 values do not match the pattern, e.g. ['N04;N04BX04']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "primary key: url, the EMA page of the procedure; the dataset keeps no procedure number, ema_product_number repeats (several procedures per medicine) and the collector already refuses duplicate URLs",
+  "atc_code: no pattern, because 1 of 142 values does not match the ATC pattern: 'N04;N04BX04' (two codes as published by EMA)",
+  "orphan ... additional_monitoring: boolean with trueValues [\"yes\"] / falseValues [\"no\"] (collector util.yes; generic and advanced_therapy are all 'no' today), exactly the text the CSV and the JSON copy hold, as the same EMA flags in ema_medicines (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are).",
+  "therapeutic_area: never empty, so required like the other never-empty fields (the inference does not set required on lists); items are split on ';' by the collector, so no item contains ';'"
+ ]
 }

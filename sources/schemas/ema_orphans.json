@@ -3,61 +3,69 @@
  "fields": [
   {
    "name": "eu_designation_number",
-   "description": "EU orphan designation number",
    "type": "string",
-   "constraints": {
-    "required": true
-   }
+   "missingValues": [
+    "",
+    "-",
+    "N/A"
+   ],
+   "x_vocabulary": "EU orphan designation number",
+   "x_airmid_placeholder_until": "2.0.0",
+   "x_reviewed": true
   },
   {
    "name": "medicine_name",
-   "description": "Medicine name",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "active_substance",
-   "description": "Active substance",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "intended_use",
-   "description": "Condition the designation is for",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "Designation status",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "designation_date",
-   "description": "Date of designation or refusal",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "related_ema_product_number",
-   "description": "Related EMA product number, if authorised",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "EMEA/H/C/\\d{6}(; EMEA/H/C/\\d{6})*"
+   },
+   "x_vocabulary": "EMA product number",
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "EMA designation page",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Last updated by EMA",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -69,5 +77,11 @@
  "x_inference": {
   "records": 3348,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "eu_designation_number: '-' (35 rows) and 'N/A' (1 row) appear only on refused (Negative) designations, which have no EU number: legacy placeholders declared as field missingValues until 2.0.0; data unchanged.",
+  "eu_designation_number: no pattern. 'EMA/OD/0000149115' (EMA's newer numbering) and 'EU/3/11/878)' (trailing bracket as published) do not match ^EU/3/\\d{2}/\\d+$.",
+  "primaryKey url: eu_designation_number is missing on refusals and 6 numbers have two EMA pages (the second with suffix -0), so the EMA page URL is the only value unique and non-empty in every row.",
+  "medicine_name and related_ema_product_number join several values with '; ' and are strings in the JSON copy too: kept string; related_ema_product_number has a pattern for that form."
+ ]
 }

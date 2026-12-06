@@ -3,89 +3,91 @@
  "fields": [
   {
    "name": "country_code",
-   "description": "ISO 3166-1 alpha-3 code as used by the OECD",
    "type": "string",
-   "x_vocabulary": "ISO 3166-1 alpha-2",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z]{3}"
+   },
+   "x_vocabulary": "ISO 3166-1 alpha-3",
+   "x_reviewed": true
   },
   {
    "name": "country",
-   "description": "Country as labelled by the OECD",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "indicator_code",
-   "description": "PH_MARKET share of generics in the respective pharmaceutical market (the only DF_KEY_INDIC measure taken; consumption and sales are in oecd_pharma_consumption and oecd_pharma_sales)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "indicator",
-   "description": "Indicator label",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "market_code",
-   "description": "_T total pharmaceutical market, TPP third-party-payer (reimbursed) market, COMMUNITY community pharmacy market, HOSPITAL hospital pharmaceutical market",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "market",
-   "description": "Market label",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit_code",
-   "description": "PT_SL_VAL_M % of sales value in the same market, PT_SL_VOL_M % of volume in the same market (DDDs, packs or units, see the country notes)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "unit",
-   "description": "Unit label",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year",
-   "description": "Reference year",
    "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "value",
-   "description": "Value as published by the OECD",
    "type": "number",
    "constraints": {
     "required": true
-   }
+   },
+   "x_unit": "%",
+   "x_reviewed": true
   },
   {
    "name": "flags",
-   "description": "OECD observation status codes, ';'-joined: B break in series, D definition differs, E estimated, P provisional",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -102,9 +104,8 @@
   "records": 1899,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "country_code": [
-   "ISO 3166-1 alpha-2: 1899 of 1899 values do not match the pattern, e.g. ['AUS', 'AUT', 'BEL', 'CAN', 'CHE']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "country_code: the OECD uses ISO 3166-1 alpha-3 codes (all 28 values match ^[A-Z]{3}$), not alpha-2",
+  "value: a percentage share (x_unit %) of sales value or of volume in the same market, depending on unit_code"
+ ]
 }

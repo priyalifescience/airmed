@@ -3,115 +3,121 @@
  "fields": [
   {
    "name": "opinion_number",
-   "description": "EMA opinion number (H-W-..., H/W/... or EMEA/H/W/...)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "(EMEA/H/W/\\d{6}|H-W-\\d{3,6}|H/W/\\d{3,6})"
+   },
+   "x_vocabulary": "EMA opinion number (EU-M4all)",
+   "x_reviewed": true
   },
   {
    "name": "medicine_name",
-   "description": "Name of the medicine",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "opinion_status",
-   "description": "EMA opinion status (positive opinion, withdrawn opinion, withdrawn application)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "active_substance",
-   "description": "Active substance(s), separated by ';' as in EMA's file",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "inn",
-   "description": "International non-proprietary name or common name",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_area",
-   "description": "Therapeutic areas (MeSH)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "ATC code (human)",
    "type": "string",
    "constraints": {
-    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$",
-    "required": true
+    "required": true,
+    "pattern": "[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?"
    },
-   "x_vocabulary": "ATC"
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "pharmacotherapeutic_group",
-   "description": "Pharmacotherapeutic group (human), several separated by '; '",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "latest_procedure",
-   "description": "Latest procedure affecting the product information (procedure number)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "holder",
-   "description": "Opinion holder (company); blank when withheld (see holder_status) or not given by EMA",
-   "type": "string"
+   "type": "string",
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "opinion_date",
-   "description": "Date of the CHMP opinion",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "outcome_date",
-   "description": "Date of the latest outcome",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "EMA page for the opinion",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "first_published",
-   "description": "First published by EMA",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Last updated by EMA",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "holder_status",
-   "description": "Empty, or why the holder name was withheld (a name that looks like a person's)",
-   "type": "string"
+   "type": "string",
+   "constraints": {
+    "pattern": "withheld: .+"
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -123,5 +129,14 @@
  "x_inference": {
   "records": 19,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key opinion_number: EMA's own number, unique and never empty (19 rows). Three published forms (EMEA/H/W/NNNNNN, H-W-NNN... and H/W/NNN), all covered by the pattern.",
+  "active_substance and inn join several substances with ';' (no space) as in EMA's file, and pharmacotherapeutic_group with '; ', inside one JSON string: string, not list.",
+  "therapeutic_area: a JSON list with no ';' inside an item: list. MeSH heading names, not MeSH descriptor IDs: no x_vocabulary (as in the other EMA tables). Not required: empty for H/W/848 (withdrawn application).",
+  "holder: x_entity organisation; empty in 9 rows where EMA gives no holder. holder_status is empty in every row today (no name withheld); the collector writes only 'withheld: holder name may be a person' there, hence the pattern.",
+  "atc_code: the ATC pattern matches all 19 codes (P01CX is a level-4 code).",
+  "latest_procedure: EMA procedure numbers in several forms (VR/0000343169, II/0025/G, H-W-2495-WS-1792-G ...): no pattern. Empty in 4 rows.",
+  "opinion_date: empty for the withdrawn application H/W/848, so not required."
+ ]
 }

@@ -3,84 +3,87 @@
  "fields": [
   {
    "name": "medicine_name",
-   "description": "Name of the medicine(s) the DHPC concerns, as EMA lists it",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "active_substances",
-   "description": "Active substance(s), separated by ';' as in EMA's file",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "dhpc_type",
-   "description": "Reason for the DHPC (quality defect, medicine shortage, safety signal, referral ...), several separated by '; '",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "regulatory_outcome",
-   "description": "Regulatory outcome linked to the DHPC (variation, maintenance, suspension, revocation, withdrawal), where given",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "procedure_number",
-   "description": "EMA procedure number behind the DHPC (e.g. PSUSA/..., EMA/VR/...), where given",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "referral_name",
-   "description": "Name of the referral or PSUSA substance group, where the DHPC follows one",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "ATC code(s) (human), several separated by ';'",
    "type": "string",
-   "x_vocabulary": "ATC"
+   "constraints": {
+    "pattern": "[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?(;[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?)*"
+   },
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_area",
-   "description": "Therapeutic areas (MeSH)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "related_national_medicines",
-   "description": "Other related medicines authorised nationally (names), where EMA lists them",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "dissemination_date",
-   "description": "Date the DHPC was sent to healthcare professionals",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "url",
-   "description": "EMA DHPC page",
    "type": "string",
    "format": "uri",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "first_published",
-   "description": "First published by EMA",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "last_updated",
-   "description": "Last updated by EMA",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -93,9 +96,12 @@
   "records": 173,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "atc_code": [
-   "ATC: 10 of 151 values do not match the pattern, e.g. ['A10AB01;A10AC01', 'A10BJ06;A10BJ02', 'D11AH08;L04AA45;L04AA37;L04AA44;L04AA29', 'J01MA23;J01MA12', 'J07BX;J07BX03']; no pattern set"
-  ]
- }
+ "x_decisions": [
+  "Primary key url: EMA gives no DHPC identifier, and procedure_number is empty in 73 of 173 rows and repeated; the EMA page URL is unique and never empty.",
+  "atc_code: one or more ATC codes joined with ';' (no space) as in EMA's file, e.g. 'J01MA23;J01MA12'; pattern = ATC codes separated by ';', 100% of the 151 non-empty values match. Kept as string (the JSON copy is a string, not a list).",
+  "active_substances, dhpc_type, related_national_medicines: ';'-separated text as published, a string in the JSON copy too: type string.",
+  "therapeutic_area: MeSH heading names, not MeSH descriptor IDs: no x_vocabulary.",
+  "procedure_number: EMA and national procedure numbers of several shapes (EMEA/H/C/004093/II/0030, PSUSA/00000007/202312, DK/H/0606/01-06/DC, X-149), sometimes several in one cell: no pattern.",
+  "No organisation column: the file names no company."
+ ]
 }

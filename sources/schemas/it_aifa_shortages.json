@@ -3,124 +3,130 @@
  "fields": [
   {
    "name": "medicine",
-   "description": "Brand name of the medicine in shortage (\"Nome medicinale\")",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "aic_code",
-   "description": "AIC code of the pack in shortage (9 digits, Italian marketing authorisation number)",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{9}"
+   },
+   "x_vocabulary": "AIC code",
+   "x_reviewed": true
   },
   {
    "name": "active_substance",
-   "description": "Active substance(s) as published (Italian or INN)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "form_and_strength",
-   "description": "Pharmaceutical form, strength and pack as published (\"Forma farmaceutica e dosaggio\")",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "marketing_authorisation_holder",
-   "description": "Marketing authorisation holder (\"Titolare AIC\"), a company, as published",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "WHO ATC code as published",
    "type": "string",
    "constraints": {
-    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$",
-    "required": true
+    "required": true,
+    "pattern": "[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?"
    },
-   "x_vocabulary": "ATC"
+   "x_vocabulary": "ATC",
+   "x_reviewed": true
   },
   {
    "name": "reimbursement_class",
-   "description": "Reimbursement class as published, e.g. \"A TOTALE CARICO DEL SSN.\" (class A), \"A CARICO DEL SSN AMBITO OSPED.\" (class H), \"A TOTALE CARICO DELL'ASSISTITO\" (class C, paid by the patient), \"C NON NEGOZIATA\"",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "start_date",
-   "description": "Start of the shortage (YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "expected_end_date",
-   "description": "Expected end of the shortage as reported by the MAH (YYYY-MM-DD); empty when not given. A past date does not mean the shortage has ended",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "equivalent_available",
-   "description": "Whether an equivalent medicine is available, as published (\"Sì\" / \"No\")",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "reason",
-   "description": "Reason for the shortage as published, e.g. \"Problemi produttivi\" (manufacturing problems), \"Elevata richiesta\" (high demand), \"Cessata commercializzazione definitiva\" (permanent discontinuation)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "aifa_advice",
-   "description": "AIFA's advice as published (\"Suggerimenti/Indicazioni AIFA\"), e.g. authorisation to import an equivalent authorised abroad",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "aifa_note",
-   "description": "AIFA note as published (\"Nota AIFA\"), e.g. separate start dates for retail and hospital channels",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "list_date",
-   "description": "Date of the list (\"aggiornato al\", YYYY-MM-DD)",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
- "x_primary_key": "airmid_row_id",
+ "primaryKey": [
+  "aic_code",
+  "start_date"
+ ],
  "x_inference": {
   "records": 2537,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "Primary key [aic_code, start_date]: after the release drops the 2 exact duplicate rows (AIC 043857022 and 035320023 are listed twice by AIFA), aic_code still repeats once (030791014, start dates 2026-12-18 and 2026-12-21); the pair is unique and never empty.",
+  "aic_code: 9 digits (the collector refuses any other form): string with pattern.",
+  "equivalent_available ('Sì'/'No'), reimbursement_class and reason keep the source's Italian values; no pattern, so new source values do not fail the check. equivalent_available is two-valued today (1,973 Sì, 564 No) but stays string, an exception to the ADS-1 integration rule (every two-valued flag is a boolean): it is AIFA's live spreadsheet text, which the collector does not map, and a new spelling would fail G2 and could block the weekly publish."
+ ]
 }

@@ -3,126 +3,159 @@
  "fields": [
   {
    "name": "year",
-   "description": "jaar: year of dispensing (jaar van aflevering)",
-   "type": "integer",
+   "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "year_asterisk",
-   "description": "true when the source writes the year with an asterisk (e.g. \"2024*\" in the 2026 add-on file); not explained on the open-data page, most likely provisional figures",
-   "type": "boolean"
+   "type": "boolean",
+   "trueValues": [
+    "True"
+   ],
+   "falseValues": [
+    "False"
+   ],
+   "x_reviewed": true
   },
   {
    "name": "category",
-   "description": "farmacie (GIP Farmacie: medicines dispensed by community pharmacies and dispensing GPs) or addon (GIP Addon: expensive hospital add-on medicines)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "atc_code",
-   "description": "ATClaatst: ATC code in the latest version known to the file (\"ATC-code laatst bekende stand\"), see atc_version_year; Z______ = Niet van toepassing as published",
    "type": "string",
-   "x_vocabulary": "ATC",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z_](\\d{2}|__|XX)[A-Z_]{2}(\\d{2}|__|XX)"
+   },
+   "x_vocabulary": "ATC",
+   "x_missing_meaning": {
+    "XXXXXXX": "Geen ATC-code (no ATC code), as labelled in atc_name",
+    "Y______": "Niet ingevuld (not filled in), as labelled in atc_name",
+    "Z______": "Niet van toepassing (not applicable), as labelled in atc_name",
+    "_______": "No ATC code and no label in the source (1 addon row of 2025)"
+   },
+   "x_reviewed": true
   },
   {
    "name": "atc_name",
-   "description": "ATClaatst_naam_tekst: description of the ATC code as published (Dutch)",
-   "type": "string"
+   "type": "string",
+   "x_reviewed": true
   },
   {
    "name": "reimbursement_eur",
-   "description": "vergoeding, euro. Farmacie: \"basisvergoeding Zorgverzekeringswet\" (basic Zvw reimbursement); addon: \"vergoeding ... inclusief btw\" (including VAT)",
    "type": "number",
    "constraints": {
     "required": true
-   }
+   },
+   "x_currency": "EUR",
+   "x_reviewed": true
   },
   {
    "name": "users",
-   "description": "gebruikers: \"het aantal verzekerden wat in het jaar minstens één uitgifte ... heeft ontvangen\" (insured people with at least one dispensing in the year); not additive across ATC codes",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "dispensings",
-   "description": "uitgiftes: number of dispensings of a prescribed medicine to Zvw insured people (farmacie only; empty for addon)",
-   "type": "integer"
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{count}",
+   "x_reviewed": true
   },
   {
    "name": "ddd",
-   "description": "DDD: number of WHO Defined Daily Doses (farmacie only); empty where the source publishes \".\" (no DDD)",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "{DDD}",
+   "x_reviewed": true
   },
   {
    "name": "reimbursement_per_user",
-   "description": "vergoeding_per_gebruiker: average reimbursement per user, as published",
-   "type": "number"
+   "type": "number",
+   "x_currency": "EUR",
+   "x_reviewed": true
   },
   {
    "name": "reimbursement_per_dispensing",
-   "description": "vergoeding_per_uitgifte: average reimbursement per dispensing, as published (farmacie only)",
-   "type": "number"
+   "type": "number",
+   "x_currency": "EUR",
+   "x_reviewed": true
   },
   {
    "name": "dispensings_per_user",
-   "description": "uitgifte(s)_per_gebruiker: average dispensings per user, as published (farmacie only)",
-   "type": "number"
+   "type": "number",
+   "x_unit": "1",
+   "x_reviewed": true
   },
   {
    "name": "ddd_per_dispensing",
-   "description": "DDD_per_uitgifte: average DDD per dispensing, as published (farmacie only)",
-   "type": "number"
+   "type": "number",
+   "x_unit": "1",
+   "x_reviewed": true
   },
   {
    "name": "reimbursement_per_ddd",
-   "description": "vergoeding_per_DDD: average reimbursement per DDD, as published (farmacie only)",
-   "type": "number"
+   "type": "number",
+   "x_currency": "EUR",
+   "x_reviewed": true
   },
   {
    "name": "ddd_per_user",
-   "description": "DDD_per_gebruiker: average DDD per user, as published (farmacie only)",
-   "type": "number"
+   "type": "number",
+   "x_unit": "1",
+   "x_reviewed": true
   },
   {
    "name": "atc_version_year",
-   "description": "Last year of the multi-year file the row comes from; the ATC codes follow that year's ATC version",
-   "type": "string",
+   "type": "year",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "source_file",
-   "description": "Title of the Open Data GIP file the row comes from (e.g. GIP Farmacie Zvw meerjaren 2021-2025_11052026)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
   ""
  ],
- "x_primary_key": "airmid_row_id",
+ "primaryKey": [
+  "year",
+  "category",
+  "atc_code"
+ ],
  "x_inference": {
   "records": 17795,
   "inferred_on": "2026-12-06"
  },
- "x_review": {
-  "atc_code": [
-   "ATC: 455 of 17795 values do not match the pattern, e.g. ['A01AC__', 'A02AH__', 'A07BB__', 'A07CA__', 'A07E___']; no pattern set"
-  ],
-  "atc_version_year": [
-   "JSON integers but the name says code/identifier: string"
-  ],
-  "_primary_key": [
-   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
-  ]
- }
+ "x_decisions": [
+  "Key: year + category + atc_code, unique and never empty in all 17,795 rows: primaryKey instead of airmid_row_id. The ATC version can differ between years (atc_version_year).",
+  "atc_code: the source pads codes to 7 characters with '_' (A01AC__ = level 4) and uses XXXXXXX, Y______, Z______ and _______ for rows without an ATC code; 455 values do not match the plain ATC pattern, so the pattern describes the padded form (100% match). The special codes are rows of the published totals, not missing values: x_missing_meaning.",
+  "year and atc_version_year: type year (the JSON copy holds integers). atc_version_year is the last year of the source file, a year, not a code.",
+  "year_asterisk: boolean; the CSV holds 'True'/'False' (JSON booleans in the JSON copy).",
+  "users is number, not integer: 2,575 rows hold fractional user numbers as published (collector docstring).",
+  "Money columns carry x_currency EUR (the per-user, per-dispensing and per-DDD amounts are euro per unit named in the field); count ratios carry x_unit '1'; ddd x_unit '{DDD}'. Reimbursement columns are negative on 12 rows (9 for per DDD): no minimum on them."
+ ]
 }

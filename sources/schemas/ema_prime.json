@@ -3,91 +3,97 @@
  "fields": [
   {
    "name": "name",
-   "description": "Medicine name as EMA lists it: active substance, INN, common or chemical name, or company code (brand name in brackets when authorised)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "substance_type",
-   "description": "Substance type (chemical, biological or advanced therapy medicinal product)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_area",
-   "description": "Therapeutic area",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_indication",
-   "description": "Indication for which PRIME eligibility was granted (may differ from any later authorised indication)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "supporting_data",
-   "description": "Type of data supporting the eligibility request",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "applicant_type",
-   "description": "Type of applicant: SME (registered with EMA's SME office) or Other; EMA does not name the company",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "prime_granted_date",
-   "description": "Date PRIME eligibility was granted",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "early_entry",
-   "description": "yes if EMA marks the medicine in italics, i.e. granted eligibility at an early stage of development (proof of principle / proof of mechanism)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "prime_list",
-   "description": "current = still in the PRIME scheme; previous = left the scheme (application submitted, authorised, or eligibility withdrawn)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "status",
-   "description": "For previous medicines, EMA's status text (several entries separated by '; '); for current medicines 'Currently in PRIME scheme'",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "list_date",
-   "description": "Date of the EMA list the record was read from",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -100,5 +106,11 @@
  "x_inference": {
   "records": 179,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key name + therapeutic_indication: EMA's list carries no identifier and name alone repeats (CTX001 / Casgevy is listed for two indications).",
+  "early_entry: boolean with trueValues ['yes'] / falseValues ['no'] as the CSV holds them.",
+  "status: several EMA status texts are '; '-joined into one JSON string, so string (not list).",
+  "applicant_type: a category (SME, Other, Academic sector), not an organisation name; EMA does not name the company, so no x_entity column exists."
+ ]
 }

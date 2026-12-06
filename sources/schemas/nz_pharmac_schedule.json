@@ -3,193 +3,248 @@
  "fields": [
   {
    "name": "edition",
-   "description": "Schedule edition (month), as published",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z][a-z]+ \\d{4}"
+   },
+   "x_reviewed": true
   },
   {
    "name": "published",
-   "description": "Publication date of the edition",
    "type": "date",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "section",
-   "description": "Schedule section: B Community Pharmaceuticals, C Extemporaneously Compounded Preparations and Galenicals, D Special Foods, I National Immunisation Schedule",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_group_code",
-   "description": "PHARMAC therapeutic group code (lowest level); PHARMAC's own hierarchy, not WHO ATC codes",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "[A-Z]\\d{6}"
+   },
+   "x_vocabulary": "PHARMAC therapeutic group code",
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_group_1",
-   "description": "Therapeutic group, level 1",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_group_2",
-   "description": "Therapeutic group, level 2",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "therapeutic_group_3",
-   "description": "Therapeutic group, level 3",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "chemical",
-   "description": "Chemical (active ingredient) name",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "formulation",
-   "description": "Formulation (form and strength)",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "brand",
-   "description": "Brand name",
    "type": "string",
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "pack_id",
-   "description": "Pack id as published: P followed by the Pharmacode",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "P\\d+"
+   },
+   "x_vocabulary": "Pharmacode (with P prefix)",
+   "x_reviewed": true
   },
   {
    "name": "nzmt_ctpp_id",
-   "description": "New Zealand Medicines Terminology CTPP id",
    "type": "string",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "pattern": "\\d{6,18}"
+   },
+   "x_vocabulary": "NZMT CTPP id",
+   "x_reviewed": true
   },
   {
    "name": "quantity",
-   "description": "Pack quantity",
    "type": "number",
    "constraints": {
-    "required": true
-   }
+    "required": true,
+    "minimum": 0
+   },
+   "x_reviewed": true
   },
   {
    "name": "multiple",
-   "description": "Dispensing multiple, where given",
-   "type": "integer"
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_reviewed": true
   },
   {
    "name": "subsidy",
-   "description": "Subsidy for the pack, NZ dollars excluding GST",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "NZD",
+   "x_reviewed": true
   },
   {
    "name": "price",
-   "description": "Supplier (manufacturer) price for the pack, NZ dollars excluding GST",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "NZD",
+   "x_reviewed": true
   },
   {
    "name": "alternate_subsidy",
-   "description": "Alternate subsidy, NZ dollars (a higher subsidy sometimes available on Special Authority)",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "NZD",
+   "x_reviewed": true
   },
   {
    "name": "surcharge",
-   "description": "Surcharge per unit, as published",
-   "type": "number"
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "NZD",
+   "x_reviewed": true
   },
   {
    "name": "original_pack",
-   "description": "yes when the pack must be dispensed in whole packs (OP)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "cost_brand_source",
-   "description": "yes when no price is currently available and it is supplied by the claimant (CBS)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "sole_supply",
-   "description": "Sole supply status, as published (true or an expiry date)",
-   "type": "date"
+   "type": "string",
+   "constraints": {
+    "pattern": "(true|\\d{4}-\\d{2}-\\d{2})"
+   },
+   "x_reviewed": true
   },
   {
    "name": "principal_supply",
-   "description": "Principal supply status, as published (an end date)",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "to_be_delisted",
-   "description": "Date the brand is to be delisted, if announced",
-   "type": "date"
+   "type": "date",
+   "x_reviewed": true
   },
   {
    "name": "section_29",
-   "description": "yes when the brand is an unapproved medicine supplied under section 29 of the Medicines Act",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   },
   {
    "name": "special_authority_forms",
-   "description": "Special Authority form numbers that apply (from the pack's formulation, chemical or therapeutic group)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_vocabulary": "PHARMAC Special Authority form number",
+   "x_reviewed": true
   },
   {
    "name": "rules",
-   "description": "PHARMAC rule codes that apply, as Type or Type:Attribute (for example Special:Subsidy, SpecEnd:Retail, PCT:only, Wastage)",
    "type": "list",
    "delimiter": "; ",
-   "itemType": "string"
+   "itemType": "string",
+   "x_reviewed": true
   },
   {
    "name": "restricted",
-   "description": "yes when a Special Authority form or a Special, SpecEnd, SpecOnly or PCT rule applies (Airmid Éireann's flag; see rules for the full list)",
-   "type": "string",
+   "type": "boolean",
+   "trueValues": [
+    "yes"
+   ],
+   "falseValues": [
+    "no"
+   ],
    "constraints": {
     "required": true
-   }
+   },
+   "x_reviewed": true
   }
  ],
  "missingValues": [
@@ -201,5 +256,15 @@
  "x_inference": {
   "records": 2517,
   "inferred_on": "2026-12-06"
- }
+ },
+ "x_decisions": [
+  "Primary key pack_id (P + the Pharmacode), unique and never empty (2,517 rows); the collector refuses a repeated pack. nzmt_ctpp_id repeats (18 ids on two packs each), so it is not a key.",
+  "original_pack, cost_brand_source, section_29, restricted: boolean with trueValues ['yes'] / falseValues ['no'] as the CSV holds them.",
+  "sole_supply: string with pattern ^(true|\\d{4}-\\d{2}-\\d{2})$, not date: field_docs say PHARMAC publishes 'true' or an expiry date, and the collector copies the attribute as published. Only dates today (2027-06-30, 19 rows).",
+  "subsidy, price, alternate_subsidy, surcharge: NZ dollars excluding GST (x_currency NZD); surcharge is per unit ((price - subsidy) / quantity, e.g. (7.5 - 1.5) / 500 = 0.012). All four are empty in the same 41 rows, where cost_brand_source is yes. minimum 0 holds.",
+  "quantity and multiple: no x_unit, because the unit is the pack's dispensing unit implied by the formulation (tablets, capsules, ml, g ...), which PHARMAC does not give as a field. quantity has 17 decimal values (e.g. 3.5 for an eye ointment), so number; multiple is integer (1, 2 or 28 today) and empty in 2,133 rows.",
+  "brand: product brand names (sometimes the supplier's name, e.g. Baxter, Mylan), not a company column: no x_entity.",
+  "therapeutic_group_code: PHARMAC's own hierarchy (letter + 6 digits), not WHO ATC: x_vocabulary names PHARMAC; pattern ^[A-Z]\\d{6}$ (100%).",
+  "special_authority_forms and rules: JSON lists with no ';' inside an item: list."
+ ]
 }
