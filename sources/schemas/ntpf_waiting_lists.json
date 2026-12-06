@@ -1,0 +1,114 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "snapshot_date",
+   "description": "Date of the NTPF monthly waiting list snapshot (YYYY-MM-DD, the file's ArchiveDate)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "list_type",
+   "description": "Outpatient, Inpatient/Day Case (GI endoscopy excluded), or GI Endoscopy",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "report",
+   "description": "NTPF Open Data report: OPNational01 = outpatient by hospital; OPNational02 = outpatient by specialty; IPDCNational01 = inpatient/day case by hospital; IPDCNational02 = inpatient/day case by specialty; IPDCNational03 = inpatient/day case by hospital and case type; IPDCNational04 = GI endoscopy by hospital. Reports are different cuts of the same lists: never add reports together",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "adult_child",
+   "description": "Adult or Child waiting list",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "hospital",
+   "description": "Public hospital (organisation) as named by the NTPF; 'Small Volume' groups small cells; empty in by-specialty reports",
+   "type": "string"
+  },
+  {
+   "name": "specialty",
+   "description": "Specialty as named by the NTPF; empty in by-hospital reports",
+   "type": "string"
+  },
+  {
+   "name": "case_type",
+   "description": "Inpatient or Day Case (IPDCNational03 only); empty otherwise",
+   "type": "string"
+  },
+  {
+   "name": "waiting_0_6_months",
+   "description": "Number of people waiting 0-6 months",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "waiting_6_12_months",
+   "description": "Number of people waiting 6-12 months",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "waiting_12_18_months",
+   "description": "Number of people waiting 12-18 months",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "waiting_18_plus_months",
+   "description": "Number of people waiting 18 months or more",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "total",
+   "description": "Total number of people waiting, as published (NTPF rounding means bands may not add up exactly)",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "snapshot_date",
+  "list_type",
+  "report",
+  "adult_child",
+  "hospital",
+  "specialty",
+  "case_type"
+ ],
+ "x_inference": {
+  "records": 9930,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "_primary_key": [
+   "airmid_row_id; rows are unique on ['snapshot_date', 'list_type', 'report', 'adult_child', 'hospital', 'specialty', 'case_type'] (some empty where not applicable)"
+  ]
+ }
+}

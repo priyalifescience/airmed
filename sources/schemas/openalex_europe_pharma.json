@@ -1,0 +1,126 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "openalex_id",
+   "description": "OpenAlex work id (W...)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "doi",
+   "description": "DOI, without the https://doi.org/ prefix",
+   "type": "string"
+  },
+  {
+   "name": "title",
+   "description": "Work title",
+   "type": "string"
+  },
+  {
+   "name": "publication_year",
+   "description": "Publication year",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "publication_date",
+   "description": "Publication date (YYYY-MM-DD)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "type",
+   "description": "OpenAlex work type (article, review, preprint, ...)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "venue",
+   "description": "Journal, repository or other source of the primary location",
+   "type": "string"
+  },
+  {
+   "name": "oa_status",
+   "description": "Open-access status (gold, green, hybrid, bronze, diamond, closed)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "is_oa",
+   "description": "Whether the work is open access",
+   "type": "boolean"
+  },
+  {
+   "name": "cited_by_count",
+   "description": "Citations counted by OpenAlex on the retrieval date",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "countries",
+   "description": "ISO 3166-1 alpha-2 country codes of all institutions on the work's affiliations (any country, so non-European collaborators show too; the UK is GB). At least one is an EU-27 country, GB, NO or CH",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "primary_topic",
+   "description": "OpenAlex primary topic",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "primary_subfield",
+   "description": "Subfield of the primary topic",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "matched_topics",
+   "description": "The work's topics that matched the filter (field 'Pharmacology, Toxicology and Pharmaceutics', or the medicinal-chemistry topics T10211/T10274)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "filter_basis",
+   "description": "field30 = has a topic in OpenAlex field 30 'Pharmacology, Toxicology and Pharmaceutics'; medchem = no field-30 topic but has topic 'Computational Drug Discovery Methods' or 'Synthesis and biological activity'",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "is_retracted",
+   "description": "Whether OpenAlex marks the work as retracted",
+   "type": "boolean"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "openalex_id"
+ ],
+ "x_inference": {
+  "records": 84755,
+  "inferred_on": "2026-12-06"
+ }
+}

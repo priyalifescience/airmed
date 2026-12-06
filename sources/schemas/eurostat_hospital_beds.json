@@ -1,0 +1,124 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "dataset",
+   "description": "hlth_rs_bds1 = beds by function and type of care; hlth_rs_bds2 = beds by hospital ownership",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country_code",
+   "description": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
+   "type": "string",
+   "x_vocabulary": "ISO 3166-1 alpha-2",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country",
+   "description": "Country or aggregate as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year",
+   "description": "Reference year",
+   "type": "year",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "bed_type_code",
+   "description": "Eurostat facility code (HBEDT = all beds, HBEDT_CUR curative, HBEDT_REH rehabilitative, HBEDT_LT long-term, HBEDT_OTH other); empty for hlth_rs_bds2",
+   "type": "string"
+  },
+  {
+   "name": "bed_type",
+   "description": "Bed function as labelled by Eurostat",
+   "type": "string"
+  },
+  {
+   "name": "care_type_code",
+   "description": "TOTAL, SOM = somatic, PSY = psychiatric; empty for hlth_rs_bds2",
+   "type": "string"
+  },
+  {
+   "name": "care_type",
+   "description": "Type of care as labelled by Eurostat",
+   "type": "string"
+  },
+  {
+   "name": "ownership_code",
+   "description": "PUB = public, PRV_NP = not-for-profit private, PRV_P = for-profit private; empty for hlth_rs_bds1",
+   "type": "string"
+  },
+  {
+   "name": "ownership",
+   "description": "Hospital ownership as labelled by Eurostat",
+   "type": "string"
+  },
+  {
+   "name": "unit_code",
+   "description": "NR = number, P_HTHAB = per 100,000 inhabitants, HAB_P = inhabitants per bed",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit",
+   "description": "Unit as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "value",
+   "description": "Value as published; empty when Eurostat publishes no value (see flags)",
+   "type": "number"
+  },
+  {
+   "name": "flags",
+   "description": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "dataset",
+  "country_code",
+  "country",
+  "year",
+  "bed_type_code",
+  "bed_type",
+  "care_type_code",
+  "care_type",
+  "ownership_code",
+  "ownership",
+  "unit_code",
+  "unit"
+ ],
+ "x_inference": {
+  "records": 28923,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "country_code": [
+   "ISO 3166-1 alpha-2: 159 of 28923 values do not match the pattern, e.g. ['EU27_2020', 'EU28']; no pattern set"
+  ],
+  "_primary_key": [
+   "airmid_row_id; rows are unique on ['dataset', 'country_code', 'country', 'year', 'bed_type_code', 'bed_type', 'care_type_code', 'care_type', 'ownership_code', 'ownership', 'unit_code', 'unit'] (some empty where not applicable)"
+  ]
+ }
+}

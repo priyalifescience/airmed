@@ -1,0 +1,136 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "dataset",
+   "description": "hlth_cd_asdr2 = standardised death rate (country and EU rows only)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country_code",
+   "description": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
+   "type": "string",
+   "x_vocabulary": "ISO 3166-1 alpha-2",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country",
+   "description": "Country or aggregate as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year",
+   "description": "Reference year",
+   "type": "year",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "sex_code",
+   "description": "T = total, M = males, F = females",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "sex",
+   "description": "Sex as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "age_code",
+   "description": "Always TOTAL (all ages)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "age",
+   "description": "Age as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "cause_code",
+   "description": "Eurostat icd10 code from the European shortlist (ICD-10 chapters and selected causes, e.g. C00-D48 neoplasms, TOTAL)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "cause",
+   "description": "Cause of death as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit_code",
+   "description": "RT = age-standardised rate per 100,000 inhabitants",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit",
+   "description": "Unit as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "value",
+   "description": "Value as published; empty when Eurostat publishes no value (see flags)",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "flags",
+   "description": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "dataset",
+  "country_code",
+  "year",
+  "sex_code",
+  "age_code",
+  "cause_code",
+  "unit_code"
+ ],
+ "x_inference": {
+  "records": 114093,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "country_code": [
+   "ISO 3166-1 alpha-2: 5376 of 114093 values do not match the pattern, e.g. ['EU27_2020', 'EU28']; no pattern set"
+  ]
+ }
+}

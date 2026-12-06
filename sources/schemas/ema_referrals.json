@@ -1,0 +1,127 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "reference_number",
+   "description": "EMA referral reference number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "referral_name",
+   "description": "Referral name (medicine or class concerned)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "inn",
+   "description": "International non-proprietary name(s) or common name",
+   "type": "string"
+  },
+  {
+   "name": "referral_type",
+   "description": "Legal basis of the referral (e.g. Article 31, Article 20, Article 107i)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "safety_referral",
+   "description": "yes if EMA classes it as a safety referral",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "status",
+   "description": "Current status of the procedure",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "authorisation_model",
+   "description": "Whether the medicines concerned are centrally and/or nationally authorised",
+   "type": "string"
+  },
+  {
+   "name": "therapeutic_class",
+   "description": "Class of medicines concerned, where given",
+   "type": "string"
+  },
+  {
+   "name": "prac_recommendation",
+   "description": "PRAC recommendation (e.g. risk minimisation measures, variation, suspension, revocation)",
+   "type": "string"
+  },
+  {
+   "name": "centrally_authorised_medicines",
+   "description": "Centrally authorised medicines concerned",
+   "type": "string"
+  },
+  {
+   "name": "procedure_start_date",
+   "description": "Date the procedure started",
+   "type": "date"
+  },
+  {
+   "name": "prac_recommendation_date",
+   "description": "Date of the PRAC recommendation",
+   "type": "date"
+  },
+  {
+   "name": "cmdh_position_date",
+   "description": "Date of the CMDh position",
+   "type": "date"
+  },
+  {
+   "name": "chmp_opinion_date",
+   "description": "Date of the CHMP opinion",
+   "type": "date"
+  },
+  {
+   "name": "ec_decision_date",
+   "description": "Date of the European Commission decision (the procedure's end for most referrals)",
+   "type": "date"
+  },
+  {
+   "name": "url",
+   "description": "EMA referral page",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "first_published",
+   "description": "First published by EMA",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "last_updated",
+   "description": "Last updated by EMA",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "url"
+ ],
+ "x_inference": {
+  "records": 462,
+  "inferred_on": "2026-12-06"
+ }
+}

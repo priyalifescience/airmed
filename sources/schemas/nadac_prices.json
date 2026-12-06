@@ -1,0 +1,113 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "ndc",
+   "description": "National Drug Code, 11 digits without hyphens (5-4-2), as CMS publishes it",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "ndc_description",
+   "description": "CMS description of the drug product (name, strength, form)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "nadac_per_unit",
+   "description": "National Average Drug Acquisition Cost in US dollars per pricing unit",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "pricing_unit",
+   "description": "Unit the NADAC is priced per: EA (each, e.g. tablet), ML (millilitre) or GM (gram)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "effective_date",
+   "description": "Date this NADAC took effect (YYYY-MM-DD); it changes when CMS revises the rate",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "pharmacy_type_indicator",
+   "description": "Pharmacy type the rate is based on, as CMS codes it (C/I = chain and independent retail pharmacies)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "otc",
+   "description": "Y if the product is over-the-counter, N if not",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "classification_for_rate_setting",
+   "description": "CMS classification used for rate setting: G (generic), B (brand), B-ANDA (brand approved through an abbreviated new drug application), B-BIO (brand biologic)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "explanation_code",
+   "description": "CMS explanation code(s) describing how the rate was set, comma separated; meanings are in CMS's NADAC methodology on medicaid.gov",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "corresponding_generic_drug_nadac_per_unit",
+   "description": "For a brand product, the NADAC per unit of the corresponding generic, when CMS gives one",
+   "type": "number"
+  },
+  {
+   "name": "corresponding_generic_drug_effective_date",
+   "description": "Effective date of that corresponding generic NADAC (YYYY-MM-DD)",
+   "type": "date"
+  },
+  {
+   "name": "as_of_date",
+   "description": "Date of the weekly NADAC file the row comes from (YYYY-MM-DD); the same for every row",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "ndc"
+ ],
+ "x_inference": {
+  "records": 30032,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "nadac_per_unit": [
+   "numbers stored as text in JSON: check it is a quantity, not a code"
+  ],
+  "corresponding_generic_drug_nadac_per_unit": [
+   "numbers stored as text in JSON: check it is a quantity, not a code"
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "country_code",
+   "description": "ISO 3166-1 alpha-3 code as used by the OECD",
+   "type": "string",
+   "x_vocabulary": "ISO 3166-1 alpha-2",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country",
+   "description": "Country as labelled by the OECD",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "atc_code",
+   "description": "ATC group as selected by the OECD (main groups A, B, C, G, H, J, M, N, R and selected 3-4 character groups such as A10, A10A, A10B, C10, J01, N06A); _T total, _O products not elsewhere classified (sales only)",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$",
+    "required": true
+   },
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "atc_group",
+   "description": "ATC group label",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit_code",
+   "description": "DDD_10P3HB defined daily doses per 1,000 inhabitants per day",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit",
+   "description": "Unit label",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year",
+   "description": "Reference year",
+   "type": "year",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "value",
+   "description": "Value as published by the OECD; empty when the OECD publishes a flag without a value",
+   "type": "number"
+  },
+  {
+   "name": "flags",
+   "description": "OECD observation status codes, ';'-joined: B break in series, D definition differs, E estimated, P provisional",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "country_code",
+  "atc_code",
+  "unit_code",
+  "year"
+ ],
+ "x_inference": {
+  "records": 22367,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "country_code": [
+   "ISO 3166-1 alpha-2: 22367 of 22367 values do not match the pattern, e.g. ['AUS', 'AUT', 'BEL', 'BGR', 'CAN']; no pattern set"
+  ]
+ }
+}

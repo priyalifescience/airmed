@@ -1,0 +1,128 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "year",
+   "description": "jaar: year of dispensing (jaar van aflevering)",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year_asterisk",
+   "description": "true when the source writes the year with an asterisk (e.g. \"2024*\" in the 2026 add-on file); not explained on the open-data page, most likely provisional figures",
+   "type": "boolean"
+  },
+  {
+   "name": "category",
+   "description": "farmacie (GIP Farmacie: medicines dispensed by community pharmacies and dispensing GPs) or addon (GIP Addon: expensive hospital add-on medicines)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "atc_code",
+   "description": "ATClaatst: ATC code in the latest version known to the file (\"ATC-code laatst bekende stand\"), see atc_version_year; Z______ = Niet van toepassing as published",
+   "type": "string",
+   "x_vocabulary": "ATC",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "atc_name",
+   "description": "ATClaatst_naam_tekst: description of the ATC code as published (Dutch)",
+   "type": "string"
+  },
+  {
+   "name": "reimbursement_eur",
+   "description": "vergoeding, euro. Farmacie: \"basisvergoeding Zorgverzekeringswet\" (basic Zvw reimbursement); addon: \"vergoeding ... inclusief btw\" (including VAT)",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "users",
+   "description": "gebruikers: \"het aantal verzekerden wat in het jaar minstens één uitgifte ... heeft ontvangen\" (insured people with at least one dispensing in the year); not additive across ATC codes",
+   "type": "number"
+  },
+  {
+   "name": "dispensings",
+   "description": "uitgiftes: number of dispensings of a prescribed medicine to Zvw insured people (farmacie only; empty for addon)",
+   "type": "integer"
+  },
+  {
+   "name": "ddd",
+   "description": "DDD: number of WHO Defined Daily Doses (farmacie only); empty where the source publishes \".\" (no DDD)",
+   "type": "number"
+  },
+  {
+   "name": "reimbursement_per_user",
+   "description": "vergoeding_per_gebruiker: average reimbursement per user, as published",
+   "type": "number"
+  },
+  {
+   "name": "reimbursement_per_dispensing",
+   "description": "vergoeding_per_uitgifte: average reimbursement per dispensing, as published (farmacie only)",
+   "type": "number"
+  },
+  {
+   "name": "dispensings_per_user",
+   "description": "uitgifte(s)_per_gebruiker: average dispensings per user, as published (farmacie only)",
+   "type": "number"
+  },
+  {
+   "name": "ddd_per_dispensing",
+   "description": "DDD_per_uitgifte: average DDD per dispensing, as published (farmacie only)",
+   "type": "number"
+  },
+  {
+   "name": "reimbursement_per_ddd",
+   "description": "vergoeding_per_DDD: average reimbursement per DDD, as published (farmacie only)",
+   "type": "number"
+  },
+  {
+   "name": "ddd_per_user",
+   "description": "DDD_per_gebruiker: average DDD per user, as published (farmacie only)",
+   "type": "number"
+  },
+  {
+   "name": "atc_version_year",
+   "description": "Last year of the multi-year file the row comes from; the ATC codes follow that year's ATC version",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "source_file",
+   "description": "Title of the Open Data GIP file the row comes from (e.g. GIP Farmacie Zvw meerjaren 2021-2025_11052026)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 17795,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "atc_code": [
+   "ATC: 455 of 17795 values do not match the pattern, e.g. ['A01AC__', 'A02AH__', 'A07BB__', 'A07CA__', 'A07E___']; no pattern set"
+  ],
+  "atc_version_year": [
+   "JSON integers but the name says code/identifier: string"
+  ],
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

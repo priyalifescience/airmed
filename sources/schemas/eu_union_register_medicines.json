@@ -1,0 +1,171 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "register_id",
+   "description": "Union Register entry id from the register URI (h = centrally authorised human medicine, ho = nationally authorised human medicine, v / vo = veterinary, o = orphan designation)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "register_url",
+   "description": "URL of the entry in the Union Register",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_type",
+   "description": "Human, Veterinary or Orphan designation",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "category",
+   "description": "Centrally authorised or Nationally authorised",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "status",
+   "description": "Status as published (Active, Withdrawn, Refused, Expired / Sunset clause, Not renewed, Revoked, Suspended, Annulled)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "eu_number",
+   "description": "EU number (EU/1/... human, EU/2/... veterinary, EU/3/... orphan designation); empty for most nationally authorised entries",
+   "type": "string",
+   "x_vocabulary": "EU product number"
+  },
+  {
+   "name": "name",
+   "description": "Product or designation name (English); orphan designations are named by their EU number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "other_names",
+   "description": "Other (duplicate or national) product names, '; '-separated",
+   "type": "string"
+  },
+  {
+   "name": "active_substance",
+   "description": "Active substance(s) as published (English)",
+   "type": "string"
+  },
+  {
+   "name": "indication",
+   "description": "Indication or orphan condition as published (English)",
+   "type": "string"
+  },
+  {
+   "name": "atc_codes",
+   "description": "ATC code(s) as published in the register, '; '-separated",
+   "type": "string",
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "orphan_designation_ids",
+   "description": "Register ids of the orphan designations linked to a medicine, '; '-separated",
+   "type": "string"
+  },
+  {
+   "name": "holder_id",
+   "description": "Union Register id of the marketing-authorisation holder or sponsor (mh...); empty when withheld",
+   "type": "string"
+  },
+  {
+   "name": "holder_name",
+   "description": "Marketing-authorisation holder or orphan sponsor as published; empty when withheld",
+   "type": "string"
+  },
+  {
+   "name": "holder_location",
+   "description": "Holder's address as published in the register; empty when withheld",
+   "type": "string"
+  },
+  {
+   "name": "holder_country_code",
+   "description": "ISO 3166-1 alpha-2 code of the country at the end of the holder's address (Airmid mapping; e.g. IE)",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z]{2}$"
+   },
+   "x_vocabulary": "ISO 3166-1 alpha-2"
+  },
+  {
+   "name": "authorisation_date",
+   "description": "Date of first authorisation or designation (YYYY-MM-DD)",
+   "type": "date"
+  },
+  {
+   "name": "last_decision_date",
+   "description": "Date of the latest Commission decision on the entry (YYYY-MM-DD)",
+   "type": "date"
+  },
+  {
+   "name": "total_procedures",
+   "description": "Number of procedures recorded for the entry",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "total_decisions",
+   "description": "Number of Commission decisions recorded for the entry",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "ema_url",
+   "description": "Link to the EMA page, where the register gives one",
+   "type": "string",
+   "format": "uri"
+  },
+  {
+   "name": "name_status",
+   "description": "Empty, or 'withheld: holder name may be a person'",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "register_id"
+ ],
+ "x_inference": {
+  "records": 6514,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "eu_number": [
+   "EU product number: 3312 of 5715 values do not match the pattern, e.g. ['EU/3/00/001', 'EU/3/00/002', 'EU/3/00/003', 'EU/3/00/004', 'EU/3/00/005']; no pattern set"
+  ],
+  "atc_codes": [
+   "ATC: 465 of 2817 values do not match the pattern, e.g. ['J02AB02; H02CA03', 'N06AB03; N06AB04; N06AB05; N06AB06; N06AX11; N06AX16; N06AX17; N06AX18; N06BA09; N06AB08', 'Not applicable', 'Pending', 'QA02BC01']; no pattern set"
+  ],
+  "total_procedures": [
+   "integers stored as text in JSON: check it is a quantity, not a code"
+  ],
+  "total_decisions": [
+   "integers stored as text in JSON: check it is a quantity, not a code"
+  ]
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "medicine_name",
+   "description": "Name of the medicine(s) the DHPC concerns, as EMA lists it",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "active_substances",
+   "description": "Active substance(s), separated by ';' as in EMA's file",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "dhpc_type",
+   "description": "Reason for the DHPC (quality defect, medicine shortage, safety signal, referral ...), several separated by '; '",
+   "type": "string"
+  },
+  {
+   "name": "regulatory_outcome",
+   "description": "Regulatory outcome linked to the DHPC (variation, maintenance, suspension, revocation, withdrawal), where given",
+   "type": "string"
+  },
+  {
+   "name": "procedure_number",
+   "description": "EMA procedure number behind the DHPC (e.g. PSUSA/..., EMA/VR/...), where given",
+   "type": "string"
+  },
+  {
+   "name": "referral_name",
+   "description": "Name of the referral or PSUSA substance group, where the DHPC follows one",
+   "type": "string"
+  },
+  {
+   "name": "atc_code",
+   "description": "ATC code(s) (human), several separated by ';'",
+   "type": "string",
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "therapeutic_area",
+   "description": "Therapeutic areas (MeSH)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "related_national_medicines",
+   "description": "Other related medicines authorised nationally (names), where EMA lists them",
+   "type": "string"
+  },
+  {
+   "name": "dissemination_date",
+   "description": "Date the DHPC was sent to healthcare professionals",
+   "type": "date"
+  },
+  {
+   "name": "url",
+   "description": "EMA DHPC page",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "first_published",
+   "description": "First published by EMA",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "last_updated",
+   "description": "Last updated by EMA",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "url"
+ ],
+ "x_inference": {
+  "records": 173,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "atc_code": [
+   "ATC: 10 of 151 values do not match the pattern, e.g. ['A10AB01;A10AC01', 'A10BJ06;A10BJ02', 'D11AH08;L04AA45;L04AA37;L04AA44;L04AA29', 'J01MA23;J01MA12', 'J07BX;J07BX03']; no pattern set"
+  ]
+ }
+}

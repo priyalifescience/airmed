@@ -1,0 +1,118 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "decision_number",
+   "description": "EMA decision number (P/nnnn/yyyy, or EMA/PE/... for newer decisions)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "pip_number",
+   "description": "PIP procedure number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "active_substance",
+   "description": "Active substance(s), separated by ';'",
+   "type": "string"
+  },
+  {
+   "name": "invented_name",
+   "description": "Invented (brand) name, where EMA publishes one",
+   "type": "string"
+  },
+  {
+   "name": "condition_indication",
+   "description": "Condition or indication the decision covers",
+   "type": "string"
+  },
+  {
+   "name": "therapeutic_area",
+   "description": "Therapeutic area",
+   "type": "string"
+  },
+  {
+   "name": "pharmaceutical_forms",
+   "description": "Pharmaceutical form(s), separated by ';'",
+   "type": "string"
+  },
+  {
+   "name": "routes_of_administration",
+   "description": "Route(s) of administration",
+   "type": "string"
+  },
+  {
+   "name": "decision_type_code",
+   "description": "Decision type code: P (PIP agreed), PM (modification), W (full waiver), RP / RPM / RW (refusals)",
+   "type": "string"
+  },
+  {
+   "name": "decision_type",
+   "description": "Decision type as EMA words it",
+   "type": "string"
+  },
+  {
+   "name": "decision_date",
+   "description": "Date of the decision",
+   "type": "date"
+  },
+  {
+   "name": "compliance_outcome",
+   "description": "Outcome of the PIP compliance check, if one has been done",
+   "type": "string"
+  },
+  {
+   "name": "compliance_opinion_date",
+   "description": "Date of the compliance opinion",
+   "type": "date"
+  },
+  {
+   "name": "compliance_procedure_number",
+   "description": "Compliance check procedure number",
+   "type": "string"
+  },
+  {
+   "name": "organisation",
+   "description": "Company or institution named for public enquiries (usually the applicant, sometimes a regulatory consultancy); blank when it is not clearly an organisation",
+   "type": "string"
+  },
+  {
+   "name": "url",
+   "description": "EMA page for the decision",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "first_published",
+   "description": "First published by EMA",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "last_updated",
+   "description": "Last updated by EMA",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "url"
+ ],
+ "x_inference": {
+  "records": 3436,
+  "inferred_on": "2026-12-06"
+ }
+}

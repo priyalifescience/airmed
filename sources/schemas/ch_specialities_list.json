@@ -1,0 +1,170 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "trademark",
+   "description": "Trademark as listed",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "dosage_form_strength",
+   "description": "Dosage form and strength as published, in German abbreviations",
+   "type": "string"
+  },
+  {
+   "name": "substances",
+   "description": "Active substances as listed (Latin names), separated by semicolons",
+   "type": "string"
+  },
+  {
+   "name": "atc",
+   "description": "ATC code as listed",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$"
+   },
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "marketing_authorisation_holder",
+   "description": "Marketing authorisation holder (a company)",
+   "type": "string"
+  },
+  {
+   "name": "product_type",
+   "description": "Type code as published by the FOPH, for example O, G, BioS, R or K; blank when not given",
+   "type": "string"
+  },
+  {
+   "name": "it_code",
+   "description": "Therapeutic code of the Swiss Index Therapeuticus",
+   "type": "string"
+  },
+  {
+   "name": "it_group",
+   "description": "Name of that therapeutic group, in German",
+   "type": "string"
+  },
+  {
+   "name": "cost_share_pct",
+   "description": "Patient cost share in percent, as published",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "pack_size",
+   "description": "Pack size as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "gtin",
+   "description": "GTIN of the pack",
+   "type": "integer"
+  },
+  {
+   "name": "ex_factory_price_chf",
+   "description": "Ex-factory price in Swiss francs",
+   "type": "number"
+  },
+  {
+   "name": "retail_price_chf",
+   "description": "Public (retail) price in Swiss francs",
+   "type": "number"
+  },
+  {
+   "name": "supply_category",
+   "description": "Legal status of supply code as published (A, B, D and so on)",
+   "type": "string"
+  },
+  {
+   "name": "list_type",
+   "description": "SL (Specialities List) or GGSL (list of congenital disorder medicines)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "limitation",
+   "description": "yes when the pack is reimbursed only under a limitation; the limitation text is on the FOPH site",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "first_listed",
+   "description": "Date first listed",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "valid_from",
+   "description": "Listing valid from",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "valid_to",
+   "description": "Listing valid to; blank when open-ended",
+   "type": "date"
+  },
+  {
+   "name": "last_price_change",
+   "description": "Date of the last price change",
+   "type": "date"
+  },
+  {
+   "name": "last_price_change_type",
+   "description": "Type code of the last price change, as published, in German abbreviations",
+   "type": "string"
+  },
+  {
+   "name": "marketing_authorisation_numbers",
+   "description": "Swissmedic authorisation numbers, separated by semicolons",
+   "type": "string"
+  },
+  {
+   "name": "foph_dossier_number",
+   "description": "FOPH dossier number",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 10333,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "cost_share_pct": [
+   "integers stored as text in JSON: check it is a quantity, not a code"
+  ],
+  "gtin": [
+   "integers stored as text in JSON: check it is a quantity, not a code"
+  ],
+  "ex_factory_price_chf": [
+   "numbers stored as text in JSON: check it is a quantity, not a code"
+  ],
+  "retail_price_chf": [
+   "numbers stored as text in JSON: check it is a quantity, not a code"
+  ],
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

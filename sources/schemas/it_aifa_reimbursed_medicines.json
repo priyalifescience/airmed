@@ -1,0 +1,125 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "reimbursement_class",
+   "description": "SSN reimbursement class: A (medicines dispensed by community pharmacies at the SSN's expense) or H (hospital use, dispensed by hospitals)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "aic_code",
+   "description": "AIC code of the pack (9 digits, Italian marketing authorisation number; the first 6 digits identify the medicine)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "active_substance",
+   "description": "Active substance(s) as published in Italian (\"Principio attivo\")",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "equivalence_group_code",
+   "description": "AIFA code of the group of equivalent packs (same substance, strength, form and pack size)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "equivalence_group_description",
+   "description": "Description of the equivalence group as published (substance, strength, number of units, route)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_and_pack",
+   "description": "Brand name and pack as published (\"Denominazione e Confezione\")",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "marketing_authorisation_holder",
+   "description": "Marketing authorisation holder (\"Titolare AIC\"), a company, as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "atc_code",
+   "description": "WHO ATC code of the pack from AIFA's medicines register, matched on the AIC code; empty when the pack is not in the register (mostly medical gases)",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$"
+   },
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "retail_price_eur",
+   "description": "Public (retail) price in euro (\"Prezzo al pubblico\"); per cubic metre for medical oxygen (see price_unit); empty when not published",
+   "type": "number"
+  },
+  {
+   "name": "ex_factory_price_eur",
+   "description": "Class H only: ex-factory price in euro; empty for Class A or when not published",
+   "type": "number"
+  },
+  {
+   "name": "max_hospital_price_eur",
+   "description": "Class H only: maximum transfer price to public health facilities in euro (\"Prezzo massimo di cessione\"); empty when not published (\"-\")",
+   "type": "number"
+  },
+  {
+   "name": "price_unit",
+   "description": "\"per pack\", or \"per m³\" for medical oxygen priced per cubic metre; empty when no price is published",
+   "type": "string"
+  },
+  {
+   "name": "in_transparency_list",
+   "description": "Class A only: yes when the pack is on AIFA's transparency list of equivalent (generic) medicines with a reference price, as marked in the file (the column header names the transparency list date); empty for Class H",
+   "type": "string"
+  },
+  {
+   "name": "regional_list_only",
+   "description": "Class A only: region(s) where the pack is listed only regionally, as published in Italian (list); empty when listed nationally",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "oxygen_cubic_metres",
+   "description": "Medical oxygen packs: cubic metres of gas delivered, as published; empty for other medicines",
+   "type": "number"
+  },
+  {
+   "name": "list_date",
+   "description": "Date of the list, from the file name (YYYY-MM-DD)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "aic_code"
+ ],
+ "x_inference": {
+  "records": 13264,
+  "inferred_on": "2026-12-06"
+ }
+}

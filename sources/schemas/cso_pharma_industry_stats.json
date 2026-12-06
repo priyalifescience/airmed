@@ -1,0 +1,100 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "table",
+   "description": "CSO PxStat table code: MIM05 monthly / MIA05 annual industrial production and turnover indices; EHQ15 (NACE Rev. 2, from 2008) and EHQ58 (NACE Rev. 2.1, from 2018) quarterly earnings and hours; AIA30 Census of Industrial Production (annual); PMMA* = 'Pharmaceutical and Medical Manufacturing in Ireland' frontier series",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "table_title",
+   "description": "Table title as published by CSO",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "statistic_code",
+   "description": "CSO statistic code",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "statistic",
+   "description": "Statistic as labelled by CSO",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "period",
+   "description": "Reference period: YYYY, YYYY-MM or YYYY-Qn",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "breakdown",
+   "description": "Name of the table's breakdown dimension (e.g. NACE sector, sex, county, ownership)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "category_code",
+   "description": "CSO code of the breakdown category ('-' = all categories)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "category",
+   "description": "Breakdown category as labelled by CSO. NACE 21 / C21 = manufacture of basic pharmaceutical products and pharmaceutical preparations; W0780 'Modern sector' = NACE 18.2, 20, 21, 26, 27 and 32.5 (CSO publishes no NACE 21 index in MIM05/MIA05). The PMMA series covers a wider sector than NACE 21 (CSO includes NACE 20.14, 21.10, 21.20, 26.60, 32.50, 46.46 and 47.74)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit",
+   "description": "Unit as stated by CSO (e.g. Base Year 2021=100, Euro, Euro Thousand, Euro billion, Number, %). CSO labels the weekly paid hours statistic in EHQ15/EHQ58 with unit 'Euro'; those values are hours",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "value",
+   "description": "Value as published; empty = not published (or confidential, see status)",
+   "type": "number"
+  },
+  {
+   "name": "status",
+   "description": "'confidential' where CSO marks the cell as confidential (-99999999 in AIA30); empty otherwise",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "table",
+  "statistic_code",
+  "period",
+  "category_code"
+ ],
+ "x_inference": {
+  "records": 1985,
+  "inferred_on": "2026-12-06"
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "reporting_year",
+   "description": "E-PRTR reporting year the record belongs to (2007 onward; the latest EEA version, 16.0 of Feb 2026, runs to 2024)",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "record_type",
+   "description": "pollutant_release (release to air, water or land), pollutant_transfer (off-site transfer of a pollutant in waste water) or waste_transfer (off-site transfer of hazardous or non-hazardous waste). One row per record as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "facility_id",
+   "description": "E-PRTR facility local identifier as reported by Ireland (e.g. P0004.FACILITY). Scope: facilities with country code IE whose E-PRTR Annex I main activity, in any reporting year, is in section 4 (chemical industry: 4(a) organic, 4(b) inorganic, 4(c) fertilisers, 4(d) plant health products and biocides, 4(e) basic pharmaceutical products, 4(f) explosives)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "epa_licence_profile",
+   "description": "EPA licence profile number derived from facility_id (P0004.FACILITY -> P0004); joins to epa_pharma_licences.licence_profile. Empty when the identifier is not of that form",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "facility_name",
+   "description": "Facility name as published in the facility record of the same reporting year (or the most recent record when the EEA holds none for that year); names change over time (P0004: Smithkline Beecham (Cork) Limited, later Thermo Fisher Scientific Cork Limited)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "parent_company",
+   "description": "Parent company name as published in the same facility record",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "town",
+   "description": "Town or city of the facility as published (the street address is not kept)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "nuts3",
+   "description": "NUTS 3 region code of the facility (e.g. IE053 = South-West)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "eprtr_activity",
+   "description": "E-PRTR Annex I main activity code as published in the facility record (e.g. 4(e), 4(a)(viii)); can fall outside section 4 in a year when the main activity was reported differently",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "eprtr_activity_description",
+   "description": "Wording of the E-PRTR Annex I section 4 activity letter (4(a) to 4(f)) from Regulation (EC) No 166/2006; empty for activities outside section 4",
+   "type": "string"
+  },
+  {
+   "name": "facility_status",
+   "description": "Facility status as published in the facility record (e.g. functional, decommissioned)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "number_of_employees",
+   "description": "Number of employees the facility reported for that reporting year (facility report); empty when not reported. 0 can mean not reported",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "medium",
+   "description": "Receiving medium of a pollutant release: AIR, WATER or LAND; WASTEWATER for pollutant transfers; empty for waste transfers",
+   "type": "string"
+  },
+  {
+   "name": "pollutant",
+   "description": "E-PRTR pollutant code as published by the EEA (e.g. DCM = dichloromethane, TOC = total organic carbon, CO2, NOX); empty for waste transfers",
+   "type": "string"
+  },
+  {
+   "name": "waste_classification",
+   "description": "HW (hazardous waste) or NONHW (non-hazardous waste) for waste transfers; empty otherwise",
+   "type": "string"
+  },
+  {
+   "name": "waste_treatment",
+   "description": "R (recovery) or D (disposal) for waste transfers; empty otherwise",
+   "type": "string"
+  },
+  {
+   "name": "transboundary",
+   "description": "yes when the waste transfer left Ireland (transboundary indicator), no when it did not; empty for other record types",
+   "type": "string"
+  },
+  {
+   "name": "receiver_country",
+   "description": "Country code of the waste receiver as published (transboundary transfers); empty when not published",
+   "type": "string"
+  },
+  {
+   "name": "receiving_site_country",
+   "description": "Country code of the receiving site as published (transboundary transfers); empty when not published",
+   "type": "string"
+  },
+  {
+   "name": "quantity",
+   "description": "Reported total quantity: kilograms per year for pollutant releases and transfers, tonnes per year for waste transfers (see unit). E-PRTR only requires reporting above the Annex II thresholds; a missing pollutant means below threshold or not reported, never zero",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit",
+   "description": "Unit of quantity: kg (pollutant releases and transfers) or t (waste transfers)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "accidental_quantity_kg",
+   "description": "Part of a pollutant release that was accidental, in kilograms (pollutant releases only); empty otherwise",
+   "type": "number"
+  },
+  {
+   "name": "method_code",
+   "description": "How the quantity was determined: M (measured), C (calculated) or E (estimated)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "confidentiality_reason",
+   "description": "Reason given when part of the record is withheld as confidential; empty for almost all records",
+   "type": "string"
+  },
+  {
+   "name": "eea_record_id",
+   "description": "EEA DiscoData id of the release or transfer record (distinguishes waste transfers that look alike once receiver names and addresses are dropped)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "eea_record_id"
+ ],
+ "x_inference": {
+  "records": 19871,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "number_of_employees": [
+   "JSON integers but the name says code/identifier: string"
+  ],
+  "eea_record_id": [
+   "JSON integers but the name says code/identifier: string"
+  ]
+ }
+}

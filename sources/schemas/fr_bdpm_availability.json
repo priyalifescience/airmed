@@ -1,0 +1,102 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "cis_code",
+   "description": "Code CIS of the medicine; joins fr_bdpm_medicines",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "cip13_code",
+   "description": "Code CIP13 of the presentation concerned; empty when all marketed presentations of the medicine are concerned (BDPM rule)",
+   "type": "string"
+  },
+  {
+   "name": "medicine_name",
+   "description": "Dénomination du médicament, copied from CIS_bdpm.txt",
+   "type": "string"
+  },
+  {
+   "name": "atc_code",
+   "description": "ATC code from the ANSM MITM list when the medicine is MITM; empty otherwise",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$"
+   },
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "status_code",
+   "description": "Code statut: 1 Rupture de stock, 2 Tension d'approvisionnement, 3 Arrêt de commercialisation, 4 Remise à disposition",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "status",
+   "description": "Libellé du statut as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "start_date",
+   "description": "Date de début of the status (YYYY-MM-DD). BDPM note: for notices before 06/10/2023 this is the update date, not the start",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "ansm_updated_date",
+   "description": "Date de mise à jour of the notice on the ANSM website (YYYY-MM-DD)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "return_date",
+   "description": "Date de remise à disposition (return to supply), YYYY-MM-DD; empty when none",
+   "type": "date"
+  },
+  {
+   "name": "ansm_url",
+   "description": "Link to the notice on ansm.sante.fr as published",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "source_updated",
+   "description": "Update date (YYYY-MM-DD) of the BDPM file this row comes from, as shown on the download page (\"Date de mise à jour\"); kept because the BDPM licence requires the update date to be cited",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 725,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "status_code": [
+   "JSON integers but the name says code/identifier: string"
+  ],
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

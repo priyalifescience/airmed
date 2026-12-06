@@ -1,0 +1,118 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "licence_number",
+   "description": "HPRA product licence number (PA, EU or other)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_name",
+   "description": "Product name",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "holder",
+   "description": "Licence holder",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "authorised_date",
+   "description": "Date first authorised",
+   "type": "date"
+  },
+  {
+   "name": "product_type",
+   "description": "HPRA product type code",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "market_status",
+   "description": "Marketed or not marketed",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "registration_status",
+   "description": "HPRA registration status code",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "dosage_form",
+   "description": "Pharmaceutical form",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "atc_codes",
+   "description": "ATC classification codes",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "active_substances",
+   "description": "Active substances",
+   "type": "string"
+  },
+  {
+   "name": "routes",
+   "description": "Routes of administration",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "dispensing_status",
+   "description": "Legal dispensing status",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "supply_status",
+   "description": "Legal supply status",
+   "type": "string"
+  },
+  {
+   "name": "legal_basis",
+   "description": "Legal basis of the authorisation",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 10301,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "active_substances": [
+   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
+  ],
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

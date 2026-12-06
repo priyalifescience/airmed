@@ -1,0 +1,112 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "sukl_code",
+   "description": "SUKL code of the product variant",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "name",
+   "description": "Product name",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "pack_detail",
+   "description": "Strength, form and pack as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "registration_status_code",
+   "description": "SUKL registration status code",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "atc",
+   "description": "ATC code",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$",
+    "required": true
+   },
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "notice_type",
+   "description": "start, interruption, end or resumption of supply",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "effective_from",
+   "description": "Date the notice takes effect",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "notified_on",
+   "description": "Date of the notice",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "latest",
+   "description": "yes when this is the most recent valid notice for the product",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "replacement_sukl_code",
+   "description": "SUKL code of a suggested replacement, when given",
+   "type": "string"
+  },
+  {
+   "name": "replacement_note",
+   "description": "Note on replacement, in Czech as published",
+   "type": "string"
+  },
+  {
+   "name": "reason",
+   "description": "Reason given for the interruption or end, in Czech as published",
+   "type": "string"
+  },
+  {
+   "name": "expected_resumption",
+   "description": "Expected date of resumption, when given",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 84269,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

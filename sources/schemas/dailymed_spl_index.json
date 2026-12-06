@@ -1,0 +1,89 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "setid",
+   "description": "SPL set id: stable identifier of the label across versions",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "spl_version",
+   "description": "Version number of the current label in DailyMed",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "title",
+   "description": "Label title as DailyMed lists it (product names, dosage form and the labeler in square brackets); HTML entities decoded. Where the labeler is an individual, the bracketed name reads [labeler withheld]",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "labeler",
+   "description": "Company responsible for the label, taken from the square brackets at the end of the title; empty if the title has none or the labeler is an individual trading under their own name",
+   "type": "string"
+  },
+  {
+   "name": "published_date",
+   "description": "Date DailyMed published this version (YYYY-MM-DD)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "document_type",
+   "description": "SPL document type; always HUMAN PRESCRIPTION DRUG LABEL (LOINC 34391-3) in this dataset",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "rxcuis",
+   "description": "RxNorm concept ids (RXCUI) the label maps to, from NLM's DailyMed RxNorm mapping file; empty if unmapped",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "integer"
+  },
+  {
+   "name": "rxnorm_names",
+   "description": "RxNorm clinical or branded drug (or pack) names, in the same order as rxcuis",
+   "type": "string"
+  },
+  {
+   "name": "url",
+   "description": "Label page on DailyMed",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "setid"
+ ],
+ "x_inference": {
+  "records": 52545,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "spl_version": [
+   "integers stored as text in JSON: check it is a quantity, not a code"
+  ],
+  "rxnorm_names": [
+   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
+  ]
+ }
+}

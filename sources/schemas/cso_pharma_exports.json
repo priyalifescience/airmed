@@ -1,0 +1,51 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "month",
+   "description": "Month (YYYY-MM)",
+   "type": "yearmonth",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country_code",
+   "description": "CSO country or territory code",
+   "type": "string",
+   "x_vocabulary": "ISO 3166-1 alpha-2",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country",
+   "description": "Destination country or territory",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "exports_eur_thousand",
+   "description": "Value of exports of SITC 54 medicinal and pharmaceutical products, euro thousand; empty = not published",
+   "type": "number"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "country_code",
+  "month"
+ ],
+ "x_inference": {
+  "records": 6909,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "country_code": [
+   "ISO 3166-1 alpha-2: 282 of 6909 values do not match the pattern, e.g. ['ZZEU99', 'ZZWORX27']; no pattern set"
+  ]
+ }
+}

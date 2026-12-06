@@ -1,0 +1,148 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "product_id",
+   "description": "openFDA product id (product NDC + SPL document id); unique per row",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_ndc",
+   "description": "9/10-digit product NDC, labeler-product as FDA writes it (e.g. 0002-0013); keep as text. A product NDC can appear on more than one row when it is listed in more than one SPL",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_type",
+   "description": "FDA product type: HUMAN PRESCRIPTION DRUG, BULK INGREDIENT, DRUG FOR FURTHER PROCESSING, VACCINE, PLASMA DERIVATIVE, CELLULAR THERAPY, ... (OTC and allergenic products are not included)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "brand_name",
+   "description": "Brand (proprietary) name; blanked when the labeler is withheld and the brand repeats its name",
+   "type": "string"
+  },
+  {
+   "name": "generic_name",
+   "description": "Generic (non-proprietary) name (same blanking rule as brand_name)",
+   "type": "string"
+  },
+  {
+   "name": "labeler_name",
+   "description": "Company that lists the product with FDA (labeler), as FDA writes it. Blanked when the name does not read as an organisation (it may be a person: some physicians and sole traders list products under their own name); a few small companies are blanked as a result",
+   "type": "string"
+  },
+  {
+   "name": "labeler_withheld",
+   "description": "yes = the labeler name was blanked by the privacy rule; no = the name is shown",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "dosage_form",
+   "description": "Dosage form (TABLET, INJECTION, SOLUTION, POWDER ...)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "route",
+   "description": "Route(s) of administration",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "marketing_category",
+   "description": "Marketing category (NDA, ANDA, BLA, NDA AUTHORIZED GENERIC, BULK INGREDIENT, UNAPPROVED DRUG OTHER ...)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "application_number",
+   "description": "FDA application number (NDA/ANDA/BLA + digits) where there is one; joins to fda_approvals.application_number",
+   "type": "string"
+  },
+  {
+   "name": "active_ingredients",
+   "description": "Active ingredients with strength, each as \"NAME strength\"",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "pharm_class",
+   "description": "FDA established pharmacologic classes ([EPC], [MoA], [PE], [CS])",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "dea_schedule",
+   "description": "US DEA controlled-substance schedule (CII ... CV); empty if not controlled",
+   "type": "string"
+  },
+  {
+   "name": "finished",
+   "description": "yes = finished drug product; no = unfinished (bulk ingredient, drug for further processing)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "package_count",
+   "description": "Number of packages (package NDCs) FDA lists for the product",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "marketing_start_date",
+   "description": "Marketing start date",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "marketing_end_date",
+   "description": "Marketing end date; empty while marketed",
+   "type": "date"
+  },
+  {
+   "name": "listing_expiration_date",
+   "description": "Date the FDA listing certification expires (listings are re-certified yearly)",
+   "type": "date"
+  },
+  {
+   "name": "spl_set_id",
+   "description": "DailyMed SPL set id(s) from openFDA, '; '-separated; joins to dailymed_spl_index.setid (empty for most unfinished products)",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "product_id"
+ ],
+ "x_inference": {
+  "records": 79283,
+  "inferred_on": "2026-12-06"
+ }
+}

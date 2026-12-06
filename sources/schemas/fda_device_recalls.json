@@ -1,0 +1,114 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "recall_number",
+   "description": "FDA recall number for the product (Z-NNNN-YYYY)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "event_id",
+   "description": "FDA recall event id; one event can cover several products",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "classification",
+   "description": "FDA recall class: Class I (most serious), II or III",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "status",
+   "description": "Recall status (Ongoing, Completed, Terminated)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "recalling_firm",
+   "description": "Company that recalled the product",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "firm_country",
+   "description": "Country of the recalling firm",
+   "type": "string"
+  },
+  {
+   "name": "product_code",
+   "description": "FDA three-letter device product code (from the device recall endpoint, joined on recall number; empty if not matched)",
+   "type": "string"
+  },
+  {
+   "name": "product_description",
+   "description": "Product description, shortened to 300 characters",
+   "type": "string"
+  },
+  {
+   "name": "reason_for_recall",
+   "description": "Reason for the recall, shortened to 1,000 characters",
+   "type": "string"
+  },
+  {
+   "name": "root_cause",
+   "description": "FDA-assigned root cause category (from the device recall endpoint; empty if not matched)",
+   "type": "string"
+  },
+  {
+   "name": "voluntary_mandated",
+   "description": "Whether the recall was voluntary (firm initiated) or FDA mandated",
+   "type": "string"
+  },
+  {
+   "name": "recall_initiation_date",
+   "description": "Date the recall was initiated (window: 2018-01-01 onwards)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "classification_date",
+   "description": "Date FDA classified the recall",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "report_date",
+   "description": "Date the recall appeared in the FDA Enforcement Report",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "termination_date",
+   "description": "Date FDA terminated the recall; empty while open",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "recall_number"
+ ],
+ "x_inference": {
+  "records": 24284,
+  "inferred_on": "2026-12-06"
+ }
+}

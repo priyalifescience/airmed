@@ -1,0 +1,163 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "ema_product_number",
+   "description": "EMA product number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "medicine_name",
+   "description": "Name of the medicine",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "inn",
+   "description": "International non-proprietary name or common name",
+   "type": "string"
+  },
+  {
+   "name": "active_substance",
+   "description": "Active substance",
+   "type": "string"
+  },
+  {
+   "name": "status",
+   "description": "Authorisation status",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "holder",
+   "description": "Marketing authorisation holder / applicant",
+   "type": "string"
+  },
+  {
+   "name": "atc_code",
+   "description": "ATC code",
+   "type": "string",
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "therapeutic_area",
+   "description": "Therapeutic areas (MeSH)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "authorisation_date",
+   "description": "Marketing authorisation date",
+   "type": "date"
+  },
+  {
+   "name": "orphan",
+   "description": "Orphan medicine (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "biosimilar",
+   "description": "Biosimilar (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "generic",
+   "description": "Generic (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "conditional_approval",
+   "description": "Conditional marketing authorisation (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "exceptional_circumstances",
+   "description": "Authorised under exceptional circumstances (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "accelerated_assessment",
+   "description": "Accelerated assessment (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "prime",
+   "description": "PRIME priority medicine (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "advanced_therapy",
+   "description": "Advanced therapy medicinal product (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "additional_monitoring",
+   "description": "Under additional monitoring (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "url",
+   "description": "EMA medicine page",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "last_updated",
+   "description": "Last updated by EMA",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "ema_product_number"
+ ],
+ "x_inference": {
+  "records": 2365,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "atc_code": [
+   "ATC: 12 of 2232 values do not match the pattern, e.g. ['A10AB01;A10AC01', 'A10AB04;A10AD04', 'LX1XX02', 'N04;N04BX04', 'Not yet assigned']; no pattern set"
+  ]
+ }
+}

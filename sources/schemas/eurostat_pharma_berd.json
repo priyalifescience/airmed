@@ -1,0 +1,99 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "dataset",
+   "description": "rd_e_berdindr2 = BERD by NACE Rev. 2 activity",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country_code",
+   "description": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
+   "type": "string",
+   "x_vocabulary": "ISO 3166-1 alpha-2",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country",
+   "description": "Country or aggregate as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year",
+   "description": "Reference year",
+   "type": "year",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "nace_code",
+   "description": "C21 = pharmaceutical manufacturing, C = manufacturing, TOTAL = all activities",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "nace",
+   "description": "Activity as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit_code",
+   "description": "MIO_EUR, EUR_HAB, MIO_NAC, MIO_PPS, MIO_PPS_KP05, PPS_HAB_KP05, PC_GDP",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit",
+   "description": "Unit as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "value",
+   "description": "Value as published; empty when Eurostat publishes no value (see flags)",
+   "type": "number"
+  },
+  {
+   "name": "flags",
+   "description": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "dataset",
+  "country_code",
+  "year",
+  "nace_code",
+  "unit_code"
+ ],
+ "x_inference": {
+  "records": 11211,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "country_code": [
+   "ISO 3166-1 alpha-2: 648 of 11211 values do not match the pattern, e.g. ['EA20', 'EA21', 'EU27_2020']; no pattern set"
+  ]
+ }
+}

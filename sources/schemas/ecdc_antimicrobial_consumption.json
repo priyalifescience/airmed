@@ -1,0 +1,110 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "table",
+   "description": "ECDC table number in the downloadable tables (D1-D24)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "table_title",
+   "description": "ECDC table title as published (states the sector, ATC group, years and unit)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "sector",
+   "description": "Community (primary care), Hospital, or Community and hospital (total care)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "atc_code",
+   "description": "WHO ATC code or group (e.g. J01A, J01DH, J02AA01); two codes joined by + where ECDC reports them together; empty for the AWaRe 'Reserve' share (D24)",
+   "type": "string",
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "atc_group",
+   "description": "Name of the antimicrobial group as worded by ECDC",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country",
+   "description": "Country, or EU/EEA population-weighted mean ('EU/EEA' = countries with consistent reporting for all years of the table, 'Reported EU/EEA' = all reported data); footnote markers removed",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country_label",
+   "description": "Country label exactly as in the ECDC table, including footnote markers: (a) Finland includes remote primary healthcare centres and nursing homes; (b) Portugal covers public hospitals in mainland and Madeira; * and ** mark the different EU/EEA means",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year",
+   "description": "Year of consumption",
+   "type": "year",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "value",
+   "description": "Consumption as published; empty = not reported by the country for that sector and year",
+   "type": "number"
+  },
+  {
+   "name": "unit",
+   "description": "DDD per 1 000 inhabitants per day (WHO defined daily doses), or for D24 the share of 'Reserve' antibiotics in all hospital antibiotic consumption as a fraction (0.05 = 5%)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "ecdc_trend",
+   "description": "ECDC's own trend test over the table's period: increase, decrease, no significant trend, or not assessed (missing data or data-source change); empty in D17",
+   "type": "string"
+  },
+  {
+   "name": "ecdc_cagr",
+   "description": "ECDC's compound annual growth rate over the table's period, as a fraction (-0.026 = -2.6% a year); empty where ECDC did not calculate it",
+   "type": "number"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "table",
+  "sector",
+  "atc_group",
+  "country",
+  "year",
+  "unit"
+ ],
+ "x_inference": {
+  "records": 6192,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "atc_code": [
+   "ATC: 26 of 5892 values do not match the pattern, e.g. ['A07AA09+A07AA12']; no pattern set"
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "year",
+   "description": "Calendar year of dispensing (from the file name NB_<year>_...)",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "level",
+   "description": "ATC5 (row from NB_<year>_atc5.CSV, code = ATC code) or CIP13 (row from NB_<year>_cip13.CSV, code = presentation)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "code",
+   "description": "ATC5 code (e.g. A10BJ06; a few rows carry a shorter ATC code where the CNAM classes only to that level) or CIP13 code (joins fr_bdpm_medicines.cip13_code); 9999999999999 = INCONNU (unknown) as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "label",
+   "description": "l_atc5 / l_cip13: the CNAM label as published (French, upper case)",
+   "type": "string"
+  },
+  {
+   "name": "consumers",
+   "description": "nbc: number of people who received at least one box in the year (not additive across codes or levels)",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "reimbursed_eur",
+   "description": "REM: amount reimbursed by the compulsory health insurance, euro (excludes per-pack dispensing fees since 2015)",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "reimbursement_base_eur",
+   "description": "BSE: reimbursement base (base de remboursement), euro (excludes per-pack dispensing fees since 2015)",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "boxes",
+   "description": "BOITES: number of boxes dispensed. The ATC5 and CIP13 totals of each year are checked to agree within 0.5%",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 68898,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

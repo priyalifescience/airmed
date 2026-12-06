@@ -1,0 +1,91 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "freq",
+   "description": "A = annual (all partners); M = monthly (partners WORLD, EXT_EU27_2020 and INT_EU27_2020 only)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "period",
+   "description": "Year (YYYY) or month (YYYY-MM)",
+   "type": "string",
+   "constraints": {
+    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+    "required": true
+   }
+  },
+  {
+   "name": "reporter_code",
+   "description": "Reporting (declaring) country, Eurostat Comext code (GR = Greece); EU27_2020 = the EU as a whole",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "reporter",
+   "description": "Reporting country as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "partner_code",
+   "description": "Partner country or grouping, Eurostat Comext code (WORLD, EXT_EU27_2020 = extra-EU, INT_EU27_2020 = intra-EU, country codes and other groupings)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "partner",
+   "description": "Partner country or grouping as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "flow",
+   "description": "import or export, as declared by the reporter",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "value_eur",
+   "description": "Trade value of SITC 54 medicinal and pharmaceutical products in euro (not thousands); cells Eurostat does not publish are left out",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "freq",
+  "period",
+  "reporter_code",
+  "reporter",
+  "partner_code",
+  "partner",
+  "flow"
+ ],
+ "x_inference": {
+  "records": 207443,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "period": [
+   "partial dates (YYYY / YYYY-MM / YYYY-MM-DD) in one column: string + pattern"
+  ]
+ }
+}

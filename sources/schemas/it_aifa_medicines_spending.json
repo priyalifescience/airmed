@@ -1,0 +1,82 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "year",
+   "description": "Calendar year",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "reimbursement_class",
+   "description": "Reimbursement class as published: A, H, C, C-bis (also written C-BIS), Cnn (not yet negotiated) and a few other codes",
+   "type": "string"
+  },
+  {
+   "name": "atc_code",
+   "description": "WHO ATC code at the published level (5 characters = 4th level, e.g. A10BJ; a few rows carry a 4-character code)",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$",
+    "required": true
+   },
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "atc_description",
+   "description": "AIFA's Italian description of the ATC code (as in that year's file)",
+   "type": "string"
+  },
+  {
+   "name": "direct_purchase_packs",
+   "description": "Packs in the medicines traceability flow (direct purchases by public health facilities, \"numero_confezioni_traccia\"), national total for the year; empty when no value was published",
+   "type": "integer"
+  },
+  {
+   "name": "direct_purchase_spend_eur",
+   "description": "Spend in euro in the traceability flow (\"spesa_flusso_tracciabilita\"), national total for the year; empty when no value was published",
+   "type": "number"
+  },
+  {
+   "name": "community_packs",
+   "description": "Packs dispensed by community pharmacies under the SSN agreement (\"numero_confezioni_convenzionata\"), national total; empty when no value was published",
+   "type": "integer"
+  },
+  {
+   "name": "community_spend_eur",
+   "description": "SSN-agreement community pharmacy spend in euro (\"spesa_convenzionata\"), national total; empty when no value was published",
+   "type": "number"
+  },
+  {
+   "name": "months_reported",
+   "description": "Number of months of the year with at least one source row for this class and ATC code",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "regions_reported",
+   "description": "Number of regions / autonomous provinces (of 21) with at least one source row for this class and ATC code in the year",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 10751,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

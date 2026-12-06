@@ -1,0 +1,102 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "fei_number",
+   "description": "FDA Establishment Identifier (FEI) as published; links to FDA inspections, Form 483s and warning letters. Empty where FDA prints none",
+   "type": "string"
+  },
+  {
+   "name": "duns_number",
+   "description": "Dun & Bradstreet DUNS number of the establishment as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "firm_name",
+   "description": "Establishment (site) firm name as published; empty when withheld (see name_status)",
+   "type": "string"
+  },
+  {
+   "name": "site_location",
+   "description": "Establishment street location as published by FDA, ending with the country and its ISO 3166 alpha-3 code; empty when the firm name is withheld",
+   "type": "string"
+  },
+  {
+   "name": "country_code",
+   "description": "ISO 3166-1 alpha-3 code from the end of the FDA address (e.g. IRL); US territories carry USA",
+   "type": "string",
+   "x_vocabulary": "ISO 3166-1 alpha-2",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country",
+   "description": "Country as FDA writes it (e.g. 'Ireland', 'Korea, South', 'Puerto Rico')",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "registration_expiry",
+   "description": "Date the current registration expires (YYYY-MM-DD); registrations are renewed every year",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "operations",
+   "description": "Business operations the establishment is registered for, '; '-separated as published (e.g. ANALYSIS; API MANUFACTURE; LABEL; MANUFACTURE; PACK; STERILIZE)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "registrant_name",
+   "description": "Firm that holds the registration (often the parent or US owner); empty when withheld",
+   "type": "string"
+  },
+  {
+   "name": "registrant_duns",
+   "description": "DUNS number of the registrant",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "excluded",
+   "description": "FDA EXCLUSION_FLAG as published (Y/N)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "name_status",
+   "description": "Empty, or which name was withheld because it may be a person",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "duns_number"
+ ],
+ "x_inference": {
+  "records": 10485,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "country_code": [
+   "ISO 3166-1 alpha-2: 10485 of 10485 values do not match the pattern, e.g. ['ABW', 'ARE', 'ARG', 'ARM', 'AUS']; no pattern set"
+  ]
+ }
+}

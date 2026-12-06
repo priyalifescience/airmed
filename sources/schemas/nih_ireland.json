@@ -1,0 +1,95 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "project_number",
+   "description": "NIH project number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "fiscal_year",
+   "description": "US federal fiscal year",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "organisation",
+   "description": "Organisation in Ireland",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "city",
+   "description": "City",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "award_usd",
+   "description": "Award amount for the fiscal year, US dollars",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "institute",
+   "description": "Administering NIH institute or centre",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "activity_code",
+   "description": "NIH activity code",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "project_title",
+   "description": "Project title",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "project_start",
+   "description": "Project start date",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "project_end",
+   "description": "Project end date",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "project_number"
+ ],
+ "x_inference": {
+  "records": 21,
+  "inferred_on": "2026-12-06"
+ }
+}

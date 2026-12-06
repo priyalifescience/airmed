@@ -1,0 +1,73 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "company",
+   "description": "Company operating the authorised site, as published (\"AZIENDA\" / \"Denominazione\")",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "town",
+   "description": "Town of the site, taken from the published address (postcode removed); empty when the address cannot be split safely",
+   "type": "string"
+  },
+  {
+   "name": "province",
+   "description": "Italian province code (sigla) of the site, e.g. MI, RM, LT; \"RSM\" for San Marino; empty when not published",
+   "type": "string"
+  },
+  {
+   "name": "region",
+   "description": "Italian region of the province (added by Airmid Éireann from the province code); \"San Marino\" for RSM",
+   "type": "string"
+  },
+  {
+   "name": "site_type",
+   "description": "Which AIFA list the site is on: \"medicinali\" (medicines), \"gas medicinali\" (medical gases) or \"sostanze attive\" (active substances: manufacture or import)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "list_date",
+   "description": "Date of the AIFA list (YYYY-MM-DD), from the file name",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "sites",
+   "description": "Number of AIFA-listed sites behind this row: more than 1 when one company has several sites in the same town on the same list (the street, which tells them apart, is not kept). Added in 1.8.1.",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "company",
+  "town",
+  "province",
+  "region",
+  "site_type",
+  "list_date"
+ ],
+ "x_inference": {
+  "records": 686,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "_primary_key": [
+   "airmid_row_id; rows are unique on ['company', 'town', 'province', 'region', 'site_type', 'list_date'] (some empty where not applicable)"
+  ]
+ }
+}

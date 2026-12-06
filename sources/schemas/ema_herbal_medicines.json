@@ -1,0 +1,104 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "latin_name",
+   "description": "Latin name of the herbal substance (pharmacopoeial style, e.g. Fragariae folium); several joined by ';' for combinations",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "english_name",
+   "description": "English common name",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "botanical_name",
+   "description": "Botanical name(s) of the plant(s) with author, separated by '; '",
+   "type": "string"
+  },
+  {
+   "name": "combination",
+   "description": "Combination of herbal substances (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "therapeutic_area",
+   "description": "Therapeutic areas as EMA words them (not MeSH)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "status",
+   "description": "Assessment status, with EMA's letter code (e.g. 'F: Assessment finalised', 'C: ongoing call for scientific data')",
+   "type": "string"
+  },
+  {
+   "name": "assessment_outcome",
+   "description": "Outcome of the European assessment (EU herbal monograph, EU list entry, public statement), several separated by '; '",
+   "type": "string"
+  },
+  {
+   "name": "additional_information",
+   "description": "Additional information as EMA writes it (e.g. dates of list-entry adoption)",
+   "type": "string"
+  },
+  {
+   "name": "inventory_date",
+   "description": "Date added to the HMPC inventory",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "priority_list_date",
+   "description": "Date added to the HMPC priority list",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "url",
+   "description": "EMA herbal medicine page",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "first_published",
+   "description": "First published by EMA",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "last_updated",
+   "description": "Last updated by EMA",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "url"
+ ],
+ "x_inference": {
+  "records": 204,
+  "inferred_on": "2026-12-06"
+ }
+}

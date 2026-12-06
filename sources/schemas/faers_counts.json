@@ -1,0 +1,95 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "year",
+   "description": "Year FDA received the reports (receivedate). The current year is partial, up to source_last_updated.",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "row_type",
+   "description": "year_total = all FAERS reports that year; drug = reports naming that drug",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "rank",
+   "description": "Rank of the drug by number of reports that year (1 = most reports); empty on year_total rows",
+   "type": "integer"
+  },
+  {
+   "name": "drug_generic_name",
+   "description": "openFDA generic name (patient.drug.openfda.generic_name) of a drug named in the report, as suspect or concomitant; reports that FDA could not map to a generic name are not counted here",
+   "type": "string"
+  },
+  {
+   "name": "reports",
+   "description": "Number of reports. Counts are reports, not proven side effects: There is no certainty that the reported event (adverse event or medication error) was actually due to the product. FDA does not require that a causal relationship between a product and event be proven, and reports do not always contain enough detail to properly evaluate an event. Submission of a safety report does not constitute an admission that medical personnel, user facility, importer, distributor, manufacturer or product caused or contributed to the event. Common drugs have more reports because more people take them.",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "serious_reports",
+   "description": "Reports coded serious (serious=1). On drug rows empty means below the top-500 cut-off for that year, not zero",
+   "type": "integer"
+  },
+  {
+   "name": "death_reports",
+   "description": "Reports with death recorded as an outcome (seriousnessdeath=1); death is not necessarily caused by the drug. On drug rows empty means below the top-500 cut-off, not zero",
+   "type": "integer"
+  },
+  {
+   "name": "hospitalisation_reports",
+   "description": "Reports with hospitalisation as an outcome (year_total rows only)",
+   "type": "integer"
+  },
+  {
+   "name": "life_threatening_reports",
+   "description": "Reports with a life-threatening outcome (year_total rows only)",
+   "type": "integer"
+  },
+  {
+   "name": "disabling_reports",
+   "description": "Reports with a disabling outcome (year_total rows only)",
+   "type": "integer"
+  },
+  {
+   "name": "congenital_anomaly_reports",
+   "description": "Reports with a congenital anomaly outcome (year_total rows only)",
+   "type": "integer"
+  },
+  {
+   "name": "other_serious_reports",
+   "description": "Reports with another serious outcome (year_total rows only)",
+   "type": "integer"
+  },
+  {
+   "name": "source_last_updated",
+   "description": "Date openFDA last refreshed the FAERS data",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 1212,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

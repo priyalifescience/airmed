@@ -1,0 +1,170 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "din",
+   "description": "Drug Identification Number (8 digits). A DIN can recur on more than one cancelled product, so din + drug_code identify a row",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "drug_code",
+   "description": "DPD internal product code (DRUG_CODE), unique per row",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "brand_name",
+   "description": "Brand name as recorded by Health Canada",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "descriptor",
+   "description": "Descriptor that distinguishes products sharing a brand name (e.g. VIAL, CARTRIDGE)",
+   "type": "string"
+  },
+  {
+   "name": "company",
+   "description": "DIN owner company (organisation name only; no address)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "class",
+   "description": "Human or Radiopharmaceutical (Veterinary and Disinfectant products are excluded)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "ingredients",
+   "description": "Active ingredients with strength, e.g. 'SOMATROPIN 5 MG / 1.5 ML' (strength, unit, and per-dosage value/unit where given), alphabetical",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "number_of_ingredients",
+   "description": "Number of active ingredients (NUMBER_OF_AIS)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "atc_codes",
+   "description": "WHO ATC code(s) assigned by Health Canada; empty for some older or unclassified products",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "atc_names",
+   "description": "ATC description for each code in atc_codes, same order",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "schedules",
+   "description": "Schedule(s): PRESCRIPTION, NON-PRESCRIPTION DRUGS, ETHICAL, SCHEDULE C, SCHEDULE D, CDSA narcotic/controlled/targeted classes, HOMEOPATHIC, etc.",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "status",
+   "description": "Current status: MARKETED, APPROVED (authorised, not yet marketed), DORMANT, CANCELLED POST MARKET, CANCELLED PRE MARKET, CANCELLED (UNRETURNED ANNUAL), CANCELLED (SAFETY ISSUE), AUTHORIZATION BY INTERIM ORDER REVOKED/EXPIRED",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "status_date",
+   "description": "Date of the current status, YYYY-MM-DD",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "first_marketed_date",
+   "description": "Earliest MARKETED date in the product's status history, YYYY-MM-DD; empty if never marketed",
+   "type": "date"
+  },
+  {
+   "name": "routes",
+   "description": "Route(s) of administration",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "dosage_forms",
+   "description": "Pharmaceutical form(s)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "biosimilar",
+   "description": "yes if Health Canada lists the product as a biosimilar",
+   "type": "string"
+  },
+  {
+   "name": "pediatric",
+   "description": "yes if the DPD pediatric flag is set",
+   "type": "string"
+  },
+  {
+   "name": "product_categorization",
+   "description": "Labelling-standard / Category IV monograph category where applicable (e.g. 'LS - COUGH AND COLD'), else empty",
+   "type": "string"
+  },
+  {
+   "name": "ai_group_no",
+   "description": "Active ingredient group number: products with the same active ingredient(s) and strength share it",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "last_update_date",
+   "description": "Date Health Canada last updated the product record, YYYY-MM-DD",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "drug_code"
+ ],
+ "x_inference": {
+  "records": 51207,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "drug_code": [
+   "JSON integers but the name says code/identifier: string"
+  ],
+  "number_of_ingredients": [
+   "JSON integers but the name says code/identifier: string"
+  ]
+ }
+}

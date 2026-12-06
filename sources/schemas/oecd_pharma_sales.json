@@ -1,0 +1,105 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "country_code",
+   "description": "ISO 3166-1 alpha-3 code as used by the OECD",
+   "type": "string",
+   "x_vocabulary": "ISO 3166-1 alpha-2",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country",
+   "description": "Country as labelled by the OECD",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "atc_code",
+   "description": "ATC group as selected by the OECD (main groups A, B, C, G, H, J, M, N, R and selected 3-4 character groups such as A10, A10A, A10B, C10, J01, N06A); _T total, _O products not elsewhere classified (sales only)",
+   "type": "string",
+   "x_vocabulary": "ATC",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "atc_group",
+   "description": "ATC group label",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit_code",
+   "description": "XDC national currency, USD_PPP US dollars PPP converted, USD_EXC US dollars exchange-rate converted, USD_PPP_PS / USD_EXC_PS the same per person, PT_SL_VAL % of total pharmaceutical sales value",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit",
+   "description": "Unit label",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit_multiplier",
+   "description": "Units or Millions (national-currency and US-dollar totals are in millions)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year",
+   "description": "Reference year",
+   "type": "year",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "value",
+   "description": "Value as published by the OECD; empty when the OECD publishes a flag without a value",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "flags",
+   "description": "OECD observation status codes, ';'-joined: B break in series, D definition differs, E estimated, P provisional",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "country_code",
+  "atc_code",
+  "unit_code",
+  "year"
+ ],
+ "x_inference": {
+  "records": 138288,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "country_code": [
+   "ISO 3166-1 alpha-2: 138288 of 138288 values do not match the pattern, e.g. ['AUS', 'AUT', 'BEL', 'CAN', 'CHE']; no pattern set"
+  ],
+  "atc_code": [
+   "ATC: 7668 of 138288 values do not match the pattern, e.g. ['_O', '_T']; no pattern set"
+  ]
+ }
+}

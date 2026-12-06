@@ -1,0 +1,119 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "licence_no",
+   "description": "HSA product licence number (for example SIN14376P)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_name",
+   "description": "Product name, as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "licence_holder",
+   "description": "Product licence holder in Singapore (a company)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "approval_date",
+   "description": "Approval date, YYYY-MM-DD (published as D/M/YYYY)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "forensic_classification",
+   "description": "Forensic classification: Prescription Only, Pharmacy Only, General Sale List",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "atc_code",
+   "description": "WHO ATC code, as published by HSA",
+   "type": "string",
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "dosage_form",
+   "description": "Dosage form",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "route",
+   "description": "Route of administration",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "manufacturers",
+   "description": "Manufacturer(s), as published (split on '&&')",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "manufacturer_countries",
+   "description": "Country of manufacture for the manufacturer(s), as published (split on '&&'); usually one per manufacturer in the same order, but HSA does not always list the same number of each",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "made_in_ireland",
+   "description": "yes when IRELAND is one of the countries of manufacture",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "active_ingredients",
+   "description": "Active ingredient(s), as published (split on '&&')",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "strengths",
+   "description": "Strength of each active ingredient, in the same order (split on '&&')",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "licence_no"
+ ],
+ "x_inference": {
+  "records": 5511,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "atc_code": [
+   "ATC: 112 of 5483 values do not match the pattern, e.g. ['-', 'A014AA01', 'A01AD02&&R02AA03&&R02AD02', 'A02B C01', 'A04A A02']; no pattern set"
+  ],
+  "strengths": [
+   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
+  ]
+ }
+}

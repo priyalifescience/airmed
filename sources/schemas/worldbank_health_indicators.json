@@ -1,0 +1,101 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "indicator_code",
+   "description": "WDI indicator: SH.XPD.CHEX.GD.ZS current health expenditure (% of GDP); SH.XPD.CHEX.PC.CD current health expenditure per capita (current US$); SP.POP.TOTL population, total; SP.POP.65UP.TO.ZS population ages 65 and above (% of total); SP.DYN.LE00.IN life expectancy at birth, total (years); NY.GDP.PCAP.CD GDP per capita (current US$); TX.VAL.TECH.MF.ZS high-technology exports (% of manufactured exports)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "indicator",
+   "description": "Indicator name, as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country_code",
+   "description": "World Bank economy code (ISO 3166-1 alpha-3 for countries; World Bank codes such as HIC, EUU, WLD for aggregates)",
+   "type": "string",
+   "x_vocabulary": "ISO 3166-1 alpha-2",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country",
+   "description": "Economy or aggregate name, as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "is_aggregate",
+   "description": "yes for regional, income-group and other World Bank aggregates",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "region",
+   "description": "World Bank region of the economy (empty for aggregates)",
+   "type": "string"
+  },
+  {
+   "name": "income_level",
+   "description": "World Bank income group of the economy (empty for aggregates)",
+   "type": "string"
+  },
+  {
+   "name": "year",
+   "description": "Reference year",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "value",
+   "description": "Value as published by the World Bank",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "obs_status",
+   "description": "Observation status, as published (usually empty)",
+   "type": "string"
+  },
+  {
+   "name": "last_updated",
+   "description": "Date the World Bank last updated WDI, as given in the API reply",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 41870,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "country_code": [
+   "ISO 3166-1 alpha-2: 41870 of 41870 values do not match the pattern, e.g. ['ABW', 'AFE', 'AFG', 'AFW', 'AGO']; no pattern set"
+  ],
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

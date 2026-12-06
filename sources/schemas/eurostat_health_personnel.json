@@ -1,0 +1,109 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "dataset",
+   "description": "hlth_rs_prs2 = health personnel by profession and working status; hlth_rs_physcat = physicians by category (no working-status dimension)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country_code",
+   "description": "Eurostat geo code (EL = Greece; EU27_2020, EU28, EU15, EA19/EA20/EA21 = aggregates)",
+   "type": "string",
+   "x_vocabulary": "ISO 3166-1 alpha-2",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country",
+   "description": "Country or aggregate as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year",
+   "description": "Reference year",
+   "type": "year",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "profession_code",
+   "description": "Eurostat med_spec code (e.g. PHYS, NRS, PHARM; GEN_PRAC, SPEC in hlth_rs_physcat)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "profession",
+   "description": "Profession or physician category as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "work_status_code",
+   "description": "PRACT = practising, PACT = professionally active, LIC = licensed to practise; empty for hlth_rs_physcat",
+   "type": "string"
+  },
+  {
+   "name": "work_status",
+   "description": "Working status as labelled by Eurostat; empty for hlth_rs_physcat",
+   "type": "string"
+  },
+  {
+   "name": "unit_code",
+   "description": "NR = number, P_HTHAB = per 100,000 inhabitants, HAB_P = inhabitants per professional",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit",
+   "description": "Unit as labelled by Eurostat",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "value",
+   "description": "Value as published; empty when Eurostat publishes no value (see flags)",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "flags",
+   "description": "Eurostat status flags as published: b = break in series, c or C = confidential, d = definition differs, e = estimated, p = provisional, u = low reliability; the part after '|' is the confidentiality status",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 53350,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "country_code": [
+   "ISO 3166-1 alpha-2: 48 of 53350 values do not match the pattern, e.g. ['EU27_2020', 'EU28']; no pattern set"
+  ],
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

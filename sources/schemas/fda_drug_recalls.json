@@ -1,0 +1,138 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "recall_number",
+   "description": "FDA recall number for the product (D-NNNN-YYYY); a record without one (not yet classified) is left out",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "event_id",
+   "description": "FDA recall event id; one event can cover several products",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "classification",
+   "description": "FDA recall class: Class I (most serious), II or III",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "status",
+   "description": "Recall status (Ongoing, Completed, Terminated)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "recalling_firm",
+   "description": "Company that recalled the product, as FDA writes it. Blanked when the name does not read as an organisation (it may be a person); Airmid never publishes personal names, and a few small firms are blanked as a result",
+   "type": "string"
+  },
+  {
+   "name": "firm_withheld",
+   "description": "yes = the recalling firm's name was blanked by the privacy rule; no = the name is shown",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "firm_country",
+   "description": "Country of the recalling firm",
+   "type": "string"
+  },
+  {
+   "name": "product_description",
+   "description": "Product description, shortened to 300 characters; firm phone numbers / e-mail addresses replaced by \"[phone removed]\" / \"[e-mail removed]\"; blanked when the firm is withheld and the text repeats its name",
+   "type": "string"
+  },
+  {
+   "name": "reason_for_recall",
+   "description": "Reason for the recall, shortened to 1,000 characters (same marker and blanking rules as product_description)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "voluntary_mandated",
+   "description": "Whether the recall was voluntary (firm initiated) or FDA mandated",
+   "type": "string"
+  },
+  {
+   "name": "initial_firm_notification",
+   "description": "How the firm first notified customers (Letter, E-Mail, Press Release, ...)",
+   "type": "string"
+  },
+  {
+   "name": "product_ndc",
+   "description": "Product NDCs (labeler-product) that openFDA matched to the recall; filled for about one recall in six. Joins to fda_ndc_directory.product_ndc",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "brand_name",
+   "description": "Brand names from openFDA's match (same coverage as product_ndc)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "generic_name",
+   "description": "Generic names from openFDA's match (same coverage as product_ndc)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "recall_initiation_date",
+   "description": "Date the recall was initiated (all years openFDA holds; earliest 2004)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "classification_date",
+   "description": "Date FDA classified the recall",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "report_date",
+   "description": "Date the recall appeared in the FDA Enforcement Report",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "termination_date",
+   "description": "Date FDA terminated the recall; empty while open",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "recall_number"
+ ],
+ "x_inference": {
+  "records": 18201,
+  "inferred_on": "2026-12-06"
+ }
+}

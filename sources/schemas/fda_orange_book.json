@@ -1,0 +1,175 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "record_type",
+   "description": "'patent' (a row of patent.txt) or 'exclusivity' (a row of exclusivity.txt)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "appl_type",
+   "description": "Application type: N = NDA (new drug application), A = ANDA (generic)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "appl_no",
+   "description": "FDA application number (6 digits)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_no",
+   "description": "Product number within the application (3 digits); appl_type + appl_no + product_no identify a product",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "ingredient",
+   "description": "Active ingredient(s) of the product",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "trade_name",
+   "description": "Trade (proprietary) name",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "applicant",
+   "description": "Applicant company, full name as listed in the Orange Book",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "dosage_form",
+   "description": "Dosage form (part of the Orange Book DF;Route field before the semicolon)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "route",
+   "description": "Route of administration (part of DF;Route after the semicolon)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "strength",
+   "description": "Strength",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "approval_date",
+   "description": "Product approval date, YYYY-MM-DD; products approved before 1982 read 'Approved Prior to Jan 1, 1982'",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "reference_listed_drug",
+   "description": "yes if the product is a reference listed drug (RLD), else no",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "marketing_category",
+   "description": "prescription, over the counter, or discontinued",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "patent_no",
+   "description": "US patent number (RE = reissue); patent rows only",
+   "type": "string"
+  },
+  {
+   "name": "pediatric_extension",
+   "description": "yes if the Orange Book lists this patent with *PED (six-month paediatric exclusivity added to the patent); patent rows only",
+   "type": "string"
+  },
+  {
+   "name": "patent_expiry",
+   "description": "Patent expiry date as listed (including any term extension and paediatric extension), YYYY-MM-DD; patent rows only",
+   "type": "date"
+  },
+  {
+   "name": "drug_substance_claim",
+   "description": "yes if the applicant flagged that the patent claims the drug substance; patent rows only",
+   "type": "string"
+  },
+  {
+   "name": "drug_product_claim",
+   "description": "yes if the applicant flagged that the patent claims the drug product; patent rows only",
+   "type": "string"
+  },
+  {
+   "name": "patent_use_code",
+   "description": "FDA patent use code (e.g. U-141) for a method-of-use patent; code descriptions are not in the data files; patent rows only",
+   "type": "string"
+  },
+  {
+   "name": "delist_requested",
+   "description": "yes if the applicant has requested that the patent be delisted; patent rows only",
+   "type": "string"
+  },
+  {
+   "name": "patent_submitted",
+   "description": "Date the patent was submitted to the FDA, YYYY-MM-DD, when given; patent rows only",
+   "type": "date"
+  },
+  {
+   "name": "exclusivity_code",
+   "description": "FDA exclusivity code (e.g. NCE, ODE-123, PED, I-975, PC, GAIN); exclusivity rows only",
+   "type": "string"
+  },
+  {
+   "name": "exclusivity_expiry",
+   "description": "Exclusivity expiry date, YYYY-MM-DD; exclusivity rows only",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 24987,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "approval_date": [
+   "24855/24987 values parse as date; failing examples ['Approved Prior to Jan 1, 1982', 'Approved Prior to Jan 1, 1982', 'Approved Prior to Jan 1, 1982', 'Approved Prior to Jan 1, 1982', 'Approved Prior to Jan 1, 1982']"
+  ],
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

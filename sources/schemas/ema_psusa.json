@@ -1,0 +1,65 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "procedure_number",
+   "description": "PSUSA procedure number (PSUSA/substance id/data lock point yyyymm)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "active_substances_in_scope",
+   "description": "Active substance(s) in scope of the procedure, as EMA words it",
+   "type": "string"
+  },
+  {
+   "name": "active_substance",
+   "description": "Active substance(s), separated by ';'",
+   "type": "string"
+  },
+  {
+   "name": "related_medicines",
+   "description": "Centrally authorised medicines concerned, where listed. Empty in every row: the key is present in EMA's JSON report but EMA leaves it blank for all 2,754 procedures (checked 14 November 2026). Kept so the column order does not change.",
+   "type": "string"
+  },
+  {
+   "name": "regulatory_outcome",
+   "description": "Regulatory outcome: maintenance, variation, suspension or revocation of the marketing authorisations",
+   "type": "string"
+  },
+  {
+   "name": "url",
+   "description": "EMA PSUSA page",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "first_published",
+   "description": "First published by EMA",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "last_updated",
+   "description": "Last updated by EMA",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "url"
+ ],
+ "x_inference": {
+  "records": 2772,
+  "inferred_on": "2026-12-06"
+ }
+}

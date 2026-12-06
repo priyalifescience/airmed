@@ -1,0 +1,200 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "ema_product_number",
+   "description": "EMA product number (EMEA/H/C/...); joins to ema_medicines",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "medicine_name",
+   "description": "Name of the medicine",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "inn",
+   "description": "International non-proprietary name or common name",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "active_substance",
+   "description": "Active substance",
+   "type": "string"
+  },
+  {
+   "name": "holder",
+   "description": "Marketing authorisation holder (company); blank when withheld (see holder_status) or not given",
+   "type": "string"
+  },
+  {
+   "name": "atc_code",
+   "description": "ATC code (human)",
+   "type": "string",
+   "x_vocabulary": "ATC",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "therapeutic_area",
+   "description": "Therapeutic areas (MeSH)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "procedure_status",
+   "description": "Post-authorisation procedure status (e.g. Opinion, Application withdrawn)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "opinion_status",
+   "description": "Post-authorisation opinion status (e.g. Positive), where an opinion was given",
+   "type": "string"
+  },
+  {
+   "name": "opinion_date",
+   "description": "Date of the post-authorisation opinion",
+   "type": "date"
+  },
+  {
+   "name": "withdrawal_date",
+   "description": "Date the application was withdrawn",
+   "type": "date"
+  },
+  {
+   "name": "authorisation_date",
+   "description": "Marketing authorisation date of the medicine",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "orphan",
+   "description": "Orphan medicine (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "biosimilar",
+   "description": "Biosimilar (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "generic",
+   "description": "Generic (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "conditional_approval",
+   "description": "Conditional marketing authorisation (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "exceptional_circumstances",
+   "description": "Authorised under exceptional circumstances (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "accelerated_assessment",
+   "description": "Accelerated assessment (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "prime",
+   "description": "PRIME priority medicine (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "advanced_therapy",
+   "description": "Advanced therapy medicinal product (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "additional_monitoring",
+   "description": "Under additional monitoring (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "url",
+   "description": "EMA post-authorisation procedure page",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "first_published",
+   "description": "First published by EMA",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "last_updated",
+   "description": "Last updated by EMA",
+   "type": "date"
+  },
+  {
+   "name": "holder_status",
+   "description": "Empty, or why the holder name was withheld (a name that looks like a person's)",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "url"
+ ],
+ "x_inference": {
+  "records": 142,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "atc_code": [
+   "ATC: 1 of 142 values do not match the pattern, e.g. ['N04;N04BX04']; no pattern set"
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "medicine",
+   "description": "Medicine affected",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "inn",
+   "description": "International non-proprietary name or common name",
+   "type": "string"
+  },
+  {
+   "name": "status",
+   "description": "Shortage status",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "therapeutic_area",
+   "description": "Therapeutic areas (MeSH)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "forms",
+   "description": "Pharmaceutical forms affected",
+   "type": "string"
+  },
+  {
+   "name": "strengths",
+   "description": "Strengths affected",
+   "type": "string"
+  },
+  {
+   "name": "alternatives_available",
+   "description": "Whether alternatives are available",
+   "type": "string"
+  },
+  {
+   "name": "start_date",
+   "description": "Start of the shortage",
+   "type": "string"
+  },
+  {
+   "name": "expected_resolution",
+   "description": "Expected resolution",
+   "type": "string"
+  },
+  {
+   "name": "first_published",
+   "description": "First published by EMA",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "last_updated",
+   "description": "Last updated by EMA",
+   "type": "string"
+  },
+  {
+   "name": "url",
+   "description": "EMA shortage page",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "url"
+ ],
+ "x_inference": {
+  "records": 86,
+  "inferred_on": "2026-12-06"
+ }
+}

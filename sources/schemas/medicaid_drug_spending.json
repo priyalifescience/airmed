@@ -1,0 +1,115 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "year",
+   "description": "Calendar year (sum of the four quarters). The window is the three latest years with all four quarters published.",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "ndc_product",
+   "description": "9-digit National Drug Code product, labeler-product (LLLLL-PPPP); all package sizes of the product are summed",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "labeler_code",
+   "description": "NDC labeler code (5 digits, keep as text)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_code",
+   "description": "NDC product code (4 digits, keep as text)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "cms_product_name",
+   "description": "Product name as published by CMS in SDUD, cut by CMS to 10 characters",
+   "type": "string"
+  },
+  {
+   "name": "fda_proprietary_name",
+   "description": "Brand (proprietary) name from the FDA NDC Directory; empty when the FDA files do not list the product",
+   "type": "string"
+  },
+  {
+   "name": "fda_nonproprietary_name",
+   "description": "Non-proprietary (generic) name from the FDA NDC Directory",
+   "type": "string"
+  },
+  {
+   "name": "fda_substance_name",
+   "description": "Active substance(s) from the FDA NDC Directory, ';'-separated as FDA writes them",
+   "type": "string"
+  },
+  {
+   "name": "fda_labeler_name",
+   "description": "Company that labels the product (labeler), from the FDA NDC Directory. Blanked when the name does not read as an organisation (no company word, more than one word, and fewer than 5 products listed); Airmid never publishes personal names, and a few small companies are blanked as a result",
+   "type": "string"
+  },
+  {
+   "name": "fda_name_source",
+   "description": "current = FDA NDC Directory current listings; excluded = FDA's file of delisted/excluded products; empty = not found in either (only cms_product_name is available)",
+   "type": "string"
+  },
+  {
+   "name": "number_of_prescriptions",
+   "description": "Prescriptions reimbursed by Medicaid nationally that year, from rows CMS did not suppress",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "units_reimbursed",
+   "description": "Units reimbursed (tablets, ml, grams ... as CMS defines the product's unit), summed over package sizes",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "total_amount_reimbursed_usd",
+   "description": "Total amount reimbursed in US dollars (Medicaid plus non-Medicaid share, e.g. patient co-pays and third-party payers), before manufacturer rebates. Rebates are confidential and not published per drug, so this is not net spending.",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "medicaid_amount_reimbursed_usd",
+   "description": "Amount reimbursed by Medicaid in US dollars, before manufacturer rebates; the figure usually reported as Medicaid drug spending (gross).",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "ndc_product",
+  "year"
+ ],
+ "x_inference": {
+  "records": 76111,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "number_of_prescriptions": [
+   "JSON integers but the name says code/identifier: string"
+  ]
+ }
+}

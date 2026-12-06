@@ -1,0 +1,137 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "source_file",
+   "description": "Which published file the row comes from: sfi_2000_2024 = Science Foundation Ireland grant commitments, 2000 to 31 July 2024 (final); research_ireland = Research Ireland grant commitments (from August 2024; current file runs to January 2026)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "grant_id",
+   "description": "Grant (proposal / project) identifier as published, e.g. 12/RC/2275_P2",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "programme",
+   "description": "Funding programme name as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "sub_programme",
+   "description": "Sub-programme (SFI file only; empty in the Research Ireland file)",
+   "type": "string"
+  },
+  {
+   "name": "supplement",
+   "description": "Supplement type, e.g. STAR Supplement (SFI file only); empty for a main award",
+   "type": "string"
+  },
+  {
+   "name": "research_body",
+   "description": "Research body (organisation) holding the grant, as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "research_body_ror",
+   "description": "ROR identifier URL of the research body (SFI file only)",
+   "type": "string",
+   "format": "uri",
+   "x_vocabulary": "ROR"
+  },
+  {
+   "name": "funder",
+   "description": "Funder name as published (Science Foundation Ireland or Research Ireland)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "funder_ror",
+   "description": "ROR identifier URL of the funder (Research Ireland file only)",
+   "type": "string",
+   "format": "uri",
+   "x_vocabulary": "ROR"
+  },
+  {
+   "name": "funder_crossref_id",
+   "description": "Crossref Funder Registry DOI of the funder (SFI file only)",
+   "type": "string"
+  },
+  {
+   "name": "title",
+   "description": "Project / proposal title as published, except that personal names are replaced by [name withheld]",
+   "type": "string"
+  },
+  {
+   "name": "title_redacted",
+   "description": "yes when a personal name was removed from the title, else no",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "start_date",
+   "description": "Start date (YYYY-MM-DD); Research Ireland's 'Actual Start Date' converted from month/day/year",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "end_date",
+   "description": "End date (YYYY-MM-DD); Research Ireland's 'Final End Date' converted from month/day/year",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "amount_eur",
+   "description": "Amount in euro as published (negative values are published de-commitments / adjustments; accounting-style (x) is read as -x)",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "amount_basis",
+   "description": "What amount_eur measures: 'Current Total Commitment' (SFI file) or 'Award Amount' (Research Ireland file). Do not treat the two as identical measures",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "grant_id"
+ ],
+ "x_inference": {
+  "records": 8475,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "research_body_ror": [
+   "ROR: 6935 of 6935 values do not match the pattern, e.g. ['https://ror.org/003hb2249', 'https://ror.org/007ecwd34', 'https://ror.org/009q3yg92', 'https://ror.org/00a0n9e72', 'https://ror.org/00an0vn46']; no pattern set"
+  ],
+  "funder_ror": [
+   "ROR: 1206 of 1206 values do not match the pattern, e.g. ['https://ror.org/010t7sr36']; no pattern set"
+  ]
+ }
+}

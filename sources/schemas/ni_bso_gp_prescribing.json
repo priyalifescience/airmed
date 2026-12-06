@@ -1,0 +1,133 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "year",
+   "description": "Calendar year of the prescribing month",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year_month",
+   "description": "Prescribing month (YYYY-MM), from the OpenDataNI resource name and checked against the Year and Month columns of every row. The latest 36 published months are kept (the BSO publishes about two months after the month ends)",
+   "type": "yearmonth",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "bnf_chapter",
+   "description": "BNF chapter number as published by the BSO (no leading zero, e.g. 2 = Cardiovascular system)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "bnf_section",
+   "description": "BNF section number within the chapter as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "bnf_paragraph",
+   "description": "BNF paragraph number within the section as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "bnf_chemical_substance_code",
+   "description": "First 9 characters of the published 15-character BNF code (the BNF chemical substance, e.g. 0212000B0 = atorvastatin); comparable with nhs_prescription_costs.bnf_chemical_substance_code. Empty for dressings and appliances published with an 11-digit appliance code",
+   "type": "string"
+  },
+  {
+   "name": "substance",
+   "description": "VTM (virtual therapeutic moiety) name as published, e.g. Atorvastatin; empty where the BSO publishes \"-\" (multi-ingredient brands, testing strips, dressings, appliances)",
+   "type": "string"
+  },
+  {
+   "name": "presentation",
+   "description": "Presentation (formulation) as published, e.g. Tablet, Modified-release capsule, Oral solution; \"-\" where the BSO publishes none",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "products",
+   "description": "Number of distinct VMPs (generic product and strength, e.g. Atorvastatin 20mg tablets) summed into the row",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "practices",
+   "description": "Number of distinct GP practices with at least one item in the row that month",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "items",
+   "description": "Total items (prescription items dispensed and paid) summed over practices, products and brands. Row totals per month are checked against the file total",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "total_quantity",
+   "description": "Sum of the published Total Quantity (tablets, ml, grams, doses or packs as dispensed); only comparable within one substance and presentation. From August 2021 some inhalers, sprays and solutions are counted in doses rather than devices (BSO note)",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "gross_cost_gbp",
+   "description": "Sum of the published Gross Cost in GBP, rounded to pence: \"the basic price of a drug, i.e. the price listed in the National Drug Tariff, concessionary price list, or in standard price lists\" (BSO). Late concessionary prices are included from May 2024",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "actual_cost_gbp",
+   "description": "Sum of the published Actual Cost in GBP, rounded to pence (definition in the BSO user guidance, https://gpdatasets.hscni.net/)",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "year_month",
+  "bnf_chapter",
+  "bnf_section",
+  "bnf_paragraph",
+  "bnf_chemical_substance_code",
+  "substance",
+  "presentation"
+ ],
+ "x_inference": {
+  "records": 86650,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "_primary_key": [
+   "airmid_row_id; rows are unique on ['year_month', 'bnf_chapter', 'bnf_section', 'bnf_paragraph', 'bnf_chemical_substance_code', 'substance', 'presentation'] (some empty where not applicable)"
+  ]
+ }
+}

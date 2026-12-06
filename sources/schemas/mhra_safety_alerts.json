@@ -1,0 +1,80 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "url",
+   "description": "GOV.UK page of the alert or article",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "document_type",
+   "description": "medical_safety_alert (gov.uk/drug-device-alerts) or drug_safety_update (gov.uk/drug-safety-update)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "title",
+   "description": "Title as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "alert_type",
+   "description": "GOV.UK alert type for drug/device alerts (e.g. medicines-recall-notification, device-safety-information, national-patient-safety-alert); empty for Drug Safety Update",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "alert_class",
+   "description": "Recall/defect class (Class 1 to Class 4) taken from the title when it states one; empty otherwise",
+   "type": "string"
+  },
+  {
+   "name": "issued_date",
+   "description": "Date issued (issued_date for alerts; first publication date for Drug Safety Update), as published by GOV.UK; occasionally a source typo",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "updated_date",
+   "description": "Date of the latest public update on GOV.UK",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "description",
+   "description": "Short summary as published on GOV.UK",
+   "type": "string"
+  },
+  {
+   "name": "specialties",
+   "description": "Medical specialties the item is addressed to (GOV.UK medical_specialism / therapeutic_area slugs)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "url"
+ ],
+ "x_inference": {
+  "records": 2345,
+  "inferred_on": "2026-12-06"
+ }
+}

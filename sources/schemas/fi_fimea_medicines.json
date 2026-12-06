@@ -1,0 +1,197 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "table",
+   "description": "\"product\" (one row per human medicinal product in the register, current and withdrawn) or \"shortage\" (one row per shortage notice in Fimea's shortage list)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "register_date",
+   "description": "Run date of the register file (Versiotiedot/Ajopvm, YYYY-MM-DD): the date Fimea released this copy of the data, which Fimea's licence asks users to state",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_id",
+   "description": "Fimea's product reference in the register (Laakevalmiste id, e.g. REL9173); on shortage rows, the product the package belongs to (empty when the package number is not in the register)",
+   "type": "string"
+  },
+  {
+   "name": "trade_name",
+   "description": "Trade name (Kauppanimi) as published",
+   "type": "string"
+  },
+  {
+   "name": "atc_code",
+   "description": "ATC code (ATC-koodi id), e.g. C10AA05; joins with ATC codes in hpra_medicines, no_fest_medicines and others",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$"
+   },
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "atc_name",
+   "description": "ATC level name in Finnish as published (e.g. atorvastatiini)",
+   "type": "string"
+  },
+  {
+   "name": "strength",
+   "description": "Strength text as published (Vahvuus), e.g. 10 mg, 50 mikrog/ml",
+   "type": "string"
+  },
+  {
+   "name": "dosage_form",
+   "description": "Dosage form in Finnish as published (Laakemuoto), e.g. tabletti, kalvopäällysteinen",
+   "type": "string"
+  },
+  {
+   "name": "routes",
+   "description": "Routes of administration in Finnish as published (Antoreitti), e.g. Suun kautta (oral), Laskimoon (intravenous); often empty for old withdrawn products",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "active_substances",
+   "description": "Active substance names from the register's substance list (Aine), linked through the product's packages; the register uses English/Latin INN-style names, often including the salt (e.g. Atorvastatin calcium trihydrate)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "authorisation_type",
+   "description": "myyntilupa (marketing authorisation) or rekisteröinti (registration of a traditional herbal or homeopathic product); empty when the register gives neither",
+   "type": "string"
+  },
+  {
+   "name": "authorisation_number",
+   "description": "Fimea's marketing authorisation number (Lupanumero) or registration number (Rekisterointinumero). Centrally authorised products have no Fimea number: see eu_authorisation_number",
+   "type": "string"
+  },
+  {
+   "name": "eu_authorisation_number",
+   "description": "EU authorisation number for centrally authorised products (EU-lupanumero), e.g. EU/1/17/1251/002",
+   "type": "string"
+  },
+  {
+   "name": "holder",
+   "description": "On product rows: marketing authorisation / registration holder (Haltija). On shortage rows: the company that filed the shortage notice (Yritys). Organisations, as published",
+   "type": "string"
+  },
+  {
+   "name": "authorisation_status",
+   "description": "Authorisation status in Finnish as published (Tila), e.g. Myyntilupa myönnetty (granted), Myyntilupa peruuntunut (lapsed/withdrawn), Rekisteröinti myönnetty",
+   "type": "string"
+  },
+  {
+   "name": "procedure",
+   "description": "Authorisation procedure in Finnish as published (Prosessi): Kansallinen (national), Tunnustaminen (mutual recognition), Hajautettu (decentralised), Keskitetty (centralised)",
+   "type": "string"
+  },
+  {
+   "name": "authorisation_date",
+   "description": "Date the authorisation or registration was granted (Myontamispaiva, YYYY-MM-DD)",
+   "type": "date"
+  },
+  {
+   "name": "authorisation_end_date",
+   "description": "Date the authorisation or registration ended (Paattymispaiva), empty while in force",
+   "type": "date"
+  },
+  {
+   "name": "parallel_import",
+   "description": "yes/no: the product is a parallel import (RinnakkaisTuonti)",
+   "type": "string"
+  },
+  {
+   "name": "biological",
+   "description": "yes/no: biological medicinal product (Biologinen)",
+   "type": "string"
+  },
+  {
+   "name": "biosimilar",
+   "description": "yes/no: biosimilar (Biosimilaari)",
+   "type": "string"
+  },
+  {
+   "name": "narcotic",
+   "description": "Narcotic classification in Finnish as published (Huume), e.g. Huumausainelääke; empty when not a narcotic",
+   "type": "string"
+  },
+  {
+   "name": "additional_monitoring",
+   "description": "yes/no: medicine under additional monitoring (Lisaseurannassa, black triangle)",
+   "type": "string"
+  },
+  {
+   "name": "substitution_group",
+   "description": "Fimea's generic substitution group (Substituutioryhma); products with the same group are interchangeable in pharmacies (this is the content of Fimea's list of interchangeable medicines). Empty when not in a group",
+   "type": "string"
+  },
+  {
+   "name": "packages",
+   "description": "Number of packages (VNR numbers) of the product in the register, current and withdrawn",
+   "type": "integer"
+  },
+  {
+   "name": "packages_marketed",
+   "description": "Number of the product's packages flagged as on the market (Kaupan = 1) on register_date",
+   "type": "integer"
+  },
+  {
+   "name": "packages_in_shortage",
+   "description": "Number of the product's packages flagged in the register as having an active availability disruption (Saatavuushairio = 1)",
+   "type": "integer"
+  },
+  {
+   "name": "vnr",
+   "description": "Shortage rows: Nordic article number of the package (VNR) as published in the shortage list",
+   "type": "string"
+  },
+  {
+   "name": "package_size",
+   "description": "Shortage rows: package size text from the register (Pakkauskokoteksti), e.g. 5 x 2 ml; empty when the package is not in the register",
+   "type": "string"
+  },
+  {
+   "name": "shortage_in_force",
+   "description": "Shortage rows: yes = notice in force now (Voimassa K), no = announced shortage that starts later (Voimassa E)",
+   "type": "string"
+  },
+  {
+   "name": "shortage_start",
+   "description": "Shortage rows: estimated start of the availability disruption (SaatavuushairioAlkupaiva, YYYY-MM-DD)",
+   "type": "date"
+  },
+  {
+   "name": "shortage_end",
+   "description": "Shortage rows: estimated end of the disruption (SaatavuushairioLoppupaiva)",
+   "type": "date"
+  },
+  {
+   "name": "shortage_notified",
+   "description": "Shortage rows: date the company notified Fimea (Ilmoituspaiva)",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 28823,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

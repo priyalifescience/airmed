@@ -1,0 +1,130 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "sukl_code",
+   "description": "SUKL code of the product variant",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "name",
+   "description": "Product name",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "strength",
+   "description": "Strength as published",
+   "type": "string"
+  },
+  {
+   "name": "form",
+   "description": "Pharmaceutical form in English, from SUKL's table (SUKL's abbreviation if it has no English name)",
+   "type": "string"
+  },
+  {
+   "name": "pack",
+   "description": "Pack size",
+   "type": "string"
+  },
+  {
+   "name": "route",
+   "description": "Route of administration in English, from SUKL's table (SUKL's abbreviation if it has no English name)",
+   "type": "string"
+  },
+  {
+   "name": "marketing_authorisation_holder",
+   "description": "Marketing authorisation holder and its town, from SUKL's table",
+   "type": "string"
+  },
+  {
+   "name": "holder_country",
+   "description": "Holder's country, SUKL code (IRL = Ireland, CZ = Czech Republic, D = Germany)",
+   "type": "string"
+  },
+  {
+   "name": "registration_status_code",
+   "description": "SUKL registration status code (R = registered medicine; the other codes are explained in table dlp_stavyreg of the DLP file)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "registration_number",
+   "description": "Registration number",
+   "type": "string"
+  },
+  {
+   "name": "procedure",
+   "description": "Procedure: EUR centralised, ORP orphan, CMS or RMS mutual recognition or decentralised, NAR national, SOU parallel import, SDI parallel distribution",
+   "type": "string"
+  },
+  {
+   "name": "atc",
+   "description": "ATC code",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$",
+    "required": true
+   },
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "substances",
+   "description": "Active substances in English where SUKL gives it, separated by semicolons",
+   "type": "string"
+  },
+  {
+   "name": "dispensing_code",
+   "description": "Dispensing class code, as published (R = prescription and so on)",
+   "type": "string"
+  },
+  {
+   "name": "supplied_last_6_months",
+   "description": "yes when the product was supplied to pharmacies and health facilities in the last six months",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_type",
+   "description": "Product type code, as published (CH chemical, BT biotechnology and so on)",
+   "type": "string"
+  },
+  {
+   "name": "valid_until",
+   "description": "Registration valid until, if limited",
+   "type": "integer"
+  },
+  {
+   "name": "unlimited_validity",
+   "description": "yes when the registration has unlimited validity",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "sukl_code"
+ ],
+ "x_inference": {
+  "records": 69904,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "valid_until": [
+   "integers stored as text in JSON: check it is a quantity, not a code"
+  ]
+ }
+}

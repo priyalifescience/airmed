@@ -1,0 +1,179 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "bla_number",
+   "description": "Biologics licence application (BLA) number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_number",
+   "description": "Product number within the BLA; bla_number + product_number identify a product",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "proprietary_name",
+   "description": "Proprietary (brand) name; 'N/A' where the source has none",
+   "type": "string"
+  },
+  {
+   "name": "proper_name",
+   "description": "Proper (non-proprietary) name, including any four-letter suffix",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "applicant",
+   "description": "Applicant (licence holder) company",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "license_type",
+   "description": "351(a) (originator / stand-alone BLA), 351(k) Biosimilar, or 351(k) Interchangeable",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "strength",
+   "description": "Strength",
+   "type": "string"
+  },
+  {
+   "name": "dosage_form",
+   "description": "Dosage form",
+   "type": "string"
+  },
+  {
+   "name": "route",
+   "description": "Route(s) of administration",
+   "type": "string"
+  },
+  {
+   "name": "product_presentation",
+   "description": "Presentation (e.g. Single-Dose Vial, Pre-Filled Syringe)",
+   "type": "string"
+  },
+  {
+   "name": "marketing_status",
+   "description": "Rx, OTC, Disc (discontinued) or Disc* as given by the FDA",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "licensure_status",
+   "description": "Licensed, Voluntarily Revoked or Revoked",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "approval_date",
+   "description": "Approval date of the product, YYYY-MM-DD",
+   "type": "date"
+  },
+  {
+   "name": "interchangeable_approval_date",
+   "description": "Date the product was approved as interchangeable, YYYY-MM-DD",
+   "type": "date"
+  },
+  {
+   "name": "ref_product_proper_name",
+   "description": "For 351(k) products: proper name of the reference product",
+   "type": "string"
+  },
+  {
+   "name": "ref_product_proprietary_name",
+   "description": "For 351(k) products: brand name of the reference product",
+   "type": "string"
+  },
+  {
+   "name": "license_number",
+   "description": "US licence number of the licence holder (an establishment number, not a person)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "center",
+   "description": "FDA centre that regulates the product: CDER or CBER",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "date_of_first_licensure",
+   "description": "Date of first licensure for 12-year reference product exclusivity, YYYY-MM-DD, or text such as 'Not Eligible'",
+   "type": "string"
+  },
+  {
+   "name": "exclusivity_expiry",
+   "description": "Exclusivity expiration date column of the FDA file, YYYY-MM-DD. Empty in every row: FDA's own monthly file leaves this column blank (checked 13 November 2026, October 2026 file); reference-product, first-interchangeable and orphan exclusivity dates are in the next three columns. Kept so the column order does not change.",
+   "type": "string"
+  },
+  {
+   "name": "first_interchangeable_exclusivity_expiry",
+   "description": "End of first-interchangeable exclusivity, YYYY-MM-DD, or text such as 'Date TBD'",
+   "type": "string"
+  },
+  {
+   "name": "ref_product_exclusivity_expiry",
+   "description": "End of 12-year reference product exclusivity, YYYY-MM-DD",
+   "type": "date"
+  },
+  {
+   "name": "orphan_exclusivity_expiry",
+   "description": "End of 7-year orphan drug exclusivity, YYYY-MM-DD",
+   "type": "date"
+  },
+  {
+   "name": "patent_list_provided",
+   "description": "yes if a patent list has been provided for the product",
+   "type": "string"
+  },
+  {
+   "name": "data_month",
+   "description": "Monthly Purple Book release the row comes from, YYYY-MM",
+   "type": "yearmonth",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "bla_number",
+  "product_number"
+ ],
+ "x_inference": {
+  "records": 2256,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "date_of_first_licensure": [
+   "38/40 values parse as date; failing examples ['Not Eligible', 'Not Eligible']"
+  ],
+  "first_interchangeable_exclusivity_expiry": [
+   "34/36 values parse as date; failing examples ['Date TBD', 'Date TBD']"
+  ]
+ }
+}

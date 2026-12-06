@@ -1,0 +1,117 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "company",
+   "description": "SEC registrant name, from the submissions API",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "company_slug",
+   "description": "Priya Life Science company key (the company list is fixed in the collector)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "cik",
+   "description": "SEC Central Index Key, 10 digits",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "form",
+   "description": "8-K or 8-K/A (amendment)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "items",
+   "description": "All 8-K item numbers the filer declared for this filing, e.g. 1.01, 2.03, 9.01",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "number"
+  },
+  {
+   "name": "item_1_01",
+   "description": "yes when Item 1.01 Entry into a Material Definitive Agreement is declared",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "item_2_01",
+   "description": "yes when Item 2.01 Completion of Acquisition or Disposition of Assets is declared",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "filing_date",
+   "description": "Date filed with the SEC (YYYY-MM-DD)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "report_date",
+   "description": "Date of the earliest event reported (YYYY-MM-DD), as given by the filer",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "accession",
+   "description": "SEC accession number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "primary_document_description",
+   "description": "Description of the primary document, as given in EDGAR",
+   "type": "string"
+  },
+  {
+   "name": "filing_url",
+   "description": "Folder of the filing on sec.gov",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "document_url",
+   "description": "Primary document of the filing on sec.gov",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "accession"
+ ],
+ "x_inference": {
+  "records": 401,
+  "inferred_on": "2026-12-06"
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "case_number",
+   "description": "Commission case number, e.g. M.11383",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "title",
+   "description": "Case title as published (the undertakings concerned, e.g. 'COOPER / VIATRIS (EUROPEAN OTC BUSINESS)'); empty when withheld",
+   "type": "string"
+  },
+  {
+   "name": "title_withheld",
+   "description": "yes when Airmid blanked the title because it may name a natural person (honorific such as Mr, Dr); else no",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "nace_codes",
+   "description": "NACE codes the Commission assigned to the case (e.g. C.21.20)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "nace_labels",
+   "description": "Labels of those NACE codes, from the Commission's reference data",
+   "type": "string"
+  },
+  {
+   "name": "case_type",
+   "description": "Merger, Additional Procedure (e.g. Art. 14 fines, interim measures) or other type, as labelled by the Commission",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "regulation",
+   "description": "Merger regulation the case falls under: Council Regulation (EC) No 139/2004 or Council Regulation (EEC) No 4064/89",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "procedure",
+   "description": "Normal, Simplified or Super-simplified procedure",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "notification_date",
+   "description": "Date the concentration was notified (Brussels date, YYYY-MM-DD); empty if not notified",
+   "type": "date"
+  },
+  {
+   "name": "initiation_date",
+   "description": "Date the case was opened (pre-notification contact or referral), as given",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "deadline_date",
+   "description": "Legal deadline as given by the Commission (for a closed case, the last deadline that applied); empty when none",
+   "type": "date"
+  },
+  {
+   "name": "last_decision_date",
+   "description": "Date of the latest decision in the case",
+   "type": "date"
+  },
+  {
+   "name": "decision_count",
+   "description": "Number of decisions published for the case",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "decision_dates",
+   "description": "Adoption date of each decision, oldest first",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "date"
+  },
+  {
+   "name": "decision_types",
+   "description": "Type of each decision, same order (e.g. 'Art. 6(1)(b)' clearance, 'Art. 6(1)(b) with conditions & obligations', 'Art. 8(2) with conditions & obligations', 'Withdrawn')",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "oj_publication_dates",
+   "description": "Dates of Official Journal publications for the case",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "date"
+  },
+  {
+   "name": "case_url",
+   "description": "Case page on competition-cases.ec.europa.eu",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "case_number"
+ ],
+ "x_inference": {
+  "records": 287,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "nace_labels": [
+   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
+  ]
+ }
+}

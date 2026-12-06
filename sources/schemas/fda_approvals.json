@@ -1,0 +1,88 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "application_number",
+   "description": "FDA application number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "application_type",
+   "description": "NDA (new drug), BLA (biologic) or ANDA (generic)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "sponsor_name",
+   "description": "Sponsor",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "brand_names",
+   "description": "Brand names of the products",
+   "type": "string"
+  },
+  {
+   "name": "active_ingredients",
+   "description": "Active ingredients",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "dosage_forms",
+   "description": "Dosage forms",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "routes",
+   "description": "Routes",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "approval_date",
+   "description": "Approval date of the original submission (all years openFDA holds; earliest 1939). If an application lists several approved ORIG submissions, the earliest is used",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "review_priority",
+   "description": "STANDARD or PRIORITY review",
+   "type": "string"
+  },
+  {
+   "name": "submission_class",
+   "description": "Submission class (e.g. Type 1 - New Molecular Entity)",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "application_number"
+ ],
+ "x_inference": {
+  "records": 25520,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "brand_names": [
+   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
+  ]
+ }
+}

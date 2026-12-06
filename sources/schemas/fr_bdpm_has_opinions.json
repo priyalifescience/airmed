@@ -1,0 +1,97 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "assessment",
+   "description": "SMR (service médical rendu, actual clinical benefit; CIS_HAS_SMR_bdpm.txt) or ASMR (amélioration du service médical rendu, improvement in actual benefit; CIS_HAS_ASMR_bdpm.txt)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "cis_code",
+   "description": "Code CIS of the medicine; joins fr_bdpm_medicines. One HAS opinion covering several medicines appears once per CIS",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "medicine_name",
+   "description": "Dénomination du médicament, copied from CIS_bdpm.txt (empty when the medicine is no longer in the specialities file, e.g. withdrawn more than two years ago)",
+   "type": "string"
+  },
+  {
+   "name": "has_file_code",
+   "description": "Code de dossier HAS (e.g. CT-19532)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "evaluation_reason",
+   "description": "Motif d'évaluation as published (e.g. Inscription (CT), Renouvellement d'inscription (CT), Extension d'indication)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "opinion_date",
+   "description": "Date de l'avis de la Commission de la transparence, converted from YYYYMMDD to YYYY-MM-DD",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "rating",
+   "description": "Valeur du SMR (e.g. Important, Modéré, Faible, Insuffisant) or de l'ASMR (I to V, or the HAS wording when not graded), as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "rating_text",
+   "description": "Libellé du SMR / de l'ASMR: the HAS wording exactly as published (French; often ends with \" ;\")",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "has_opinion_url",
+   "description": "Link to the Commission de la transparence opinion page on has-sante.fr from HAS_LiensPageCT_bdpm.txt, joined by has_file_code; empty when the BDPM publishes no link (~14% of rows)",
+   "type": "string",
+   "format": "uri"
+  },
+  {
+   "name": "source_updated",
+   "description": "Update date (YYYY-MM-DD) of the SMR or ASMR file as shown on the BDPM download page; cited as the BDPM licence requires",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "assessment",
+  "cis_code",
+  "has_file_code",
+  "evaluation_reason",
+  "opinion_date",
+  "rating",
+  "rating_text",
+  "source_updated"
+ ],
+ "x_inference": {
+  "records": 25741,
+  "inferred_on": "2026-12-06"
+ }
+}

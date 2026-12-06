@@ -1,0 +1,73 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "eu_designation_number",
+   "description": "EU orphan designation number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "medicine_name",
+   "description": "Medicine name",
+   "type": "string"
+  },
+  {
+   "name": "active_substance",
+   "description": "Active substance",
+   "type": "string"
+  },
+  {
+   "name": "intended_use",
+   "description": "Condition the designation is for",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "status",
+   "description": "Designation status",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "designation_date",
+   "description": "Date of designation or refusal",
+   "type": "date"
+  },
+  {
+   "name": "related_ema_product_number",
+   "description": "Related EMA product number, if authorised",
+   "type": "string"
+  },
+  {
+   "name": "url",
+   "description": "EMA designation page",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "last_updated",
+   "description": "Last updated by EMA",
+   "type": "date"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "url"
+ ],
+ "x_inference": {
+  "records": 3348,
+  "inferred_on": "2026-12-06"
+ }
+}

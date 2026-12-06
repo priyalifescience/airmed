@@ -1,0 +1,139 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "table",
+   "description": "PxStat table code. HIPE01-HIPE06: HSE national totals over 10 years (admission type; sex and age; inpatient/daycase; discharge type; length of stay; bed days). DHA74 discharges and DHA76 bed days / length of stay by age, sex and area; DHA77 discharges, DHA81 bed days, DHA83 average length of stay, DHA85 standardised discharge rate by detailed principal diagnosis; DHA89 discharges and DHA91 bed days by high-level diagnosis (ISHMT chapter) and county; DHA98, DHA102, DHA104, DHA106 the same four measures by principal procedure; DHA110 discharges for selected principal procedures by county",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "table_title",
+   "description": "Table title as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "statistic_code",
+   "description": "PxStat statistic code",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "statistic",
+   "description": "Statistic as labelled by the publisher",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "unit",
+   "description": "Unit as stated by the publisher (Number, Rate, Days). CSO labels average length of stay (days) and standardised discharge rates per 100,000 'Rate'",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year",
+   "description": "Reference year (YYYY); DHA tables from 2017, HIPE tables the last 10 years",
+   "type": "year",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "sex_code",
+   "description": "Code of the sex category ('-' = both sexes); empty when the table has no sex breakdown",
+   "type": "string"
+  },
+  {
+   "name": "sex",
+   "description": "Both sexes, Male or Female",
+   "type": "string"
+  },
+  {
+   "name": "age_group_code",
+   "description": "Code of the age group ('-' = all ages); empty when the table has no age breakdown",
+   "type": "string"
+  },
+  {
+   "name": "age_group",
+   "description": "Age group as labelled by the publisher (DHA: 0-14, 15-24, ... 85 years and over; HIPE02: five-year groups)",
+   "type": "string"
+  },
+  {
+   "name": "area_code",
+   "description": "Code of the area of residence: IE0 = Ireland, 99 = Ireland plus non-residents, 10 = non-residents, otherwise the publisher's county identifier; empty when the table has no area breakdown",
+   "type": "string"
+  },
+  {
+   "name": "area",
+   "description": "Area of residence as labelled by the publisher (e.g. 'Co. Cork', 'Ireland')",
+   "type": "string"
+  },
+  {
+   "name": "diagnosis_code",
+   "description": "Code of the principal diagnosis group in the International Shortlist for Hospital Morbidity Tabulation (ISHMT); 0000 = all causes",
+   "type": "string"
+  },
+  {
+   "name": "diagnosis",
+   "description": "Principal diagnosis group as labelled by the publisher, with its ICD-10 range in brackets, e.g. 'Chronic obstructive pulmonary disease & bronchiectasis (J40-J44, J47)'",
+   "type": "string"
+  },
+  {
+   "name": "procedure_code",
+   "description": "Code of the principal procedure group (DHA98-DHA106: all procedures; DHA110: selected procedures)",
+   "type": "string"
+  },
+  {
+   "name": "procedure",
+   "description": "Principal procedure group as labelled by the publisher",
+   "type": "string"
+  },
+  {
+   "name": "case_type_code",
+   "description": "Code of the HIPE case type ('-' = all); used by HIPE01 (admission type), HIPE03/HIPE05/HIPE06 (inpatient / daycase) and HIPE04 (discharge type)",
+   "type": "string"
+  },
+  {
+   "name": "case_type",
+   "description": "Case type as labelled by the HSE (e.g. Elective admission, Emergency admission, Inpatient, Daycases, Discharge - Same day)",
+   "type": "string"
+  },
+  {
+   "name": "value",
+   "description": "Value as published",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "status",
+   "description": "'confidential' where the cell carries CSO's confidentiality marker -99999999 (none at present); empty otherwise",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 111352,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

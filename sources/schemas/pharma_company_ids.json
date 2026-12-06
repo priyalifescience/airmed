@@ -1,0 +1,220 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "record_basis",
+   "description": "wikidata = a Wikidata company item; gleif_irish_group_entity = a legal entity with GLEIF legal jurisdiction IE that GLEIF lists as an ultimate child of the LEI of a Wikidata company in this dataset (no Wikidata item needed)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "wikidata_qid",
+   "description": "Wikidata item id (Q...) of the company; blank for gleif_irish_group_entity rows",
+   "type": "string",
+   "constraints": {
+    "pattern": "^Q[1-9]\\d*$"
+   },
+   "x_vocabulary": "Wikidata QID"
+  },
+  {
+   "name": "label",
+   "description": "English Wikidata label of the company",
+   "type": "string"
+  },
+  {
+   "name": "irish_link",
+   "description": "Why the company is included: country_ireland (P17 = Ireland), hq_in_ireland (P159 headquarters located in Ireland), irish_subsidiary_or_facility (an item in Ireland names it as parent P749, owner P127 or operator P137), organisation_in_ireland_of_sector_company (an organisation in Ireland whose parent/owner/operator is a sector company), lei_jurisdiction_ie (GLEIF legal jurisdiction of its LEI is IE)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "sector_basis",
+   "description": "Wikidata class or industry that made it a pharma/biotech/medtech company (e.g. 'pharmaceutical company', 'biotechnology'); 'subsidiary of X' when included through a sector parent X; 'group of X' for GLEIF group entities",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "via_wikidata_qid",
+   "description": "For gleif_irish_group_entity rows: the Wikidata company (QID) whose LEI is the GLEIF ultimate parent",
+   "type": "string",
+   "x_vocabulary": "Wikidata QID"
+  },
+  {
+   "name": "hq_country",
+   "description": "Country of the Wikidata headquarters location (P159 -> P17), English label",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "website",
+   "description": "Wikidata official website (P856), best-rank values",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "parent_qids",
+   "description": "Wikidata parent organisation(s) (P749), QIDs",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "parent_labels",
+   "description": "English labels of parent_qids, same order",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "inception_year",
+   "description": "Earliest Wikidata inception (P571) year",
+   "type": "year"
+  },
+  {
+   "name": "stock_listings",
+   "description": "Current stock exchange listings from Wikidata (P414 with ticker qualifier P249, statements with an end date or deprecated rank excluded), as 'Exchange:TICKER'",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "opencorporates_id",
+   "description": "Wikidata OpenCorporates organisation ID (P1320), e.g. ie/399192",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "lei",
+   "description": "Legal Entity Identifier (ISO 17442); see lei_source",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z0-9]{18}\\d{2}$"
+   },
+   "x_vocabulary": "GLEIF LEI"
+  },
+  {
+   "name": "lei_source",
+   "description": "Where the LEI comes from: wikidata_P1278 (Wikidata LEI property); gleif_by_cro_number (Wikidata item had no LEI; exactly one GLEIF record with jurisdiction IE is registered at the CRO, RA000402, under the matched CRO number); gleif_ultimate_child (group entity rows)",
+   "type": "string"
+  },
+  {
+   "name": "gleif_legal_name",
+   "description": "Legal name in the GLEIF LEI record",
+   "type": "string"
+  },
+  {
+   "name": "gleif_jurisdiction",
+   "description": "Legal jurisdiction in GLEIF (ISO 3166 country or subdivision, e.g. IE, US-DE)",
+   "type": "string"
+  },
+  {
+   "name": "gleif_entity_status",
+   "description": "GLEIF entity status (ACTIVE / INACTIVE)",
+   "type": "string"
+  },
+  {
+   "name": "gleif_registration_status",
+   "description": "GLEIF LEI registration status (ISSUED, LAPSED, RETIRED, ...)",
+   "type": "string"
+  },
+  {
+   "name": "gleif_legal_city",
+   "description": "City of the legal (registered) address in GLEIF; street lines are never collected",
+   "type": "string"
+  },
+  {
+   "name": "gleif_legal_country",
+   "description": "Country of the legal (registered) address in GLEIF",
+   "type": "string"
+  },
+  {
+   "name": "gleif_registered_at",
+   "description": "GLEIF registration-authority code (RA000402 = Companies Registration Office, Ireland)",
+   "type": "string"
+  },
+  {
+   "name": "gleif_registered_as",
+   "description": "Entity's number at that registration authority, as reported to GLEIF",
+   "type": "string"
+  },
+  {
+   "name": "gleif_direct_parent_lei",
+   "description": "LEI of the direct accounting-consolidating parent reported to GLEIF (blank if none reported or a reporting exception)",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z0-9]{18}\\d{2}$"
+   },
+   "x_vocabulary": "GLEIF LEI"
+  },
+  {
+   "name": "gleif_ultimate_parent_lei",
+   "description": "LEI of the ultimate accounting-consolidating parent reported to GLEIF",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z0-9]{18}\\d{2}$"
+   },
+   "x_vocabulary": "GLEIF LEI"
+  },
+  {
+   "name": "wikidata_cro_number",
+   "description": "Wikidata 'Companies Registration Office (Ireland) Registration Number' (P9679), as stated on Wikidata",
+   "type": "string"
+  },
+  {
+   "name": "cro_company_number",
+   "description": "Irish CRO company number, verified to exist in CRO open data (see cro_match_method)",
+   "type": "string"
+  },
+  {
+   "name": "cro_company_name",
+   "description": "Company name in CRO open data (whitespace collapsed)",
+   "type": "string"
+  },
+  {
+   "name": "cro_company_status",
+   "description": "Company status in CRO open data (Normal, Dissolved, ...)",
+   "type": "string"
+  },
+  {
+   "name": "cro_company_type",
+   "description": "Company type in CRO open data",
+   "type": "string"
+  },
+  {
+   "name": "cro_registration_date",
+   "description": "Date of incorporation in CRO open data (YYYY-MM-DD)",
+   "type": "date"
+  },
+  {
+   "name": "cro_match_method",
+   "description": "How the CRO number was found, identifier or exact name only: gleif_registered_as (GLEIF registration authority RA000402 + number), wikidata_P9679, wikidata_opencorporates_ie (OpenCorporates ID ie/N), exact_name_gleif (GLEIF legal name, IE jurisdiction, equals exactly one CRO name after normalisation), exact_name_wikidata_P1448 (Wikidata official name of an Irish item equals exactly one CRO name), exact_name_wikidata_label (English label of an Irish item, only when it ends in an Irish legal form such as plc/Limited/DAC, equals exactly one CRO name). Normalisation: upper case, & -> AND, punctuation removed, whitespace collapsed, trailing LTD/PLC/DAC/UC/CLG expanded. No fuzzy or partial matching; a name matching two or more CRO companies is left unmatched; blank = no match",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 100,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "via_wikidata_qid": [
+   "Wikidata QID: 1 of 51 values do not match the pattern, e.g. ['Q343204; Q906187']; no pattern set"
+  ],
+  "gleif_registered_as": [
+   "71/75 values parse as number; failing examples ['03888792', '0439.652.401', 'CHE-234.781.164', '042052042']"
+  ],
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

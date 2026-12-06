@@ -1,0 +1,138 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "quarter",
+   "description": "Reference quarter (YYYY-Qn), from HMRC's MonthId (201301 = Q1 2013)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year",
+   "description": "Reference year (YYYY)",
+   "type": "year",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "quarter_number",
+   "description": "Quarter of the year (1-4)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "flow",
+   "description": "Imports or Exports. In RTS HMRC codes every import 3 and every export 4 for all partners; its shared FlowType lookup words these 'Non-EU Imports/Exports', which does not apply to RTS",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "flow_type_id",
+   "description": "HMRC FlowTypeId as published (3 = imports, 4 = exports)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "region_code",
+   "description": "HMRC region code (e.g. NI = Northern Ireland, LO = London)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "region",
+   "description": "UK region as named by HMRC, including 'Unallocated - Known' and 'Unallocated - Unknown'",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country_code",
+   "description": "Partner country, ISO 3166-1 alpha-2 as given by HMRC (IE = Ireland)",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z]{2}$"
+   },
+   "x_vocabulary": "ISO 3166-1 alpha-2"
+  },
+  {
+   "name": "country",
+   "description": "Partner country as named by HMRC",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "country_group",
+   "description": "HMRC's first area group for the partner (e.g. European Union)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "sitc_code",
+   "description": "SITC division code (54)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "sitc",
+   "description": "SITC division as named by HMRC (Medicinal & pharmaceutical products)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "value_gbp",
+   "description": "Trade value in pounds sterling, as published",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "net_mass_kg",
+   "description": "Net mass in kilograms, as published",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "quarter",
+  "year",
+  "quarter_number",
+  "flow",
+  "flow_type_id",
+  "region_code",
+  "region",
+  "country",
+  "country_group",
+  "sitc_code",
+  "sitc"
+ ],
+ "x_inference": {
+  "records": 105566,
+  "inferred_on": "2026-12-06"
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "eu_product_number",
+   "description": "EU marketing authorisation number of the medicine (EU/1/...); empty for a refused application",
+   "type": "string",
+   "constraints": {
+    "pattern": "^EU/[1-2]/\\d{2}/\\d{3,4}(/\\d{3,4})?$"
+   },
+   "x_vocabulary": "EU product number"
+  },
+  {
+   "name": "product_name",
+   "description": "Medicine name (English)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "active_substance",
+   "description": "Active substance (English)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_status",
+   "description": "Status of the medicine in the Union Register (Active, Withdrawn, Suspended, Refused, ...)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "authorisation_date",
+   "description": "Date of the marketing authorisation, YYYY-MM-DD",
+   "type": "date"
+  },
+  {
+   "name": "marketing_authorisation_holder",
+   "description": "Marketing authorisation holder (company); blank if the name does not read as an organisation",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "orphan_designation_number",
+   "description": "EU orphan designation number (EU/3/...) linked to the medicine",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "orphan_indication",
+   "description": "Condition of the orphan designation (English)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "orphan_designation_status",
+   "description": "Status of the orphan designation (Active, Withdrawn, Expired / Sunset clause, ...)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "exclusivity_start",
+   "description": "Date the orphan market exclusivity started (designation linked to the authorisation), YYYY-MM-DD",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "paediatric_extension_months",
+   "description": "Paediatric reward extension of the market exclusivity, in months (normally 24), if granted",
+   "type": "integer"
+  },
+  {
+   "name": "paediatric_extension_date",
+   "description": "Date the paediatric extension was granted, YYYY-MM-DD",
+   "type": "date"
+  },
+  {
+   "name": "exclusivity_end_date",
+   "description": "Date the orphan market exclusivity ended, as recorded in the Union Register, YYYY-MM-DD",
+   "type": "date"
+  },
+  {
+   "name": "exclusivity_expiry",
+   "description": "End date if recorded; otherwise, for Active medicines, start + 10 years (+ extension) as the Register displays it",
+   "type": "date"
+  },
+  {
+   "name": "expiry_basis",
+   "description": "Whether exclusivity_expiry is the Register's recorded end date, a computed date, or not available",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_url",
+   "description": "Union Register page of the medicine",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "designation_url",
+   "description": "Union Register page of the orphan designation",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "orphan_designation_number"
+ ],
+ "x_inference": {
+  "records": 371,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "paediatric_extension_months": [
+   "integers stored as text in JSON: check it is a quantity, not a code"
+  ]
+ }
+}

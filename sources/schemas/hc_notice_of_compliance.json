@@ -1,0 +1,136 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "noc_number",
+   "description": "Notice of Compliance number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "noc_date",
+   "description": "Date of the Notice of Compliance (YYYY-MM-DD)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "company",
+   "description": "Manufacturer named on the NOC",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "submission_type",
+   "description": "NDS new drug submission, SNDS supplement to an NDS, ANDS abbreviated (generic) submission, SANDS supplement to an ANDS",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "is_supplement",
+   "description": "yes for supplements (SNDS, SANDS)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "submission_class",
+   "description": "Submission class, as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_type",
+   "description": "Product type (Prescription Pharmaceutical, Biologic, Nonprescription Pharmaceutical, Radiopharmaceutical)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "therapeutic_class",
+   "description": "Therapeutic class, as published. Health Canada last filled it on 2018-04-27; later notices have it empty (checked 13 November 2026).",
+   "type": "string"
+  },
+  {
+   "name": "reason_supplement",
+   "description": "Reason for the supplement, as published (for example a new indication)",
+   "type": "string"
+  },
+  {
+   "name": "reason_submission",
+   "description": "Reason for the submission, as published",
+   "type": "string"
+  },
+  {
+   "name": "with_conditions",
+   "description": "Issued under the NOC with conditions policy (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "brand_names",
+   "description": "Brand names on the NOC",
+   "type": "string"
+  },
+  {
+   "name": "dins",
+   "description": "Drug Identification Numbers on the NOC, as published (can be N/A)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "ingredients",
+   "description": "Medicinal ingredients with strength and unit, as published (for example 'RIVASTIGMINE 9.5 MG per DAY')",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "reference_product",
+   "description": "Canadian reference product, for generic (ANDS/SANDS) submissions",
+   "type": "string"
+  },
+  {
+   "name": "reference_company",
+   "description": "Company of the Canadian reference product",
+   "type": "string"
+  },
+  {
+   "name": "reference_country",
+   "description": "Country of the reference product, as published",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "noc_number"
+ ],
+ "x_inference": {
+  "records": 23861,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "noc_number": [
+   "JSON integers but the name says code/identifier: string"
+  ],
+  "brand_names": [
+   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
+  ]
+ }
+}

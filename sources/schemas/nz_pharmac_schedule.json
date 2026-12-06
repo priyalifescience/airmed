@@ -1,0 +1,205 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "edition",
+   "description": "Schedule edition (month), as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "published",
+   "description": "Publication date of the edition",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "section",
+   "description": "Schedule section: B Community Pharmaceuticals, C Extemporaneously Compounded Preparations and Galenicals, D Special Foods, I National Immunisation Schedule",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "therapeutic_group_code",
+   "description": "PHARMAC therapeutic group code (lowest level); PHARMAC's own hierarchy, not WHO ATC codes",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "therapeutic_group_1",
+   "description": "Therapeutic group, level 1",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "therapeutic_group_2",
+   "description": "Therapeutic group, level 2",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "therapeutic_group_3",
+   "description": "Therapeutic group, level 3",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "chemical",
+   "description": "Chemical (active ingredient) name",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "formulation",
+   "description": "Formulation (form and strength)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "brand",
+   "description": "Brand name",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "pack_id",
+   "description": "Pack id as published: P followed by the Pharmacode",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "nzmt_ctpp_id",
+   "description": "New Zealand Medicines Terminology CTPP id",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "quantity",
+   "description": "Pack quantity",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "multiple",
+   "description": "Dispensing multiple, where given",
+   "type": "integer"
+  },
+  {
+   "name": "subsidy",
+   "description": "Subsidy for the pack, NZ dollars excluding GST",
+   "type": "number"
+  },
+  {
+   "name": "price",
+   "description": "Supplier (manufacturer) price for the pack, NZ dollars excluding GST",
+   "type": "number"
+  },
+  {
+   "name": "alternate_subsidy",
+   "description": "Alternate subsidy, NZ dollars (a higher subsidy sometimes available on Special Authority)",
+   "type": "number"
+  },
+  {
+   "name": "surcharge",
+   "description": "Surcharge per unit, as published",
+   "type": "number"
+  },
+  {
+   "name": "original_pack",
+   "description": "yes when the pack must be dispensed in whole packs (OP)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "cost_brand_source",
+   "description": "yes when no price is currently available and it is supplied by the claimant (CBS)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "sole_supply",
+   "description": "Sole supply status, as published (true or an expiry date)",
+   "type": "date"
+  },
+  {
+   "name": "principal_supply",
+   "description": "Principal supply status, as published (an end date)",
+   "type": "date"
+  },
+  {
+   "name": "to_be_delisted",
+   "description": "Date the brand is to be delisted, if announced",
+   "type": "date"
+  },
+  {
+   "name": "section_29",
+   "description": "yes when the brand is an unapproved medicine supplied under section 29 of the Medicines Act",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "special_authority_forms",
+   "description": "Special Authority form numbers that apply (from the pack's formulation, chemical or therapeutic group)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "rules",
+   "description": "PHARMAC rule codes that apply, as Type or Type:Attribute (for example Special:Subsidy, SpecEnd:Retail, PCT:only, Wastage)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "restricted",
+   "description": "yes when a Special Authority form or a Special, SpecEnd, SpecOnly or PCT rule applies (Airmid Éireann's flag; see rules for the full list)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "pack_id"
+ ],
+ "x_inference": {
+  "records": 2517,
+  "inferred_on": "2026-12-06"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "company",
+   "description": "Company (legal entity, with any 'dba' trading name) the letter was issued to, as FDA lists it; empty when the recipient is or may be an individual (see company_withheld)",
+   "type": "string"
+  },
+  {
+   "name": "company_withheld",
+   "description": "\"yes\" when Airmid blanked the recipient name, URL and case number because the recipient is or may be a person (clinical investigator or IRB subject, credentials such as M.D. or Ph.D., or no sign of an organisation in the name); else \"no\"",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "issuing_office",
+   "description": "FDA centre or office that issued the letter, as FDA lists it (e.g. Center for Drug Evaluation and Research (CDER), Center for Devices and Radiological Health)",
+   "type": "string"
+  },
+  {
+   "name": "subject",
+   "description": "Subject line FDA gives the letter (e.g. CGMP/Finished Pharmaceuticals/Adulterated)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_area",
+   "description": "Human medical product area(s) the letter concerns, derived by Airmid from the issuing office and subject: drugs, biologics, devices",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "letter_issue_date",
+   "description": "Date FDA issued the letter (YYYY-MM-DD)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "posted_date",
+   "description": "Date FDA posted the letter on fda.gov (YYYY-MM-DD)",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "response_letter_date",
+   "description": "Date of the company's posted response letter, if FDA posted one; empty otherwise (a non-empty value is the response letter flag)",
+   "type": "date"
+  },
+  {
+   "name": "closeout_date",
+   "description": "Date of FDA's close-out letter (FDA judged the violations addressed); empty while not closed out",
+   "type": "date"
+  },
+  {
+   "name": "fda_case_number",
+   "description": "FDA case (MARCS-CMS) number taken from the letter's URL; empty when withheld",
+   "type": "string"
+  },
+  {
+   "name": "url",
+   "description": "Letter page on fda.gov; empty when withheld",
+   "type": "string",
+   "format": "uri"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 1768,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

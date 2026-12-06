@@ -1,0 +1,95 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "cis_code",
+   "description": "Code CIS of the medicine; joins fr_bdpm_medicines",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "medicine_name",
+   "description": "Dénomination du médicament, copied from CIS_bdpm.txt for convenience (empty if the CIS is not in the specialities file)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "pharmaceutical_element",
+   "description": "Désignation de l'élément pharmaceutique as published (e.g. comprimé, solution)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "substance_code",
+   "description": "Code de la substance (BDPM substance code, e.g. 42215)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "substance",
+   "description": "Dénomination de la substance as published (French, e.g. ANASTROZOLE); the BDPM gives no ATC code in this file",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "dosage",
+   "description": "Dosage de la substance as published (e.g. 1,00 mg; text, French decimal comma kept)",
+   "type": "string"
+  },
+  {
+   "name": "dosage_reference",
+   "description": "Référence de ce dosage as published (e.g. un comprimé)",
+   "type": "string"
+  },
+  {
+   "name": "component_nature",
+   "description": "Nature du composant: SA = substance active, ST = fraction thérapeutique",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "substance_fraction_link",
+   "description": "Numéro de liaison SA/ST linking an active substance to its therapeutic fraction, as published",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "source_updated",
+   "description": "Update date (YYYY-MM-DD) of the BDPM file this row comes from, as shown on the download page (\"Date de mise à jour\"); kept because the BDPM licence requires the update date to be cited",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 32297,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "substance_fraction_link": [
+   "integers stored as text in JSON: check it is a quantity, not a code"
+  ],
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

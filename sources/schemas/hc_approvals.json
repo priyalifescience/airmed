@@ -1,0 +1,95 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "noc_number",
+   "description": "Notice of Compliance number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "noc_date",
+   "description": "Date of the Notice of Compliance",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "company",
+   "description": "Manufacturer",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "submission_type",
+   "description": "Submission type (NDS = New Drug Submission)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "submission_class",
+   "description": "Submission class",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "product_type",
+   "description": "Product type",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "therapeutic_class",
+   "description": "Therapeutic class, as published. Empty for every NDS approval since 2016: Health Canada's NOC database has not filled noc_therapeutic_class since April 2018 (last filled 2018-04-27, checked 13 November 2026). Kept so the column order does not change.",
+   "type": "string"
+  },
+  {
+   "name": "brand_names",
+   "description": "Brand names",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "ingredients",
+   "description": "Medicinal ingredients",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "with_conditions",
+   "description": "Issued with conditions (yes/no)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "noc_number"
+ ],
+ "x_inference": {
+  "records": 1070,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "noc_number": [
+   "JSON integers but the name says code/identifier: string"
+  ]
+ }
+}

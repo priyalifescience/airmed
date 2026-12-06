@@ -1,0 +1,105 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "year",
+   "description": "Calendar year of the paid month",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "year_month",
+   "description": "Paid month (YYYY-MM), from the resource name and checked against PaidDateMonth of every row in the table. The latest 36 published months are kept (PHS publishes about three months after the month ends)",
+   "type": "yearmonth",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "bnf_chapter",
+   "description": "BNF chapter: first 2 characters of the BNF item code, leading zero dropped (e.g. 2 = Cardiovascular system) to match ni_bso_gp_prescribing. Empty for items PHS publishes without a BNF item code",
+   "type": "string"
+  },
+  {
+   "name": "bnf_section",
+   "description": "BNF section: characters 3-4 of the BNF item code, leading zero dropped",
+   "type": "string"
+  },
+  {
+   "name": "bnf_paragraph",
+   "description": "BNF paragraph: characters 5-6 of the BNF item code, leading zero dropped",
+   "type": "string"
+  },
+  {
+   "name": "bnf_chemical_substance_code",
+   "description": "First 9 characters of the 15-character BNF item code (the BNF chemical substance, e.g. 0212000B0 = atorvastatin); joins with ni_bso_gp_prescribing and nhs_prescription_costs.bnf_chemical_substance_code (names come from those). Empty for dressings and appliances (11-digit appliance codes, chapters 20-23, summed per chapter/section/paragraph) and for items without a BNF code",
+   "type": "string"
+  },
+  {
+   "name": "bnf_presentations",
+   "description": "Number of distinct BNF item codes (presentations: product, strength and form) summed into the row",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "prescriber_locations",
+   "description": "Number of distinct prescriber locations with at least one item in the row that month. GP practices are counted one by one; other prescriber types (e.g. nurses, dentists, hospital prescribers) are published by PHS aggregated to NHS Board level and count once per board",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "items",
+   "description": "Sum of NumberOfPaidItems (prescription items dispensed in the community and paid). Row totals per month are checked against the table total",
+   "type": "integer",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "paid_quantity",
+   "description": "Sum of PaidQuantity (tablets, ml, grams, doses ... as paid); only comparable within one substance and formulation. From May 2023 some formulations (e.g. inhalers) are counted in doses rather than devices (PHS note)",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "gross_ingredient_cost_gbp",
+   "description": "Sum of GrossIngredientCost in GBP, rounded to pence: the cost of the medicines before any discount, as published. PHS notes an anomalous drop for some BNF sections from May 2023",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_natural_key": [
+  "year_month",
+  "bnf_chapter",
+  "bnf_section",
+  "bnf_paragraph",
+  "bnf_chemical_substance_code",
+  "bnf_presentations"
+ ],
+ "x_inference": {
+  "records": 65571,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "bnf_presentations": [
+   "JSON integers but the name says code/identifier: string"
+  ],
+  "_primary_key": [
+   "airmid_row_id; rows are unique on ['year_month', 'bnf_chapter', 'bnf_section', 'bnf_paragraph', 'bnf_chemical_substance_code', 'bnf_presentations'] (some empty where not applicable)"
+  ]
+ }
+}

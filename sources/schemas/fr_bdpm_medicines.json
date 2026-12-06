@@ -1,0 +1,176 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "cis_code",
+   "description": "Code CIS (Code Identifiant de Spécialité), the BDPM identifier of the medicine; joins fr_bdpm_compositions, fr_bdpm_has_opinions and fr_bdpm_availability",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "medicine_name",
+   "description": "Dénomination du médicament as published (name, strength and form, French)",
+   "type": "string"
+  },
+  {
+   "name": "pharmaceutical_form",
+   "description": "Forme pharmaceutique as published",
+   "type": "string"
+  },
+  {
+   "name": "routes",
+   "description": "Voies d'administration as published; several routes are separated by \";\"",
+   "type": "string"
+  },
+  {
+   "name": "authorisation_status",
+   "description": "Statut administratif de l'autorisation de mise sur le marché (AMM), e.g. Autorisation active",
+   "type": "string"
+  },
+  {
+   "name": "authorisation_procedure",
+   "description": "Type de procédure d'AMM, e.g. Procédure nationale, Procédure centralisée, Procédure de reconnaissance mutuelle",
+   "type": "string"
+  },
+  {
+   "name": "marketing_status",
+   "description": "Etat de commercialisation of the medicine, e.g. Commercialisée, Non commercialisée",
+   "type": "string"
+  },
+  {
+   "name": "authorisation_date",
+   "description": "Date d'AMM, converted from DD/MM/YYYY to YYYY-MM-DD",
+   "type": "date"
+  },
+  {
+   "name": "bdm_status",
+   "description": "StatutBdm as published: \"Alerte\" (red icon) or \"Warning disponibilité\" (grey icon); empty for most medicines",
+   "type": "string"
+  },
+  {
+   "name": "eu_authorisation_number",
+   "description": "Numéro de l'autorisation européenne (e.g. EU/1/14/980) for centrally authorised medicines; empty otherwise",
+   "type": "string"
+  },
+  {
+   "name": "holders",
+   "description": "Titulaire(s) of the marketing authorisation as published (companies); several are separated by \";\"",
+   "type": "string"
+  },
+  {
+   "name": "enhanced_monitoring",
+   "description": "Surveillance renforcée (black triangle): Oui or Non",
+   "type": "string"
+  },
+  {
+   "name": "atc_code",
+   "description": "ATC code from the ANSM MITM list (CIS_MITM.txt), the only BDPM file with ATC codes; empty for medicines not on the MITM list (join fr_open_medic or the substance names in fr_bdpm_compositions instead)",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$"
+   },
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "mitm",
+   "description": "true when the medicine is on the ANSM list of medicines of major therapeutic interest (médicaments d'intérêt thérapeutique majeur, MITM)",
+   "type": "boolean"
+  },
+  {
+   "name": "mitm_publication_date",
+   "description": "Date de publication on the MITM list (YYYY-MM-DD); empty when not MITM",
+   "type": "date"
+  },
+  {
+   "name": "cip7_code",
+   "description": "Code CIP7 (7-digit presentation identifier); empty for a medicine without any presentation in the presentations file",
+   "type": "string"
+  },
+  {
+   "name": "cip13_code",
+   "description": "Code CIP13 (13-digit presentation identifier, e.g. 3400949497294); joins fr_open_medic (level CIP13) and fr_bdpm_availability. Empty for a medicine without any presentation",
+   "type": "string"
+  },
+  {
+   "name": "presentation",
+   "description": "Libellé de la présentation (pack description) as published",
+   "type": "string"
+  },
+  {
+   "name": "presentation_status",
+   "description": "Statut administratif de la présentation, e.g. Présentation active",
+   "type": "string"
+  },
+  {
+   "name": "presentation_marketing_status",
+   "description": "Etat de commercialisation de la présentation as declared by the marketing authorisation holder",
+   "type": "string"
+  },
+  {
+   "name": "marketing_declaration_date",
+   "description": "Date de la déclaration de commercialisation, YYYY-MM-DD",
+   "type": "date"
+  },
+  {
+   "name": "hospital_approval",
+   "description": "Agrément aux collectivités (approved for hospital use): oui, non or inconnu as published",
+   "type": "string"
+  },
+  {
+   "name": "reimbursement_rate",
+   "description": "Taux de remboursement as published (e.g. 65%); several rates are separated by \";\"; empty when not reimbursed",
+   "type": "string"
+  },
+  {
+   "name": "price_eur",
+   "description": "Prix du médicament en euro (price excluding the dispensing fee), converted from French notation (\"1,466,29\" = 1466.29); empty when no price is published",
+   "type": "number"
+  },
+  {
+   "name": "public_price_eur",
+   "description": "Prix public France en euro (price including the dispensing fee), converted to a number",
+   "type": "number"
+  },
+  {
+   "name": "dispensing_fee_eur",
+   "description": "Honoraires de dispensation en euro (pharmacist dispensing fee), converted to a number",
+   "type": "number"
+  },
+  {
+   "name": "reimbursement_indications",
+   "description": "Texte présentant les indications ouvrant droit au remboursement when a presentation has several reimbursement rates, as published (may contain <br> line breaks)",
+   "type": "string"
+  },
+  {
+   "name": "specialities_file_updated",
+   "description": "Update date (YYYY-MM-DD) of CIS_bdpm.txt (medicine fields) as shown on the BDPM download page; cited as the BDPM licence requires",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "presentations_file_updated",
+   "description": "Update date (YYYY-MM-DD) of CIS_CIP_bdpm.txt (presentation fields, prices) as shown on the BDPM download page",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "x_primary_key": "airmid_row_id",
+ "x_inference": {
+  "records": 22120,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "_primary_key": [
+   "no natural key: content-derived airmid_row_id (ADS-1 section 4.3)"
+  ]
+ }
+}

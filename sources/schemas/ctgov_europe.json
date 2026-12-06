@@ -1,0 +1,87 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "nct_id",
+   "description": "ClinicalTrials.gov identifier",
+   "type": "string",
+   "constraints": {
+    "pattern": "^NCT\\d{8}$",
+    "required": true
+   },
+   "x_vocabulary": "NCT ID"
+  },
+  {
+   "name": "title",
+   "description": "Brief study title",
+   "type": "string"
+  },
+  {
+   "name": "phases",
+   "description": "Trial phase(s); NA = not applicable",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "overall_status",
+   "description": "Recruitment status as registered",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "lead_sponsor",
+   "description": "Lead sponsor organisation. Blank when ClinicalTrials.gov does not class it as industry, government or network AND the name does not read as an organisation (investigator-led studies often name a person; Airmid never publishes personal names). v1.7: when the name has a personal title or the responsible party is the sponsor-investigator, an organisation word must start a word (so a first name such as Fabio no longer counts as 'bio').",
+   "type": "string"
+  },
+  {
+   "name": "conditions",
+   "description": "Conditions studied",
+   "type": "string"
+  },
+  {
+   "name": "start_date",
+   "description": "Study start date (YYYY-MM or YYYY-MM-DD); only studies starting on or after 2015-01-01 are included",
+   "type": "string",
+   "constraints": {
+    "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+    "required": true
+   }
+  },
+  {
+   "name": "last_update",
+   "description": "Date the record was last updated on ClinicalTrials.gov",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "countries",
+   "description": "European countries (EU-27, United Kingdom, Norway, Iceland, Switzerland, Liechtenstein) with at least one study site, as named by ClinicalTrials.gov; sites elsewhere are not listed",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "nct_id"
+ ],
+ "x_inference": {
+  "records": 114836,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "conditions": [
+   "list with ';' inside an item: kept as string (JSON copy is authoritative)"
+  ],
+  "start_date": [
+   "partial dates (YYYY / YYYY-MM / YYYY-MM-DD) in one column: string + pattern"
+  ]
+ }
+}

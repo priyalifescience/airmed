@@ -1,0 +1,127 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "opinion_number",
+   "description": "EMA opinion number (H-W-..., H/W/... or EMEA/H/W/...)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "medicine_name",
+   "description": "Name of the medicine",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "opinion_status",
+   "description": "EMA opinion status (positive opinion, withdrawn opinion, withdrawn application)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "active_substance",
+   "description": "Active substance(s), separated by ';' as in EMA's file",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "inn",
+   "description": "International non-proprietary name or common name",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "therapeutic_area",
+   "description": "Therapeutic areas (MeSH)",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string"
+  },
+  {
+   "name": "atc_code",
+   "description": "ATC code (human)",
+   "type": "string",
+   "constraints": {
+    "pattern": "^[A-Z](\\d{2}([A-Z]([A-Z](\\d{2})?)?)?)?$",
+    "required": true
+   },
+   "x_vocabulary": "ATC"
+  },
+  {
+   "name": "pharmacotherapeutic_group",
+   "description": "Pharmacotherapeutic group (human), several separated by '; '",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "latest_procedure",
+   "description": "Latest procedure affecting the product information (procedure number)",
+   "type": "string"
+  },
+  {
+   "name": "holder",
+   "description": "Opinion holder (company); blank when withheld (see holder_status) or not given by EMA",
+   "type": "string"
+  },
+  {
+   "name": "opinion_date",
+   "description": "Date of the CHMP opinion",
+   "type": "date"
+  },
+  {
+   "name": "outcome_date",
+   "description": "Date of the latest outcome",
+   "type": "date"
+  },
+  {
+   "name": "url",
+   "description": "EMA page for the opinion",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "first_published",
+   "description": "First published by EMA",
+   "type": "date",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "last_updated",
+   "description": "Last updated by EMA",
+   "type": "date"
+  },
+  {
+   "name": "holder_status",
+   "description": "Empty, or why the holder name was withheld (a name that looks like a person's)",
+   "type": "string"
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "opinion_number"
+ ],
+ "x_inference": {
+  "records": 19,
+  "inferred_on": "2026-12-06"
+ }
+}

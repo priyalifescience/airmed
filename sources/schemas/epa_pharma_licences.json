@@ -1,0 +1,163 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "licence_profile",
+   "description": "EPA licence profile number (the site-level record, e.g. P0004). One row per profile. Scope: profiles whose licence type is Industrial Emissions, IPPC or IPC AND whose published major class of activity is 5.16 (\"The production of pharmaceutical products including intermediates\") or 5.6 (pre-2013 IPC wording: \"The manufacture of pesticides, pharmaceuticals or veterinary products and their intermediates\") of the First Schedule to the EPA Act 1992 as amended, OR whose IED activity is Annex I 4.5 (\"Production of pharmaceutical products including intermediates\"). Biologics and vaccine plants are licensed under 5.16; the EPA has no separate biotechnology class. Class 5.6 also covers pesticide and veterinary manufacture",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "licence_number",
+   "description": "Registration number of the profile's active licence version (e.g. P0004-06)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "licence_type",
+   "description": "Type of the active licence: Industrial Emissions Licence, Integrated Pollution Prevention Control Licence or Integrated Pollution Control Licence",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "licence_status",
+   "description": "Status of the active licence as published by LEAP (e.g. Licensed, Surrendered, Abandoned, Withdrawn)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "licence_substatus",
+   "description": "Sub-status of the active licence as published (e.g. Licensable Activity Commenced); often empty",
+   "type": "string"
+  },
+  {
+   "name": "licensee",
+   "description": "Organisation that holds the licence, as published by LEAP (company names kept as written, including typos)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "site_name",
+   "description": "Licence profile (site) name as published, without the trailing profile number",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "county",
+   "description": "County of the site, as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "town",
+   "description": "Town or city of the site when LEAP publishes one (site record, else profile); empty for most older profiles",
+   "type": "string"
+  },
+  {
+   "name": "eircode_routing_key",
+   "description": "First 3 characters (routing key) of the site Eircode when LEAP publishes a valid Eircode; empty otherwise. The full Eircode is never stored",
+   "type": "string"
+  },
+  {
+   "name": "sector",
+   "description": "EPA sector of the active licence (all rows are Chemicals at the time of collection)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "activity_class",
+   "description": "Major class of activity code under the First Schedule to the EPA Act 1992 as amended (5.16 or 5.6)",
+   "type": "number",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "activity_description",
+   "description": "Wording of the major class of activity as published",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "ied_activity_class",
+   "description": "Industrial Emissions Directive (2010/75/EU) Annex I activity code (4.5) when published; empty for pre-IED IPC/IPPC profiles",
+   "type": "number"
+  },
+  {
+   "name": "ied_activity_description",
+   "description": "Wording of the IED activity as published",
+   "type": "string"
+  },
+  {
+   "name": "nace_code",
+   "description": "NACE Rev. 2 code of the site as recorded by the EPA, without the dot (2110 basic pharmaceutical products, 2120 pharmaceutical preparations, 2014 other organic basic chemicals); empty when not recorded",
+   "type": "string"
+  },
+  {
+   "name": "first_licence_date",
+   "description": "Earliest date of licence among the profile's licence versions (YYYY-MM-DD); empty when no version has a licence date (e.g. withdrawn applications)",
+   "type": "date"
+  },
+  {
+   "name": "current_licence_date",
+   "description": "Date of licence of the active licence version (each new version follows a review or major amendment), YYYY-MM-DD; empty when the active version was never granted",
+   "type": "date"
+  },
+  {
+   "name": "licence_versions",
+   "description": "Number of licence versions LEAP lists for the profile (includes replaced, surrendered, abandoned and withdrawn versions)",
+   "type": "string",
+   "constraints": {
+    "required": true
+   }
+  },
+  {
+   "name": "url",
+   "description": "Licence profile page on the EPA LEAP portal",
+   "type": "string",
+   "format": "uri",
+   "constraints": {
+    "required": true
+   }
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "licence_profile"
+ ],
+ "x_inference": {
+  "records": 52,
+  "inferred_on": "2026-12-06"
+ },
+ "x_review": {
+  "activity_class": [
+   "numbers stored as text in JSON: check it is a quantity, not a code"
+  ],
+  "ied_activity_class": [
+   "numbers stored as text in JSON: check it is a quantity, not a code"
+  ],
+  "licence_versions": [
+   "JSON integers but the name says code/identifier: string"
+  ]
+ }
+}
