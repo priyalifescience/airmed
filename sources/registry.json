@@ -3701,14 +3701,14 @@
    "first_released": "2026-10-21",
    "cadence": "P7D",
    "card": {
-    "motivation": "US FDA drug recalls from openFDA's drug enforcement reports, all years openFDA holds (2004 on), one row per recalled product; product_ndc links a recall to fda_ndc_directory.",
+    "motivation": "US FDA drug recalls from openFDA's drug enforcement reports, all years openFDA holds, one row per recalled product; product_ndc links a recall to fda_ndc_directory.",
     "limitations": "FDA does not update the status of a recall after it has been classified according to its level of hazard. product_ndc, brand_name and generic_name are filled for about one recall in six. Descriptions are cut to 300 characters and reasons to 1,000.",
     "uses_to_avoid": "openFDA: this data should not be used as a method to collect data to issue alerts to the public, nor to track the lifecycle of a recall. \"Do not rely on openFDA to make decisions regarding medical care.\" Not endorsed by the FDA.",
     "personal_data": "Firm street addresses, postal codes, city, state, lot codes, distribution pattern and quantities are dropped. A recalling firm whose name does not read as an organisation is blanked (firm_withheld = yes), and phone numbers and e-mail addresses in the description or reason are replaced by \"[phone removed]\" / \"[e-mail removed]\"."
    },
    "rai": {
     "collection_type": "Secondary data: copied from the publisher's published data files",
-    "timeframe": "All years openFDA holds (2004 on)"
+    "timeframe": "All years openFDA holds"
    },
    "attribution": "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov), drug enforcement reports. Not endorsed by the FDA. openFDA: \"Do not rely on openFDA to make decisions regarding medical care.\"",
    "licence_notes": [

@@ -4,16 +4,24 @@ Copies of each release on Kaggle and Hugging Face make Airmid Éireann easy to f
 scientists. Each mirror links back to the live, weekly-updated release, which stays the source of truth.
 
 The account owner creates the dataset on each platform (we never create accounts or upload on someone's behalf
-without them). Upload the CSV files and `datapackage.json` files from the release zip
-(`tools/data_archive.py` builds it) and use the text below.
+without them). Upload the files from the release zip (`tools/data_archive.py` builds it): per dataset the CSV,
+`datapackage.json`, `schema.json`, `croissant.json`, the dataset card `README.md` and `dictionary.csv`, plus the
+release-level files. The text below is the short form; the generated files are more complete:
+
+- **Kaggle:** `python tools/kaggle_kit.py --dist dist/v1 --out <folder>` writes `kaggle_5_dataset-metadata.json`, a
+  full `dataset-metadata.json` with the release card as description and every column's description and type taken
+  from the schemas (Airmid Data Standard ADS-1, `docs/standard/ADS-1.md`).
+- **Hugging Face:** the release `README.md` is already a dataset card: its YAML header has `license`, `language`,
+  `tags`, `size_categories` and one `configs` entry per dataset (`data_files: <key>/<key>.csv`). Each dataset folder's
+  `README.md` is a card for that dataset alone.
 
 ## Kaggle (`dataset-metadata.json`)
 
 ```json
 {
   "title": "Airmid Eireann: Ireland's Open Pharma Data",
-  "id": "priyalifescience/airmid-eireann-open-pharma-data",
-  "subtitle": "Trials, medicines, shortages, approvals, safety, trade and research for Ireland and Europe",
+  "id": "sreepriyaprasannan/airmid-eireann-irelands-open-pharma-data",
+  "subtitle": "Medicines, trials, shortages, approvals and trade data for Ireland and Europe",
   "description": "Open datasets collected from official publishers (HPRA, EMA, CSO, ClinicalTrials.gov, Eurostat, OECD, CORDIS, OpenAlex, U.S. FDA, Health Canada, MHRA, NIH), each with its source licence. Live weekly copy: https://priyalifescience.com/opendata/airmid/v1/ . Project: https://priyalifescience.com/airmed . Code: https://github.com/priyalifescience/airmed . Cite: DOI 10.5281/zenodo.23336432. Multiple licences, per file: each dataset keeps its source's licence (see each datapackage.json and catalog.json); not all are CC BY 4.0 (e.g. NIH RePORTER is ODbL 1.0; ClinicalTrials.gov, OECD and NTPF data have their own terms, listed in README.md). No personal names or contact details. Not medical advice.",
   "licenses": [{"name": "other"}],
   "keywords": ["health", "medicine", "pharmaceuticals", "clinical trials", "europe", "ireland"]
@@ -25,10 +33,12 @@ without them). Upload the CSV files and `datapackage.json` files from the releas
 ```markdown
 ---
 license: other
+license_name: airmid-per-dataset-licences
+license_link: https://priyalifescience.com/opendata/airmid/v1/catalog.json
 language: [en]
 pretty_name: "Airmid Éireann: Ireland's Open Pharma Data"
 tags: [medicine, pharmaceuticals, clinical-trials, open-data, ireland, europe]
-size_categories: [100K<n<1M]
+size_categories: [1M<n<10M]
 ---
 
 # Airmid Éireann: Ireland's Open Pharma Data

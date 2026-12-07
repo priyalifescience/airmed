@@ -1,0 +1,68 @@
+{
+ "_about": "Known data issues of released datasets that come from the source or from a documented outage, not from Airmid Éireann's processing. tools/quality_audit.py copies each text into quality.json (known_issues of the dataset) and quality.md. kind: \"source_characters\" (characters the source lost; the audit also counts the cells with U+FFFD), \"stale\" (a documented outage: the dataset is reported stale whatever its collection date), \"always_empty\" (a column the publisher leaves blank in every row: accepted by the G8 check for new always-empty columns). Add an entry only for a fact checked against the data and the source, with the date it was checked (checked). Remove it when the source fixes the problem.",
+ "issues": [
+  {
+   "dataset": "fda_drug_recalls",
+   "fields": [
+    "product_description",
+    "reason_for_recall"
+   ],
+   "kind": "source_characters",
+   "checked": "2026-12-04",
+   "text": "Some product descriptions and recall reasons contain U+FFFD, the Unicode replacement character. openFDA prints \"Â¿\" where the FDA's own export lost a non-ASCII character (checked against api.fda.gov on 4 December 2026). Airmid Éireann restores only the degree sign (25 Â¿C becomes 25°C) and shows every other lost character as U+FFFD, because guessing it could change a unit."
+  },
+  {
+   "dataset": "fda_device_recalls",
+   "fields": [
+    "product_description",
+    "reason_for_recall"
+   ],
+   "kind": "source_characters",
+   "checked": "2026-12-04",
+   "text": "Some product descriptions and recall reasons contain U+FFFD, the Unicode replacement character. openFDA prints \"Â¿\" where the FDA's own export lost a non-ASCII character (checked against api.fda.gov on 4 December 2026). Airmid Éireann restores only the degree sign (25 Â¿C becomes 25°C) and shows every other lost character as U+FFFD, because guessing it could change a unit."
+  },
+  {
+   "dataset": "openalex_europe_pharma",
+   "fields": [
+    "title"
+   ],
+   "kind": "source_characters",
+   "checked": "2026-12-04",
+   "text": "A few work titles contain U+FFFD, the Unicode replacement character, exactly as the OpenAlex API delivers them (4 titles when checked against the live API on 4 December 2026): the characters were lost at the source, and the titles are kept as published."
+  },
+  {
+   "dataset": "eea_industrial_emissions_ireland",
+   "fields": [],
+   "kind": "stale",
+   "checked": "2026-12-07",
+   "text": "Not refreshed every week: the EEA DiscoData SQL service answered HTTP 403 to the queries this collector sends on 2, 9 and 16 November 2026, and HTTP 502 or 503 on 30 November and 7 December 2026. The rows are the last good collection, of 23 November 2026 (19,871 rows of the EEA Industrial Reporting database, reporting years 2007-2024)."
+  },
+  {
+   "dataset": "hc_approvals",
+   "fields": [
+    "therapeutic_class"
+   ],
+   "kind": "always_empty",
+   "checked": "2026-11-13",
+   "text": "therapeutic_class is empty in every row: Health Canada's NOC database has not filled noc_therapeutic_class since April 2018 (last filled 2018-04-27, checked 13 November 2026). Kept so the column order does not change."
+  },
+  {
+   "dataset": "ema_psusa",
+   "fields": [
+    "related_medicines"
+   ],
+   "kind": "always_empty",
+   "checked": "2026-11-14",
+   "text": "related_medicines is empty in every row: the key is present in EMA's JSON report, but EMA leaves it blank for every procedure (checked 14 November 2026). Kept so the column order does not change."
+  },
+  {
+   "dataset": "fda_purple_book",
+   "fields": [
+    "exclusivity_expiry"
+   ],
+   "kind": "always_empty",
+   "checked": "2026-11-13",
+   "text": "exclusivity_expiry is empty in every row: the FDA's own monthly file leaves this column blank (checked 13 November 2026, October 2026 file); the reference-product, first-interchangeable and orphan exclusivity dates are in the next three columns. Kept so the column order does not change."
+  }
+ ]
+}

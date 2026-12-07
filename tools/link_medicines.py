@@ -8,6 +8,10 @@ Writes dist/v1/links/:
   llm_suggestions.json         (only with --llm) names the deterministic matcher could not place, with the local
                                model's suggested substance. SUGGESTIONS ONLY: never merged into medicine_links.
 
+  schema.json                  Table Schema (v2) of medicine_links.csv (ADS-1 section 2.1); the CSV also becomes the
+                               "medicine-links" resource of the release's root datapackage.json (CC BY 4.0, Priya
+                               Life Science's own cross-reference)
+
 Matching is deterministic: lower-case, strip salt/ester/hydrate words and dosage noise, split combinations on
 " and ", "/", "+", ",", ";". A substance is kept when it appears in at least two datasets.
 """
@@ -16,10 +20,41 @@ import argparse
 import csv
 import json
 import re
+import sys
 import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from airmed.output import licence_entry, table_resource, write_json  # noqa: E402
+from airmed.schema import TABLESCHEMA_PROFILE  # noqa: E402
+
+LINKS_RESOURCE = "medicine-links"
+LINKS_LICENCE = "CC-BY-4.0"
+# The CSV exactly as main() writes it: list cells are joined with ";" (no space), records_per_dataset holds
+# "<dataset>=<count>" pairs joined with ";".
+LINKS_SCHEMA = {
+    "$schema": TABLESCHEMA_PROFILE,
+    "fields": [
+        {"name": "substance", "type": "string", "constraints": {"required": True},
+         "description": "Active substance name, normalised: lower case, without salt, ester or hydrate words and "
+                        "dosage text"},
+        {"name": "atc_codes", "type": "list", "delimiter": ";", "itemType": "string", "x_vocabulary": "ATC",
+         "description": "Up to 3 ATC codes seen on single-substance EMA or HPRA records for this substance, most "
+                        "frequent first"},
+        {"name": "dataset_count", "type": "integer", "x_unit": "{count}", "constraints": {"minimum": 2},
+         "description": "Number of Airmid datasets the substance appears in"},
+        {"name": "datasets", "type": "list", "delimiter": ";", "itemType": "string",
+         "description": "Keys of the datasets the substance appears in"},
+        {"name": "records_per_dataset", "type": "string",
+         "description": "Records naming the substance per dataset, as <dataset>=<count> pairs joined with \";\""},
+    ],
+    "missingValues": [""],
+    "primaryKey": ["substance"],
+}
 # which field(s) hold active substance names in each dataset
 SUBSTANCE_FIELDS = {
     "ema_medicines": ["inn", "active_substance"],
@@ -66,6 +101,25 @@ def substances(value) -> list:
             if len(n) >= 4 and not n.isdigit():
                 out.append(n)
     return out
+
+
+def add_to_root_package(dist: Path) -> bool:
+    """Add (or replace) the medicine-links table resource in dist/datapackage.json, the release's root Data Package,
+    so its own schema and licence travel with it. False when the release has no root package."""
+    root = Path(dist) / "datapackage.json"
+    if not root.exists():
+        return False
+    pkg = json.loads(root.read_text(encoding="utf-8"))
+    lic = licence_entry(LINKS_LICENCE, {})
+    res = table_resource(LINKS_RESOURCE, "links/medicine_links.csv", Path(dist) / "links" / "medicine_links.csv",
+                         "links/schema.json",
+                         title="Medicine cross-reference: the same active substance across Airmid datasets",
+                         licenses=[lic])
+    pkg["resources"] = [r for r in pkg.get("resources", []) if r.get("name") != LINKS_RESOURCE] + [res]
+    if LINKS_LICENCE not in {x.get("name") for x in pkg.get("licenses", [])}:
+        pkg.setdefault("licenses", []).append(lic)
+    write_json(root, pkg)
+    return True
 
 
 def ask_llm(host, model, names):
@@ -143,6 +197,8 @@ def main(argv=None):
         for r in rows:
             w.writerow([r["substance"], ";".join(r["atc_codes"]), r["dataset_count"], ";".join(r["datasets"]),
                         ";".join(f"{k}={v}" for k, v in r["records"].items())])
+    write_json(out / "schema.json", LINKS_SCHEMA)
+    add_to_root_package(dist)
     print(f"linked {len(rows)} substances across >=2 datasets; "
           f"{sum(1 for r in rows if r['dataset_count'] >= 4)} in 4 or more")
 

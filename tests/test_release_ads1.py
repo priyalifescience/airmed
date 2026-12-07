@@ -38,11 +38,11 @@ OLD_DATASET_KEYS = {"key", "title", "publisher", "licence", "licence_url", "attr
                     "source_endpoint", "browse_url", "records", "retrieved", "fields", "files"}
 OLD_FIELD_KEYS = {"name", "description"}
 OLD_FILE_KEYS = {"format", "url", "sha256", "bytes"}
-# ADS-1 section 2.1 additions available in phase B (croissant_url, card_url, dictionary_url, quality and doi come
-# with later phases; a time span waits for a per-field coverage flag)
+# ADS-1 section 2.1 additions (quality and doi come with later phases; a time span waits for a per-field coverage flag)
 NEW_TOP_KEYS = {"standard", "version", "datapackage_url"}
 NEW_DATASET_KEYS = {"version", "schema_url", "schema_sha256", "primary_key", "field_count", "exact_duplicates_dropped",
-                    "licence_id", "keywords", "spatial", "first_released"}
+                    "licence_id", "keywords", "spatial", "first_released", "card_url", "dictionary_url",
+                    "croissant_url"}
 
 
 def _fixture_module():
@@ -235,6 +235,11 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(temporal(s, header, [["2024-06-30", "", "2024-02", "", "", ""]])["start"], "2024-02")
         self.assertIsNone(temporal(table([{"name": "s", "type": "string"}]), ["s"], [["2020-01-01"]]))
         self.assertIsNone(temporal(s, header, [["", "", "", "", "N/A", ""]]))
+        # until: values that begin after that day (expiry dates, deadlines, typos such as 2924) are left out
+        future = [["2020-05-01", "2026", "", "2924-11-29T00:00:00+00:00", "", ""], ["2027-01-01", "", "", "", "", ""]]
+        self.assertEqual(temporal(s, header, future, until="2026-12-07"),
+                         {"start": "2020-05-01", "end": "2026", "fields": ["d", "y", "m", "t", "p"]})
+        self.assertIsNone(temporal(s, header, [["2027-01-01", "", "", "", "", ""]], until="2026-12-07"))
 
     def test_data_version(self):
         self.assertEqual(data_version("2026-12-07T05:40:00+00:00"), f"{__version__}+data.2026-12-07")
@@ -459,9 +464,23 @@ class TestFixtureRelease(unittest.TestCase):
             self.assertEqual(d["version"], self.catalog["version"])
             self.assertEqual(d["schema_url"], f"https://priyalifescience.com/opendata/airmid/v1/{key}/schema.json")
             self.assertEqual(d["field_count"], len(d["fields"]))
+            base = f"https://priyalifescience.com/opendata/airmid/v1/{key}/"
+            self.assertEqual((d["card_url"], d["dictionary_url"], d["croissant_url"]),
+                             (base + "README.md", base + "dictionary.csv", base + "croissant.json"))
+            self.assertTrue((self.dist / key / "README.md").is_file() and (self.dist / key / "dictionary.csv").is_file())
             self.assertEqual(d["primary_key"], json.loads((self.dist / key / "schema.json").read_text(encoding="utf-8"))["primaryKey"])
             self.assertEqual(d["schema_sha256"], _sha(self.dist / key / "schema.json"), key)
-            self.assertNotIn("temporal", d)  # not before the schemas flag which date columns are coverage
+            # ADS-1 section 5.3: the time span of the date-like fields, values after the release day left out
+            schema = json.loads((self.dist / key / "schema.json").read_text(encoding="utf-8"))
+            header, rows = _read_csv(self.dist / key / f"{key}.csv")
+            span = temporal(schema, header, rows, until=self.catalog["release"][:10])
+            if span is None:
+                self.assertNotIn("temporal", d, key)
+            else:
+                self.assertEqual(d["temporal"], span, key)
+                self.assertLessEqual(d["temporal"]["start"][:10], self.catalog["release"][:10])
+        self.assertEqual(self.entries["ch_specialities_list"]["temporal"]["fields"],
+                         ["first_listed", "valid_from", "valid_to", "last_price_change"])
 
     def test_catalog_top_level_additions(self):
         """ADS-1 section 2.1: the release-level `version` (the data version) and `standard`."""
@@ -482,6 +501,18 @@ class TestFixtureRelease(unittest.TestCase):
         for text in ("`datapackage.json`", "`<dataset>/schema.json`", "`g2.json`", self.catalog["version"]):
             self.assertIn(text, readme)
         self.assertIn('href="hpra_medicines/schema.json"', (self.dist / "index.html").read_text(encoding="utf-8"))
+
+    def test_release_writes_the_docs_outputs(self):
+        """release.build runs airmed.docs_out.write_docs: cards, dictionaries and llms.txt are in the release."""
+        from airmed.docs_out import read_front_matter
+        for name in ("data_dictionary.csv", "DATA_DICTIONARY.md", "llms.txt", "provenance.json"):
+            self.assertTrue((self.dist / name).is_file(), name)
+        meta = read_front_matter((self.dist / "README.md").read_text(encoding="utf-8"))
+        self.assertEqual({c["config_name"] for c in meta["configs"]}, set(self.entries))
+        for key in self.entries:
+            self.assertTrue((self.dist / key / "README.md").is_file(), key)
+            self.assertTrue((self.dist / key / "dictionary.csv").is_file(), key)
+        self.assertIn("`hpra_medicines`", (self.dist / "DATA_DICTIONARY.md").read_text(encoding="utf-8"))
 
 
 class TestReleaseRefusesAndRegenerates(unittest.TestCase):

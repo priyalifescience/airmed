@@ -8,9 +8,20 @@ schema.json (Table Schema v2, typed, from sources/schemas/<key>.json), plus:
   catalog.json        machine-readable index of every dataset (this is the simple API)
   datapackage.json    Data Package v2 for the whole release: one table resource per dataset CSV
   g2.json             the G2 gate summary: per dataset, rows, exact duplicates dropped, type and key errors, placeholders
-  DATA_DICTIONARY.md  every field of every dataset, described
-  README.md           how to use and cite the release
-  CHANGELOG.md        record counts compared with the previous release
+  data_dictionary.csv every field of every dataset, one row per field (airmed/docs_out.py, as are the next four)
+  DATA_DICTIONARY.md  every field of every dataset, described (kept for existing links)
+  README.md           the release card: how to use and cite the release, every licence condition
+  llms.txt            a short guide to the folder for language-model agents
+  <key>/README.md and <key>/dictionary.csv   the dataset card and its fields
+  CHANGELOG.md        record counts compared with the previous release, then the schema changes (gate G7)
+  provenance.json     per dataset: source, collection time, collector code, changes made (tools/provenance.py)
+
+After the release, the weekly run (tools/weekly.sh, ADS-1 section 7.2) adds, in this order: links/ (tools/
+link_medicines.py), croissant.json and <key>/croissant.json (tools/croissant.py), quality.json and quality.md with
+gate G8 (tools/quality_audit.py; exit 2 = do not publish; it also writes each dataset's score into catalog.json as
+"quality"), the cards again with this release's quality findings
+(python -m airmed.docs_out), then dcat.jsonld and dcat.ttl (tools/dcat.py, last: it gives the byte size of each
+croissant.json it links and links quality.json).
 
 ADS-1 steps (Airmid Data Standard v1, sections 4.3 and 7.2):
   - exact duplicate rows (every cell equal) are dropped, first copy kept, from the CSV and the JSON copy alike, and
@@ -25,7 +36,10 @@ ADS-1 steps (Airmid Data Standard v1, sections 4.3 and 7.2):
     misses are reported, never refused (ADS-1 section 5.1: code-pattern conformance is a validity ratio);
   - datapackage.json and schema.json of every dataset are written again from the current registry and schema, so a
     licence or schema fix reaches the release without collecting again; catalog.json gives the sha256 of each
-    schema.json (schema_sha256) next to the hashes of the data files.
+    schema.json (schema_sha256) next to the hashes of the data files;
+  - G7: the schemas are compared with the release being replaced (tools/schema_diff.py): a removed, renamed or
+    incompatibly retyped field or a primary-key change refuses the release unless the MAJOR version went up;
+    additions are listed in CHANGELOG.md.
 
 Safety: the release is refused if any approved source is missing, if a dataset fails its privacy re-check, if a
 dataset's CSV and JSON copies disagree (row count, or any value of any row: the JSON copy must hold the CSV's rows in
@@ -47,12 +61,13 @@ from pathlib import Path
 
 from . import __version__
 from .collectors import ALL
+from .docs_out import write_docs
 from .output import (CONTRIBUTOR_TITLE, DATAPACKAGE_PROFILE, HOMEPAGE, data_version, datapackage,
                      licence_entry, licence_metadata, licence_tokens, source_file_date, write_json)
 from .privacy import EMAIL_RE, PHONE_RE
 from .registry import approved_source, held_sources, licence_refs, load_registry
 from .schema import (ROW_ID, copies_disagree, exact_duplicate_rows, json_list_problems, load_schema, public_schema,
-                     row_ids, validate_table)
+                     row_ids, temporal, validate_table)
 
 LICENCE_SUMMARY = ("Multiple licences: each dataset keeps the licence of its source (see its datapackage.json and "
                    "catalog.json); they are not all CC BY 4.0.")
@@ -72,6 +87,19 @@ class ReleaseRefused(Exception):
     pass
 
 
+def _tool(name: str):
+    """A module of the repository's tools/ folder: release steps kept out of the runtime package (the G7 schema diff,
+    provenance). The release runs from the repository, so a missing file refuses it rather than skip a gate."""
+    import importlib.util
+    path = Path(__file__).resolve().parent.parent / "tools" / f"{name}.py"
+    if not path.exists():
+        raise ReleaseRefused(f"{path} not found (the release runs from the repository: tools/ holds gate G7)")
+    spec = importlib.util.spec_from_file_location(f"_airmid_tools_{name}", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 # Served with the files on the website: static only, no site rewrites, no directory listing, readable by other apps.
 HTACCESS = """# Static open-data files (Airmid Éireann release)
 RewriteEngine Off
@@ -81,7 +109,10 @@ AddType text/csv .csv
 AddType text/markdown .md
 AddType application/x-bibtex .bib
 AddType application/x-research-info-systems .ris
-AddCharset utf-8 .csv .json .md .html .bib .ris
+AddType application/ld+json .jsonld
+AddType text/turtle .ttl
+AddType text/plain .txt
+AddCharset utf-8 .csv .json .md .html .bib .ris .jsonld .ttl .txt
 <IfModule mod_headers.c>
   Header set Access-Control-Allow-Origin "*"
   Header set Cache-Control "public, max-age=3600"
@@ -163,6 +194,16 @@ def _write_csv(path: Path, header: list, rows, extra: tuple = None) -> None:
             w.writerows(list(row) + [v] for row, v in zip(rows, values))
 
 
+def _rows(n: int) -> str:
+    return f"{n:,} {'row' if n == 1 else 'rows'}"
+
+
+def _placeholder_text(undeclared: dict, limit: int = 5) -> str:
+    """Undeclared placeholders as people read them: 'recall_number: "N/A" in 1 row; ...'."""
+    return "; ".join(f"{name}: " + ", ".join(f'"{v}" in {_rows(c)}' for v, c in vals.items())
+                     for name, vals in list(undeclared.items())[:limit])
+
+
 def _example_text(fields: dict, limit: int = 5) -> str:
     parts = []
     for name, e in list(fields.items())[:limit]:
@@ -211,32 +252,32 @@ def g2_check(key: str, schema: dict, header, rows, records=None, max_ratio: floa
         detail = _example_text(type_fields) if type_fields else ""
         if list_cells:
             detail += (", " if detail else "") + f"list items containing ';' in {sorted(lists)}"
-        refuse.append(f"{type_rows:,} rows with type errors ({share}): {detail}")
+        refuse.append(f"{_rows(type_rows)} with type errors ({share}): {detail}")
     if pk_bad > limit:
         refuse.append(f"primary key {pk['fields']}: {pk['repeats']:,} repeats and {pk['empty']:,} empty ({share}; "
                       f"e.g. {pk['examples'][:2]})")
     undeclared = {name: e["undeclared_placeholders"] for name, e in rep["fields"].items()
                   if e.get("undeclared_placeholders")}
     ph_rows = rep["rows_with_undeclared_placeholders"]
-    ph_text = "; ".join(f"{name} {vals}" for name, vals in list(undeclared.items())[:5])
+    ph_text = _placeholder_text(undeclared)
     if ph_rows > limit:
-        refuse.append(f"{ph_rows:,} rows with new placeholders ({share}; declare a legacy placeholder as field "
+        refuse.append(f"{_rows(ph_rows)} with new placeholders ({share}; declare a legacy placeholder as field "
                       f"missingValues, a real code in x_missing_meaning): {ph_text}")
     if refuse:
         raise ReleaseRefused(f"{key}: G2: " + "; ".join(refuse))
     warnings = []
     if type_rows:
-        warnings.append(f"{type_rows:,} rows with type errors (at most {max_ratio:.1%} of {n:,} rows): "
+        warnings.append(f"{_rows(type_rows)} with type errors (at most {max_ratio:.1%} of {n:,} rows): "
                         + (_example_text(type_fields) or f"list items containing ';' in {sorted(lists)}"))
     if pk_bad:
         warnings.append(f"primary key {pk['fields']}: {pk['repeats']:,} repeats and {pk['empty']:,} empty "
                         f"(at most {max_ratio:.1%} of {n:,} rows)")
     if ph_rows:
-        warnings.append(f"{ph_rows:,} rows with new placeholders not declared in the schema (at most "
+        warnings.append(f"{_rows(ph_rows)} with new placeholders not declared in the schema (at most "
                         f"{max_ratio:.1%} of {n:,} rows): {ph_text}")
     if rep["rows_with_pattern_errors"]:
         pattern_fields = {name: e for name, e in with_errors.items() if "pattern" in e.get("by_reason", {})}
-        warnings.append(f"{rep['rows_with_pattern_errors']:,} rows with a pattern miss (reported, not refused): "
+        warnings.append(f"{_rows(rep['rows_with_pattern_errors'])} with a pattern miss (reported, not refused): "
                         + _example_text(pattern_fields))
     nk = rep.get("natural_key")
     if nk and not nk["unique"]:
@@ -350,6 +391,9 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
         if key in previous and previous[key]["records"] and n < previous[key]["records"] * (1 - MAX_SHRINK):
             raise ReleaseRefused(f"{key}: {n} records, down from {previous[key]['records']} (more than {int(MAX_SHRINK*100)}% smaller)")
         g2[key] = g2_check(key, schema, header, rows, records, max_error_ratio, dropped=len(drop))
+        # ADS-1 section 5.3 (dct:temporal): the earliest and latest value of the date-like fields, leaving out values
+        # after the release day (expiry dates, deadlines and typos are not the period the data covers)
+        span = temporal(schema, header, rows, until=now[:10])
 
         out = staged / key
         out.mkdir()
@@ -413,11 +457,13 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
             "files": [{"format": fmt, "url": f"{base_url}{key}/{name}", "sha256": _sha(out / name), "bytes": (out / name).stat().st_size}
                       for fmt, name in (("csv", f"{key}.csv"), ("json", f"{key}.json"), ("datapackage", "datapackage.json"))],
             # ADS-1 additions (new keys only: the keys above are read by the website and the tools)
-            # (no time span yet: a min/max over every date column mixes coverage with expiry dates and source typos,
-            # so it waits for a per-field coverage flag in the schemas; ADS-1 section 5.3 temporal is phase D)
             "version": version,
             "schema_url": f"{base_url}{key}/schema.json",
             "schema_sha256": _sha(out / "schema.json"),
+            # written by docs_out (card, dictionary, below) and tools/croissant.py (weekly run, ADS-1 section 7.2)
+            "card_url": f"{base_url}{key}/README.md",
+            "dictionary_url": f"{base_url}{key}/dictionary.csv",
+            "croissant_url": f"{base_url}{key}/croissant.json",
             "primary_key": pub.get("primaryKey", []),
             "field_count": len(pub["fields"]),
             "exact_duplicates_dropped": len(drop),
@@ -426,6 +472,8 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
             "spatial": list(source.get("spatial") or []),
             "first_released": source.get("first_released") or ("" if key in previous else now[:10]),
         })
+        if span:  # {"start", "end", "fields"}: values as written (a year stays "2008"); no date-like field: no key
+            datasets[-1]["temporal"] = span
         before = previous.get(key, {}).get("records")
         changes.append(f"| `{key}` | {before if before is not None else 'new'} | {n} |")
 
@@ -455,41 +503,23 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
     }
     (staged / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    dd = ["# Airmid Éireann: data dictionary", "", f"Release {now}. Every field of every dataset.", ""]
-    for d in datasets:
-        dd += [f"## `{d['key']}`: {d['title']}", "", f"Publisher: {d['publisher']}. Licence: [{d['licence']}]({d['licence_url']}).",
-               f"Attribution: {d['attribution']}", *(f"Licence note: {n}" for n in d["licence_notes"]),
-               f"Records: {d['records']:,}", "", "| Field | Description |", "|---|---|"]
-        dd += [f"| `{f['name']}` | {f['description']} |" for f in d["fields"]]
-        dd.append("")
-    (staged / "DATA_DICTIONARY.md").write_text("\n".join(dd), encoding="utf-8")
-
-    readme = [
-        "# Airmid Éireann: Ireland's Open Pharma Data Project", "",
-        "Open datasets on medicines, clinical trials, approvals, shortages and the pharma industry, collected by",
-        "[Priya Life Science](https://priyalifescience.com/airmed) from official public sources.", "",
-        f"Release: {now}", "", f"Data version: {version} (standard: {STANDARD})", "", "## Files", "",
-        "- `catalog.json`: every dataset with its source, licence, record count, fields and file links (the simple API)",
-        "- `datapackage.json`: Frictionless Data Package (v2) for the whole release, one table per dataset",
-        "- `<dataset>/<dataset>.csv` and `.json`: the data",
-        "- `<dataset>/datapackage.json`: Frictionless Data Package (v2) for one dataset",
-        "- `<dataset>/schema.json`: Table Schema (v2) of the CSV: field types, units, missing values and primary key",
-        "- `g2.json`: release check per dataset (rows, exact duplicate rows dropped, type, key and placeholder checks)",
-        "- `DATA_DICTIONARY.md`: every field described", "", "## Licence and credit", "",
-        LICENCE_SUMMARY + " The licence, its link and the attribution to use are listed for every dataset in",
-        "`catalog.json`, `DATA_DICTIONARY.md` and the dataset's `datapackage.json`. Please credit the original source and",
-        '"Airmid Éireann, Priya Life Science". Nothing here is medical advice.', "",
-        *(["## Licence conditions and disclaimers", "",
-           "These datasets carry conditions or notices that their publishers require to be passed on with the data:", ""]
-          + [line for d in datasets if d["licence_notes"]
-             for line in (f"### `{d['key']}`: {d['title']}", "", *(f"- {n}" for n in d["licence_notes"]), "")]
-          if any(d["licence_notes"] for d in datasets) else []),
-        "## Cite", "",
-        f"Priya Life Science ({now[:4]}). Airmid Éireann: Ireland's Open Pharma Data Project. {base_url}catalog.json", "",
-    ]
-    (staged / "README.md").write_text("\n".join(readme), encoding="utf-8")
+    # ADS-1 text outputs (sections 2 and 9, airmed/docs_out.py): <key>/dictionary.csv and <key>/README.md (the dataset
+    # card), data_dictionary.csv, DATA_DICTIONARY.md (kept for existing links), the release README.md and llms.txt.
+    # quality.json does not exist yet here: the weekly run writes it (tools/quality_audit.py) and then runs
+    # `python -m airmed.docs_out --dist dist/v1`, so the cards of the published release list its findings.
+    write_docs(staged, catalog, base_url=base_url, schema_dir=schema_dir)
     (staged / "CHANGELOG.md").write_text("\n".join([f"# Release {now}", "", "| Dataset | Previous records | Records |", "|---|---|---|", *changes, ""]),
                                          encoding="utf-8")
+
+    # G7 (ADS-1 section 7.2) against the release being replaced, then provenance.json (ADS-1 section 2.1)
+    schema_diff = _tool("schema_diff")
+    g7 = schema_diff.diff(schema_diff.load_release(dist), schema_diff.load_release(staged), g2=g2, held=held)
+    if g7["result"] == "refused":
+        raise ReleaseRefused(f"G7: {len(g7['incompatible'])} incompatible schema change(s) without a MAJOR version "
+                             f"change: " + "; ".join(g7["incompatible"][:10]))
+    with open(staged / "CHANGELOG.md", "a", encoding="utf-8") as f:
+        f.write("\n" + "\n".join(schema_diff.changelog_lines(g7)))
+    _tool("provenance").write(staged, started=now, registry=registry)
 
     # Citation files for reference managers (Zotero, Mendeley, EndNote, LaTeX).
     year, day = now[:4], now[:10]
@@ -519,4 +549,5 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
     staged.rename(dist)
     return {"dist": str(dist), "datasets": len(datasets), "records": sum(d["records"] for d in datasets),
             "held": sorted(k for k in held if k in ALL), "version": version, "g2": g2_doc["result"],
-            "g2_warnings": warnings, "exact_duplicates_dropped": g2_doc["exact_duplicates_dropped"]}
+            "g2_warnings": warnings, "exact_duplicates_dropped": g2_doc["exact_duplicates_dropped"],
+            "g7": g7["result"]}

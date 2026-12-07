@@ -120,6 +120,8 @@ def main(argv=None) -> int:
               + (f" (held, not released: {', '.join(res['held'])})" if res.get("held") else ""))
         print(f"ok    data version {res['version']}; G2 {res['g2']}: {res['exact_duplicates_dropped']} exact duplicate "
               f"rows dropped, {len(res['g2_warnings'])} warnings (g2.json)")
+        if res.get("g7"):
+            print(f"ok    G7 schema diff: {res['g7']} (CHANGELOG.md)")
         for w in res["g2_warnings"]:
             print(f"warn  {w}")
         return 0

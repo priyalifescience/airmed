@@ -242,11 +242,13 @@ def _span(ftype: str, v: str):
     return v[:10], v[:10]  # date, datetime (the calendar date as written; the offset is not applied)
 
 
-def temporal(schema: dict, header, rows) -> "dict | None":
+def temporal(schema: dict, header, rows, until: str = None) -> "dict | None":
     """The time span of a table: the earliest and latest value over its date, datetime, year and yearmonth fields
     (values that are missing or do not fit their type are left out). {"start", "end", "fields"}: start and end are
     the winning values as written (a year stays "2008"); fields lists the fields looked at. None when the table has
-    no such field or no value in them. Values are compared by the days they cover (the year 2024 ends on 31 Dec)."""
+    no such field or no value in them. Values are compared by the days they cover (the year 2024 ends on 31 Dec).
+    until (YYYY-MM-DD): values that begin after that day are left out too (expiry dates, deadlines, planned dates
+    and typos such as 2924 lie in the future of a collection; they are not the period the data covers)."""
     header = list(header)
     pos = {h: i for i, h in reversed(list(enumerate(header)))}
     root_missing = tuple(schema.get("missingValues", [""]))
@@ -265,6 +267,8 @@ def temporal(schema: dict, header, rows) -> "dict | None":
             if v in missing or (check is not None and check(v) is not None):
                 continue
             first, last = _span(ftype, v)
+            if until is not None and first > until:
+                continue
             if lo is None or first < lo[0]:
                 lo = (first, v)
             if hi is None or last > hi[0]:

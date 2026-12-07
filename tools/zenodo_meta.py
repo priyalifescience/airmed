@@ -1,16 +1,39 @@
 """Regenerate .zenodo.json (the text Zenodo shows for each GitHub release) from the live catalog.json.
 
-    python tools/zenodo_meta.py [--version 1.2.1]
+    python tools/zenodo_meta.py --version 1.9.0 [--catalog <url or local catalog.json>] [--out <file>]
 
 Run it before tagging a release, so the Zenodo record lists every dataset with its record count, grouped by topic.
+It only writes a file; it never uploads anything (Zenodo reads .zenodo.json when the GitHub release is published).
+
+DataCite metadata (ADS-1 section 1, DataCite 4.x through Zenodo's deposit fields):
+  related_identifiers  the existing entries, plus isSupplementTo the GitHub repository and isDocumentedBy the
+                       Airmid Data Standard (docs/standard/ADS-1.md)
+  subjects             the EU data themes of the released datasets (registry "themes"), each with its EU
+                       Publications Office authority URI, most used first
+  dates                Collected: the earliest and latest collection date of the datasets in the catalog
 """
 import argparse
 import html
 import json
+import sys
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from airmed.docs_out import REPO_URL, STANDARD_DOC_URL, THEME_LABELS, THEME_URI  # noqa: E402
+
 BASE = "https://priyalifescience.com/opendata/airmid/v1/"
+REGISTRY = ROOT / "sources" / "registry.json"
+ZENODO_JSON = ROOT / ".zenodo.json"
+# Related identifiers every record gets (Zenodo relation names, DataCite relationType in camel case).
+RELATED = [
+    {"identifier": REPO_URL, "relation": "isSupplementTo", "resource_type": "software"},
+    {"identifier": STANDARD_DOC_URL, "relation": "isDocumentedBy", "resource_type": "other"},
+]
 GROUPS = [
     ("Clinical trials", ["ctgov_ireland", "ctgov_europe", "ctgov_india", "ctgov_china"]),
     ("Medicines and approvals", ["hpra_medicines", "ema_medicines", "ema_orphans", "eu_orphan_exclusivity", "ema_prime",
@@ -42,12 +65,48 @@ GROUPS = [
 ]
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--version", required=True)
-    ap.add_argument("--catalog", default=BASE + "catalog.json")
-    a = ap.parse_args(argv)
-    cat = json.load(urllib.request.urlopen(a.catalog, timeout=60))
+def read_catalog(where: str) -> dict:
+    """catalog.json from a local path or a URL."""
+    p = Path(where)
+    if not str(where).startswith(("http://", "https://")) and p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    with urllib.request.urlopen(where, timeout=60) as r:
+        return json.load(r)
+
+
+def related_identifiers(existing=None) -> list:
+    """The existing related identifiers, then RELATED; one entry per (identifier, relation)."""
+    out, seen = [], set()
+    for r in list(existing or []) + RELATED:
+        k = (r.get("identifier"), r.get("relation"))
+        if k not in seen:
+            seen.add(k)
+            out.append(dict(r))
+    return out
+
+
+def subjects(catalog: dict, sources: dict) -> list:
+    """Zenodo subjects for the EU data themes of the catalog's datasets (registry "themes"), most used first: term
+    = the theme's English label, identifier = its authority URI."""
+    count = Counter(t for d in catalog.get("datasets", []) for t in (sources.get(d["key"]) or {}).get("themes") or [])
+    return [{"term": THEME_LABELS.get(t, t), "identifier": THEME_URI + t, "scheme": "url"}
+            for t, _ in sorted(count.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
+def collected_dates(catalog: dict) -> list:
+    """[{start, end, type "Collected", description}] over the datasets' collection dates ([] when none)."""
+    days = sorted(str(d.get("retrieved", ""))[:10] for d in catalog.get("datasets", []) if d.get("retrieved"))
+    if not days:
+        return []
+    return [{"start": days[0], "end": days[-1], "type": "Collected",
+             "description": "Collection dates of the datasets in this release (each dataset's retrieved time is "
+                            "in catalog.json)."}]
+
+
+def build(z: dict, cat: dict, version: str, sources: dict) -> dict:
+    """The .zenodo.json content: `z` (the current file) with description, version, keywords and the DataCite
+    fields regenerated from the catalog and the registry."""
+    z = dict(z)
     ds = {d["key"]: d for d in cat["datasets"]}
     total = sum(int(d["records"]) for d in ds.values())
     day = cat["release"][:10]
@@ -56,8 +115,9 @@ def main(argv=None):
     parts = [
         f"<p><strong>Airmid Éireann</strong> is the open-data project of Priya Life Science. It collects public records on "
         f"medicines, clinical trials, approvals, shortages, safety, trade, spending and research for Ireland, compared with Europe and the world "
-        f"from official publishers, checks them, and releases them as CSV and JSON with each source's licence, a data "
-        f"dictionary, checksums and DCAT-AP metadata.</p>",
+        f"from official publishers, checks them, and releases them as CSV and JSON with each source's licence, typed "
+        f"schemas, a data dictionary, dataset cards, checksums and DCAT-AP metadata, following the Airmid Data "
+        f'Standard (<a href="{STANDARD_DOC_URL}">ADS-1</a>).</p>',
         f"<p>This software release contains the collectors and release builder. The data release of {day} holds "
         f"<strong>{len(ds)} datasets and {total:,} records</strong>, refreshed weekly at "
         f'<a href="{BASE}">priyalifescience.com/opendata/airmid/v1</a> '
@@ -72,16 +132,37 @@ def main(argv=None):
                  "the licence of its source (listed in catalog.json and each datapackage.json); they are not all CC BY 4.0. "
                  "This software is EUPL-1.2. Not medical advice. Project page: "
                  '<a href="https://priyalifescience.com/airmed">priyalifescience.com/airmed</a>.</p>')
-    p = Path(__file__).resolve().parent.parent / ".zenodo.json"
-    z = json.loads(p.read_text(encoding="utf-8"))
     z["description"] = "".join(parts)
-    z["version"] = a.version
+    z["version"] = version
     z.pop("publication_date", None)  # Zenodo uses the GitHub release date
     kw = set(z.get("keywords", []))
     kw |= {"open data", "Europe", "Canada", "patents", "drug spending", "pharmacovigilance", "DCAT-AP"}
     z["keywords"] = sorted(kw, key=str.lower)
-    p.write_text(json.dumps(z, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-    print(f".zenodo.json: version {a.version}, {len(ds)} datasets, {total:,} records, {len(z['description'])} chars")
+    z["related_identifiers"] = related_identifiers(z.get("related_identifiers"))
+    subj = subjects(cat, sources)
+    if subj:
+        z["subjects"] = subj
+    dates = collected_dates(cat)
+    if dates:
+        z["dates"] = dates
+    return z
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--version", required=True)
+    ap.add_argument("--catalog", default=BASE + "catalog.json", help="URL or local path of catalog.json")
+    ap.add_argument("--zenodo", default=str(ZENODO_JSON), help="the .zenodo.json to start from")
+    ap.add_argument("--out", help="where to write (default: the --zenodo file)")
+    ap.add_argument("--registry", default=str(REGISTRY))
+    a = ap.parse_args(argv)
+    cat = read_catalog(a.catalog)
+    sources = json.loads(Path(a.registry).read_text(encoding="utf-8")).get("sources", {})
+    z = build(json.loads(Path(a.zenodo).read_text(encoding="utf-8")), cat, a.version, sources)
+    out = Path(a.out or a.zenodo)
+    out.write_text(json.dumps(z, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"{out.name}: version {a.version}, {len(cat['datasets'])} datasets, "
+          f"{sum(int(d['records']) for d in cat['datasets']):,} records, {len(z['description'])} chars")
 
 
 if __name__ == "__main__":
