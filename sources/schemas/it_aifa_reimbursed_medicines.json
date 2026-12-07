@@ -34,6 +34,9 @@
     "required": true,
     "pattern": "[A-Z0-9]{3}"
    },
+   "x_missing_meaning": {
+    "NAN": "An AIFA equivalence group code like the others (equivalence_group_description names the group), not missing data"
+   },
    "x_vocabulary": "AIFA equivalence group code",
    "x_reviewed": true
   },
@@ -150,6 +153,7 @@
   "Key: aic_code (AIC pack code, 9 digits with leading zeros, unique).",
   "Prices: x_currency EUR, minimum 0 (all positive). No x_unit on prices: they are per pack or per cubic metre of medical oxygen (price_unit column).",
   "atc_code: empty on 195 packs that are not in AIFA's register; one value is a level-1 code ('N', AIC 050973015, omaveloxolone), which the ATC pattern allows.",
-  "in_transparency_list: boolean with trueValues [\"yes\"] / falseValues [\"no\"] (empty for Class H), exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are)."
+  "in_transparency_list: boolean with trueValues [\"yes\"] / falseValues [\"no\"] (empty for Class H), exactly the text the CSV and the JSON copy hold (ADS-1 integration rule: every two-valued flag column is a boolean, as spec 4.2 names the *_withheld flags and as hc_recalls, fda_drug_recalls and nz_pharmac_schedule already are).",
+  "equivalence_group_code 'NAN' (1 row, AIC 045590039, group 'ATEZOLIZUMAB 1.875MG 1 UNITA' USO PARENTERALE') is a real three-character group code, not a pandas NaN: x_missing_meaning, so the release gate does not count it as a placeholder (scan of the 1.8.1 candidate data, 2026-12-07)."
  ]
 }

@@ -4,7 +4,12 @@ Standard library only, like the rest of the runtime package (the external valida
 
     load_schema(key)            the schema file with field descriptions merged from the registry field_docs
     public_schema(key, extra)   the schema as published: internal review keys stripped, release-time columns appended
+    string_schema(names)        all-string fallback for a dataset without a schema file (held sources, tests)
     validate_table(s, hdr, rows) cell types, formats, constraints, missing values, primary key, list-delimiter safety
+    exact_duplicate_rows(h, rows) positions of the rows that repeat an earlier row exactly (dropped by the release)
+    copies_disagree(h, rows, recs) the first row where the JSON copy's record differs from the CSV row (or None)
+    temporal(s, hdr, rows)      earliest and latest value over the date, datetime, year and yearmonth fields (not
+                                published: over every date column it mixes coverage with expiry dates and typos)
     validate_dataset(s, csv, js) validate_table on the CSV plus the list-item check on the JSON copy (the G2 form)
     json_list_problems(s, recs) list items that contain ";" (only the JSON copy shows an item that contains "; ")
     row_id(values_by_field)     the content-derived airmid_row_id (ADS-1 section 4.3)
@@ -25,14 +30,20 @@ optional "x_natural_key". Two more root keys go only with "x_primary_key":
       file's update date) left out of the canonical row, so airmid_row_id stays the same while the row's own content
       is unchanged.
 The types describe the CSV exactly as written today. The JSON copy holds the collector's values: lists are real lists
-there, but some numbers and booleans are text and some missing values are "" rather than null (phase B decides
-whether the schema covers the CSV only or the JSON copy is normalised).
+there, but some numbers and booleans are text and some missing values are "" rather than null. The schema covers the
+CSV only (ADS-1 section 3: the CSV is the contract); the JSON copy is published untyped, with the same rows.
 
 Patterns are written without ^ and $: Table Schema patterns follow XML Schema regular expressions, which always match
 the whole value (this module uses re.fullmatch, frictionless-py anchors them itself). The published Table Schema 2.0
 JSON profile (datapackage.org/profiles/2.0/tableschema.json, read 2026-12-06) has no "list" field type although the
 v2 specification defines it, so a plain JSON-Schema check of a schema with a list field against its own "$schema"
 fails; validate with frictionless-py (G3), which accepts list fields.
+
+Placeholders (ADS-1 section 3: missing is an empty cell; legacy placeholders are declared as field missingValues with
+x_airmid_placeholder_until; the gate refuses new ones): validate_table reports, per string or list field, the whole
+cells that look like a placeholder for missing (PLACEHOLDER_WORDS, compared after strip() and lower()) and that the
+field declares neither as a missing value nor in x_missing_meaning (a real code such as Namibia "NA"). The release
+treats them like type errors: above G2_MAX_ERROR_RATIO of a dataset's rows it refuses, below it warns.
 """
 
 import csv
@@ -101,6 +112,30 @@ SPDX_ALLOWED = frozenset({  # SPDX ids for open data licences that Airmid source
     "CC-BY-4.0", "CC-BY-3.0", "CC-BY-SA-4.0", "CC0-1.0", "ODbL-1.0", "ODC-By-1.0", "PDDL-1.0",
     "OGL-UK-2.0", "OGL-UK-3.0", "OGL-Canada-2.0", "etalab-2.0", "NLOD-1.0", "NLOD-2.0",
 })
+# The full name of each allowed id, as the SPDX License List gives it (licenses.json, version 3.29.0 of 2026-09-16):
+# the licence title in the Data Packages (ADS-1 section 2.1: each licence with name, path and title).
+SPDX_TITLES = {
+    "CC-BY-4.0": "Creative Commons Attribution 4.0 International",
+    "CC-BY-3.0": "Creative Commons Attribution 3.0 Unported",
+    "CC-BY-SA-4.0": "Creative Commons Attribution Share Alike 4.0 International",
+    "CC0-1.0": "Creative Commons Zero v1.0 Universal",
+    "ODbL-1.0": "Open Data Commons Open Database License v1.0",
+    "ODC-By-1.0": "Open Data Commons Attribution License v1.0",
+    "PDDL-1.0": "Open Data Commons Public Domain Dedication & License 1.0",
+    "OGL-UK-2.0": "Open Government Licence v2.0",
+    "OGL-UK-3.0": "Open Government Licence v3.0",
+    "OGL-Canada-2.0": "Open Government Licence - Canada",
+    "etalab-2.0": "Etalab Open License 2.0",
+    "NLOD-1.0": "Norwegian Licence for Open Government Data (NLOD) 1.0",
+    "NLOD-2.0": "Norwegian Licence for Open Government Data (NLOD) 2.0",
+}
+
+# Text that stands for a missing value (the null words of the 2026-11-09 Airmid quality audit), compared with a cell
+# after strip() and lower(). A field declares the ones it keeps: as legacy missingValues or, for a real code that
+# looks like one (ClinicalTrials.gov phase "NA", Eurostat partner "NA" = Namibia), in x_missing_meaning.
+PLACEHOLDER_WORDS = frozenset({"nan", "none", "null", "n/a", "na", "-", "--", "?", "unknown", "not available", "nil",
+                               "#n/a"})
+_PLACEHOLDER_MAX_LEN = 24  # longer cells are not looked at (the longest word plus a few surrounding spaces fits)
 LICENSE_REF_RE = re.compile(r"LicenseRef-airmid-[A-Za-z0-9][A-Za-z0-9.-]*")
 _LEI_RE = re.compile(r"[A-Z0-9]{18}[0-9]{2}")
 
@@ -148,13 +183,17 @@ def _strip(obj: dict) -> dict:
     return {k: v for k, v in obj.items() if k not in INTERNAL_KEYS}
 
 
-def public_schema(key: str, extra_fields=(), schema_dir=None, sources: dict = None) -> dict:
+def public_schema(key: str, extra_fields=(), schema_dir=None, sources: dict = None, with_row_id: bool = True) -> dict:
     """The schema as published in schema.json and the data packages.
 
     Internal review keys are stripped; `extra_fields` (release-time columns such as <column>_org_group, as field
     dicts or bare names for string columns) are appended in order. When the dataset has no natural key
     ("x_primary_key": "airmid_row_id"), the primary key becomes ["airmid_row_id"] and that column is appended last
-    unless `extra_fields` already places it."""
+    unless `extra_fields` already places it.
+
+    with_row_id=False describes a collected CSV (out/<key>/, written by output.write_dataset), which does not have
+    the release-time airmid_row_id column yet: the column is not appended and a dataset without a natural key gets
+    no primaryKey (its x_natural_key and the other x_ rules stay)."""
     s = load_schema(key, schema_dir, sources)
     fields = [_strip(f) for f in s.get("fields", [])]
     names = {f["name"] for f in fields}
@@ -168,18 +207,71 @@ def public_schema(key: str, extra_fields=(), schema_dir=None, sources: dict = No
         names.add(f["name"])
         fields.append(f)
     derived = s.get("x_primary_key") == ROW_ID
-    if derived and ROW_ID not in names:
+    if derived and with_row_id and ROW_ID not in names:
         fields.append(row_id_field(s))
     out = {}
     for k, v in s.items():
         if k in INTERNAL_KEYS:
             continue
         if k == "x_primary_key":
-            if derived:
+            if derived and with_row_id:
                 out["primaryKey"] = [ROW_ID]
             continue
         out[k] = fields if k == "fields" else v
     return out
+
+
+def string_schema(field_names) -> dict:
+    """A Table Schema that types every column as string: the fallback for a dataset without a schema file (only a
+    held source or a test can get here; approved_source refuses an approved source without one)."""
+    return {"$schema": TABLESCHEMA_PROFILE, "fields": [{"name": n, "type": "string"} for n in field_names],
+            "missingValues": [""]}
+
+
+TEMPORAL_TYPES = ("date", "datetime", "year", "yearmonth")
+
+
+def _span(ftype: str, v: str):
+    """(first day, last day) as YYYY-MM-DD that a valid value of a date-like type covers."""
+    if ftype == "year":
+        return v + "-01-01", v + "-12-31"
+    if ftype == "yearmonth":
+        y, m = int(v[:4]), int(v[5:7])
+        last = 29 if m == 2 and y % 4 == 0 and (y % 100 != 0 or y % 400 == 0) else _DAYS[m - 1]
+        return v + "-01", f"{v}-{last:02d}"
+    return v[:10], v[:10]  # date, datetime (the calendar date as written; the offset is not applied)
+
+
+def temporal(schema: dict, header, rows) -> "dict | None":
+    """The time span of a table: the earliest and latest value over its date, datetime, year and yearmonth fields
+    (values that are missing or do not fit their type are left out). {"start", "end", "fields"}: start and end are
+    the winning values as written (a year stays "2008"); fields lists the fields looked at. None when the table has
+    no such field or no value in them. Values are compared by the days they cover (the year 2024 ends on 31 Dec)."""
+    header = list(header)
+    pos = {h: i for i, h in reversed(list(enumerate(header)))}
+    root_missing = tuple(schema.get("missingValues", [""]))
+    cols = []
+    for f in schema.get("fields", []):
+        ftype = f.get("type", "string")
+        if ftype in TEMPORAL_TYPES and f.get("name") in pos:
+            missing, _, check = compile_field(f, root_missing)
+            cols.append((pos[f["name"]], ftype, missing, check))
+    if not cols:
+        return None
+    lo = hi = None  # (YYYY-MM-DD, value)
+    for row in rows:
+        for i, ftype, missing, check in cols:
+            v = row[i] if i < len(row) else ""
+            if v in missing or (check is not None and check(v) is not None):
+                continue
+            first, last = _span(ftype, v)
+            if lo is None or first < lo[0]:
+                lo = (first, v)
+            if hi is None or last > hi[0]:
+                hi = (last, v)
+    if lo is None:
+        return None
+    return {"start": lo[1], "end": hi[1], "fields": [header[i] for i, _, _, _ in cols]}
 
 
 def row_id_field(schema: dict = None) -> dict:
@@ -224,6 +316,41 @@ def csv_value(v) -> str:
 
 def _digest(values_in_name_order) -> bytes:
     return hashlib.sha256(_US.join(values_in_name_order).encode("utf-8")).digest()
+
+
+def exact_duplicate_rows(header, rows) -> list:
+    """0-based positions of the rows that repeat an earlier row exactly (every cell equal), in order: the rows the
+    release drops (ADS-1 section 4.3; the first copy is kept). Rows are compared as validate_table compares them."""
+    header = list(header)
+    order = sorted(range(len(header)), key=lambda i: (header[i], i))
+    seen, dups = set(), []
+    for n, row in enumerate(rows):
+        h = int.from_bytes(_digest([row[i] if i < len(row) else "" for i in order])[:16], "big")
+        if h in seen:
+            dups.append(n)
+        else:
+            seen.add(h)
+    return dups
+
+
+def copies_disagree(header, rows, records) -> "dict | None":
+    """None when every JSON record, written as the CSV writes it (csv_value), equals the CSV row at the same position
+    in every column of `header`; else the first difference: {row (1-based), field, csv, json} (field None when the
+    record is not an object). Give the CSV rows and the JSON copy's records as collected, before any row is dropped:
+    the release removes duplicate rows from both copies by position, so they must hold the same rows in the same
+    order. Keys of a record that are not in the header are not compared, nor are surplus cells of a ragged row (G2
+    refuses ragged rows); a missing cell compares as ""."""
+    header = list(header)
+    for n, (row, rec) in enumerate(zip(rows, records), 1):
+        if not isinstance(rec, dict):
+            return {"row": n, "field": None, "csv": None, "json": _short(str(rec))}
+        for i, name in enumerate(header):
+            v = rec.get(name)
+            text = v if v.__class__ is str else csv_value(v)
+            cell = row[i] if i < len(row) else ""
+            if text != cell:
+                return {"row": n, "field": name, "csv": _short(cell), "json": _short(text)}
+    return None
 
 
 def row_id(row_values_by_field: dict, exclude=(), occurrence: int = 1) -> str:
@@ -413,15 +540,21 @@ def validate_cell(field: dict, value: str, root_missing=("",)):
 
 class _Stats:
     __slots__ = ("name", "idx", "missing", "required", "check", "type", "errors", "n_missing", "placeholders",
-                 "examples", "seen", "unsafe", "unsafe_mark", "delimiter", "unsafe_examples")
+                 "examples", "seen", "unsafe", "unsafe_mark", "delimiter", "unsafe_examples", "by_reason", "scan",
+                 "meaning", "undeclared")
 
     def __init__(self, field, idx, root_missing):
         self.name, self.idx, self.type = field["name"], idx, field.get("type", "string")
         self.missing, self.required, self.check = compile_field(field, root_missing)
         self.errors = self.n_missing = self.unsafe = 0
-        self.placeholders, self.examples, self.seen, self.unsafe_examples = {}, [], set(), []
+        self.placeholders, self.examples, self.seen, self.unsafe_examples, self.by_reason = {}, [], set(), [], {}
         self.delimiter = field.get("delimiter", LIST_DELIMITER) if self.type == "list" else None
         self.unsafe_mark = (self.delimiter.strip() or self.delimiter) if self.delimiter else None
+        # undeclared placeholders: only text columns (in a typed column a placeholder is already a type error)
+        self.scan = self.type in ("string", "list")
+        meaning = field.get("x_missing_meaning")
+        self.meaning = frozenset(meaning) if isinstance(meaning, dict) else frozenset()
+        self.undeclared = {}
 
 
 def _short(v: str, limit: int = 200) -> str:
@@ -436,8 +569,14 @@ def validate_table(schema: dict, header, rows, max_examples: int = 5) -> dict:
     counted (exact_duplicates.kept = true) and validated like any row, and each copy gets its own airmid_row_id
     (see row_ids). Report:
       rows, exact_duplicates {count, examples, kept}, ragged_rows {count, examples}, header_ok (+ header_problems),
-      fields {name: {type, errors, examples [{row, value, reason}], missing, placeholders?}} (row = 1-based data row),
-      errors (cells), rows_with_errors,
+      fields {name: {type, errors, by_reason?, examples [{row, value, reason}], missing, placeholders?}} (row =
+          1-based data row; by_reason counts the errors per reason when there are any),
+      errors (cells), rows_with_errors, rows_with_type_errors (rows with an error other than "pattern": type,
+          format, required, minimum or maximum), rows_with_pattern_errors (rows with a pattern miss; ADS-1 section
+          5.1 treats code-pattern conformance as a validity ratio, so the release does not refuse on it),
+      rows_with_undeclared_placeholders (rows with a string or list cell that is a PLACEHOLDER_WORDS word the field
+          declares neither as missing nor in x_missing_meaning; per field: fields[name].undeclared_placeholders
+          {value: count}, and placeholders {value: count} counts the declared legacy ones),
       pk {fields, content_derived, unique, repeats, empty, examples}: unique means every row has a non-empty key
           that no earlier row has; content_derived when the key is airmid_row_id computed here (column not present),
       natural_key {fields, unique, repeats, examples} when the schema declares x_natural_key,
@@ -483,7 +622,8 @@ def validate_table(schema: dict, header, rows, max_examples: int = 5) -> dict:
     ragged = {"count": 0, "examples": []}
     pk_rep = {"repeats": 0, "empty": 0, "examples": []}
     nat_rep = {"repeats": 0, "examples": []}
-    total_errors = rows_with_errors = 0
+    total_errors = rows_with_errors = rows_with_type_errors = rows_with_pattern_errors = rows_with_undeclared = 0
+    words, max_len = PLACEHOLDER_WORDS, _PLACEHOLDER_MAX_LEN
 
     n = 0
     for n, row in enumerate(rows, 1):
@@ -503,7 +643,7 @@ def validate_table(schema: dict, header, rows, max_examples: int = 5) -> dict:
         else:
             seen_rows.add(h)
 
-        bad = False
+        bad = bad_type = bad_pattern = undeclared = False
         for s in stats:
             v = row[s.idx]
             if v in s.missing:
@@ -514,19 +654,33 @@ def validate_table(schema: dict, header, rows, max_examples: int = 5) -> dict:
                     reason = "required"
                 else:
                     continue
-            elif s.check is None:
-                continue
             else:
+                if s.scan and len(v) <= max_len and v.strip().lower() in words and v not in s.meaning:
+                    s.undeclared[v] = s.undeclared.get(v, 0) + 1
+                    undeclared = True
+                if s.check is None:
+                    continue
                 reason = s.check(v)
                 if reason is None:
                     continue
             s.errors += 1
+            s.by_reason[reason] = s.by_reason.get(reason, 0) + 1
             bad = True
+            if reason == "pattern":
+                bad_pattern = True
+            else:
+                bad_type = True
             if len(s.examples) < max_examples and (v, reason) not in s.seen:
                 s.seen.add((v, reason))
                 s.examples.append({"row": n, "value": _short(v), "reason": reason})
         if bad:
             rows_with_errors += 1
+            if bad_type:
+                rows_with_type_errors += 1
+            if bad_pattern:
+                rows_with_pattern_errors += 1
+        if undeclared:
+            rows_with_undeclared += 1
         for s in lists:
             v = row[s.idx]
             if s.unsafe_mark in v and s.unsafe_mark in v.replace(s.delimiter, ""):
@@ -578,13 +732,20 @@ def validate_table(schema: dict, header, rows, max_examples: int = 5) -> dict:
             out_fields[f["name"]] = {"type": f.get("type", "string"), "absent": True, "errors": 0, "examples": []}
             continue
         entry = {"type": s.type, "errors": s.errors, "examples": s.examples, "missing": s.n_missing}
+        if s.by_reason:
+            entry["by_reason"] = dict(sorted(s.by_reason.items()))
         if s.placeholders:
             entry["placeholders"] = dict(sorted(s.placeholders.items(), key=lambda kv: -kv[1]))
+        if s.undeclared:
+            entry["undeclared_placeholders"] = dict(sorted(s.undeclared.items(), key=lambda kv: -kv[1]))
         out_fields[s.name] = entry
         total_errors += s.errors
     report["fields"] = out_fields
     report["errors"] = total_errors
     report["rows_with_errors"] = rows_with_errors
+    report["rows_with_type_errors"] = rows_with_type_errors
+    report["rows_with_pattern_errors"] = rows_with_pattern_errors
+    report["rows_with_undeclared_placeholders"] = rows_with_undeclared
     if pk_idx is not None or derived:
         report["pk"] = {"fields": [ROW_ID] if derived else pk, "content_derived": derived,
                         "unique": pk_rep["repeats"] == 0 and pk_rep["empty"] == 0, **pk_rep}

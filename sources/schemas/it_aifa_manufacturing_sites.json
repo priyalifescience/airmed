@@ -21,6 +21,9 @@
    "constraints": {
     "pattern": "[A-Z]{2,3}"
    },
+   "x_missing_meaning": {
+    "NA": "Napoli (the province code of rows with town NAPOLI and other Campania towns): a province code, not missing data"
+   },
    "x_vocabulary": "Italian province code (sigla)",
    "x_reviewed": true
   },
@@ -73,6 +76,7 @@
   "inferred_on": "2026-12-06"
  },
  "x_decisions": [
-  "No primary key: the collector merges rows that are identical without the street, so company + town + province + region + site_type + list_date is unique by construction, but town (6 rows), province (1) and region (1) can be empty; airmid_row_id with that x_natural_key."
+  "No primary key: the collector merges rows that are identical without the street, so company + town + province + region + site_type + list_date is unique by construction, but town (6 rows), province (1) and region (1) can be empty; airmid_row_id with that x_natural_key.",
+  "province 'NA' (21 rows, region Campania, towns such as NAPOLI, SANT'ANTIMO and ERCOLANO) is the code of the province of Napoli: x_missing_meaning, so the release gate does not count it as a placeholder (scan of the 1.8.1 candidate data, 2026-12-07)."
  ]
 }

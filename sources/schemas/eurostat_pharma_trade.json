@@ -43,6 +43,9 @@
    "constraints": {
     "required": true
    },
+   "x_missing_meaning": {
+    "NA": "Namibia (the partner column gives \"Namibia\" on these rows): a partner country code, not missing data"
+   },
    "x_vocabulary": "Eurostat Comext partner code",
    "x_reviewed": true
   },
@@ -90,6 +93,7 @@
  "x_decisions": [
   "Primary key freq + period + reporter_code + partner_code + flow (the SDMX series key plus time; product SITC 54 and the euro indicator are fixed). The labels reporter and partner follow their codes, so they are left out of the key the inference proposed.",
   "period: mixed annual (YYYY, freq A) and monthly (YYYY-MM, freq M) periods: string + pattern; freq gives the precision.",
-  "partner_code: country codes plus groupings (WORLD, EXT_EU27_2020, INT_EU27_2020, EXT_EA, EXT_EA21, EXT_EU, INT_EA, INT_EA21, INT_EU); no pattern."
+  "partner_code: country codes plus groupings (WORLD, EXT_EU27_2020, INT_EU27_2020, EXT_EA, EXT_EA21, EXT_EU, INT_EA, INT_EA21, INT_EU); no pattern.",
+  "partner_code 'NA' (386 rows) is Namibia, as the partner column says on every one of them: x_missing_meaning, so the release gate does not count it as a placeholder (scan of the 1.8.1 candidate data, 2026-12-07)."
  ]
 }

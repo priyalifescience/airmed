@@ -86,6 +86,11 @@
    "type": "list",
    "delimiter": "; ",
    "itemType": "string",
+   "missingValues": [
+    "",
+    "Unknown"
+   ],
+   "x_airmid_placeholder_until": "2.0.0",
    "x_reviewed": true
   },
   {
@@ -133,7 +138,7 @@
  "x_decisions": [
   "Primary key: licence_number + product_name (the pair ADS-1 section 4.3 names for hpra), unique and never empty in all 10,300 rows after the 1 exact duplicate row (EU/1/25/1947/001-002, RIULVY) is dropped. licence_number alone repeats 4 times: EU/1/22/1699/001-004 are listed under two product names (Qdenga and its descriptive vaccine name).",
   "active_substances: a list in the JSON copy, but 4 substance names in 3 records contain ';' themselves (e.g. 'Neisseria meningitidis serogroup b recombinant lipoprotein (rlp2086; sub family a)', 'RECOMBINANT HUMAN BETA GLUCURONIDASE; RHGUS'), so the '; '-joined CSV cell cannot be split safely: type string; the JSON copy is authoritative.",
-  "Legacy placeholders that mean missing, declared as field missingValues with x_airmid_placeholder_until 2.0.0 (data unchanged): market_status 'Unknown' (4,583 rows), dispensing_status '*** AWAITING VALUE ***' (4 rows), legal_basis 'Not Currently Available' (130 rows). market_status and dispensing_status are therefore not required.",
+  "Legacy placeholders that mean missing, declared as field missingValues with x_airmid_placeholder_until 2.0.0 (data unchanged): market_status 'Unknown' (4,583 rows), dispensing_status '*** AWAITING VALUE ***' (4 rows), legal_basis 'Not Currently Available' (130 rows), routes 'Unknown' (2 rows, KIVEXA and Beromun; added 2026-12-07 from a scan of the 1.8.1 candidate data, so the release gate does not count it as a new placeholder). market_status and dispensing_status are therefore not required.",
   "supply_status 'Not applicable' (3 rows) is an HPRA status value: x_missing_meaning, not a missing value.",
   "atc_codes: ATC codes as published, including 4 ATCvet codes starting with Q (QL02BB04, QC07FB12, QG03AC10, QC08CA13; allowed and documented for hpra by ADS-1 section 5.1); no pattern because Table Schema has no pattern constraint for list fields.",
   "licence_number: no pattern. PA/PPA/TR/HOR/HOA/DPR national numbers and EU numbers with ranges and commas (e.g. 'EU/1/25/1947/001-002', 'EU/1/01/185/045, 057', 'EU/1/01/172/4-5,7-8'), plus irregular published forms such as 'EU/1//06/343/01', 'EU/1/14/920 /001-003', 'EU/1/10/659/001-002&8-10' and 'EMEA/H/D/000002'.",

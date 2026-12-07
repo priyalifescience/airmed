@@ -1,0 +1,4151 @@
+{
+"_about": "A few real records of every approved Airmid dataset, copied unchanged from a full collection (already through the privacy guard), for the offline fixture release (tests/make_fixture_release.py). Not a release; do not cite.",
+"copied_from": {
+"folder": "out",
+"newest_retrieved": "2026-12-04T10:21:26+00:00",
+"copied": "2026-12-06T14:55:14+00:00"
+},
+"datasets": {
+"ch_specialities_list": {
+"records": [
+{
+"trademark": "Milupa GA 1",
+"dosage_form_strength": "Bébé",
+"substances": "",
+"atc": "",
+"marketing_authorisation_holder": "Nutricia SA",
+"product_type": "",
+"it_code": "",
+"it_group": "",
+"cost_share_pct": "10",
+"pack_size": "500 g",
+"gtin": "5016533092226",
+"ex_factory_price_chf": "",
+"retail_price_chf": "",
+"supply_category": "",
+"list_type": "GGML",
+"limitation": "no",
+"first_listed": "2010-04-01",
+"valid_from": "2010-04-01",
+"valid_to": "",
+"last_price_change": "",
+"last_price_change_type": "",
+"marketing_authorisation_numbers": "",
+"foph_dossier_number": ""
+},
+{
+"trademark": "Torasemid Spirig HC",
+"dosage_form_strength": "Tabl 5 mg",
+"substances": "Torasemidum",
+"atc": "C03CA04",
+"marketing_authorisation_holder": "Spirig HealthCare AG",
+"product_type": "G",
+"it_code": "05.01.",
+"it_group": "Diuretica",
+"cost_share_pct": "10",
+"pack_size": "100 Stk",
+"gtin": "7680689240046",
+"ex_factory_price_chf": "5.37",
+"retail_price_chf": "15.1",
+"supply_category": "B",
+"list_type": "SL",
+"limitation": "no",
+"first_listed": "2026-11-01",
+"valid_from": "2026-11-01",
+"valid_to": "2028-10-31",
+"last_price_change": "2026-11-01",
+"last_price_change_type": "SLAUFNAHME",
+"marketing_authorisation_numbers": "68924004",
+"foph_dossier_number": "22177"
+}
+]
+},
+"cz_sukl_medicines": {
+"records": [
+{
+"sukl_code": "0229228",
+"name": "VIGIL",
+"strength": "100MG",
+"form": "Tablet",
+"pack": "60",
+"route": "Oral use",
+"marketing_authorisation_holder": "Teva B.V., Haarlem",
+"holder_country": "NL",
+"registration_status_code": "B",
+"registration_number": "06/208/99-C",
+"procedure": "CMS",
+"atc": "N06BA07",
+"substances": "MODAFINIL",
+"dispensing_code": "R",
+"supplied_last_6_months": "no",
+"product_type": "CH",
+"valid_until": "300929",
+"unlimited_validity": "no"
+},
+{
+"sukl_code": "5700076",
+"name": "PKU EXPLORE 5",
+"strength": "",
+"form": "",
+"pack": "",
+"route": "Oral use",
+"marketing_authorisation_holder": "",
+"holder_country": "",
+"registration_status_code": "P",
+"registration_number": "",
+"procedure": "",
+"atc": "V06XX",
+"substances": "",
+"dispensing_code": "",
+"supplied_last_6_months": "no",
+"product_type": "",
+"valid_until": "",
+"unlimited_validity": "no"
+}
+]
+},
+"cz_sukl_supply_notices": {
+"records": [
+{
+"sukl_code": "0125910",
+"name": "ROWIREN",
+"pack_detail": "CRM 90G",
+"registration_status_code": "N",
+"atc": "V11",
+"notice_type": "start",
+"effective_from": "2019-07-03",
+"notified_on": "2019-08-02",
+"latest": "no",
+"replacement_sukl_code": "",
+"replacement_note": "",
+"reason": "",
+"expected_resumption": ""
+},
+{
+"sukl_code": "0265022",
+"name": "RESELIGO",
+"pack_detail": "3,6MG IMP ISP 1",
+"registration_status_code": "R",
+"atc": "L02AE03",
+"notice_type": "interruption",
+"effective_from": "2025-01-21",
+"notified_on": "2024-12-16",
+"latest": "no",
+"replacement_sukl_code": "0231859",
+"replacement_note": "dle indikací",
+"reason": "přeprodej",
+"expected_resumption": "2025-05-30"
+}
+]
+},
+"ctgov_ireland": {
+"records": [
+{
+"nct_id": "NCT00312208",
+"title": "Docetaxel in Breast Cancer",
+"phases": [
+"PHASE3"
+],
+"overall_status": "COMPLETED",
+"lead_sponsor": "Sanofi",
+"conditions": [
+"Breast Cancer"
+],
+"start_date": "2001-11",
+"last_update": "2013-12-30"
+},
+{
+"nct_id": "NCT02356081",
+"title": "eSMART Trial to Evaluate ASyMS",
+"phases": [
+"NA"
+],
+"overall_status": "COMPLETED",
+"lead_sponsor": "",
+"conditions": [
+"Cancer"
+],
+"start_date": "2015-02",
+"last_update": "2021-05-26"
+}
+]
+},
+"hpra_medicines": {
+"records": [
+{
+"licence_number": "EMEA/H/D/000002",
+"product_name": "Steen solution",
+"holder": "Det Norske Veritas Certification AS",
+"authorised_date": "2005-10-13",
+"product_type": "HM",
+"market_status": "Unknown",
+"registration_status": "AU",
+"dosage_form": "Not assigned",
+"atc_codes": [],
+"active_substances": [
+"Human serum albumin"
+],
+"routes": [],
+"dispensing_status": [
+"*** AWAITING VALUE ***"
+],
+"supply_status": "",
+"legal_basis": "Not Currently Available"
+},
+{
+"licence_number": "PPA2306/032/001",
+"product_name": "Midon 2.5 mg Tablets",
+"holder": "Originalis B.V.",
+"authorised_date": "2024-03-15",
+"product_type": "HM",
+"market_status": "Unknown",
+"registration_status": "AU",
+"dosage_form": "Tablet",
+"atc_codes": [
+"C01CA",
+"C01CA17"
+],
+"active_substances": [
+"Midodrine hydrochloride"
+],
+"routes": [
+"Oral use"
+],
+"dispensing_status": [
+"Product subject to prescription which may be renewed (B)"
+],
+"supply_status": "Supply through pharmacies only",
+"legal_basis": "Not Currently Available"
+}
+]
+},
+"ema_shortages": {
+"records": [
+{
+"medicine": "Emend",
+"inn": "",
+"status": "Shortage ongoing",
+"therapeutic_area": [],
+"forms": "",
+"strengths": "80 mg ;125 mg",
+"alternatives_available": "",
+"start_date": "06/11/2026",
+"expected_resolution": "",
+"first_published": "06/11/2026",
+"last_updated": "",
+"url": "https://www.ema.europa.eu/en/medicines/human/shortages/emend-0"
+},
+{
+"medicine": "Visudyne",
+"inn": "verteporfin",
+"status": "Shortage ongoing",
+"therapeutic_area": [
+"Myopia, Degenerative",
+"Macular Degeneration"
+],
+"forms": "Powder for solution for infusion",
+"strengths": "15 mg",
+"alternatives_available": "Yes",
+"start_date": "01/05/2020",
+"expected_resolution": "2027",
+"first_published": "08/11/2021",
+"last_updated": "04/09/2026",
+"url": "https://www.ema.europa.eu/en/medicines/human/shortages/visudyne"
+}
+]
+},
+"ema_medicines": {
+"records": [
+{
+"ema_product_number": "EMEA/H/C/002104",
+"medicine_name": "Joicela",
+"inn": "",
+"active_substance": "",
+"status": "Application withdrawn",
+"holder": "Novartis",
+"atc_code": "",
+"therapeutic_area": [],
+"authorisation_date": "",
+"orphan": "no",
+"biosimilar": "no",
+"generic": "no",
+"conditional_approval": "no",
+"exceptional_circumstances": "no",
+"accelerated_assessment": "no",
+"prime": "no",
+"advanced_therapy": "no",
+"additional_monitoring": "no",
+"url": "https://www.ema.europa.eu/en/medicines/human/EPAR/joicela",
+"last_updated": "2011-05-27"
+},
+{
+"ema_product_number": "EMEA/H/C/003912",
+"medicine_name": "Cinqaero",
+"inn": "reslizumab",
+"active_substance": "reslizumab",
+"status": "Authorised",
+"holder": "Teva B.V.",
+"atc_code": "R03DX08",
+"therapeutic_area": [
+"Asthma"
+],
+"authorisation_date": "2016-08-15",
+"orphan": "no",
+"biosimilar": "no",
+"generic": "no",
+"conditional_approval": "no",
+"exceptional_circumstances": "no",
+"accelerated_assessment": "no",
+"prime": "no",
+"advanced_therapy": "no",
+"additional_monitoring": "no",
+"url": "https://www.ema.europa.eu/en/medicines/human/EPAR/cinqaero",
+"last_updated": "2025-04-11"
+}
+]
+},
+"ema_orphans": {
+"records": [
+{
+"eu_designation_number": "EU/3/15/1521",
+"medicine_name": "Garsun",
+"active_substance": "artesunate",
+"intended_use": "Treatment of malaria",
+"status": "Positive",
+"designation_date": "2015-07-28",
+"related_ema_product_number": "EMEA/H/C/005718",
+"url": "https://www.ema.europa.eu/en/medicines/human/orphan-designations/eu-3-15-1521",
+"last_updated": "2020-06-08"
+},
+{
+"eu_designation_number": "EU/3/18/2055",
+"medicine_name": "",
+"active_substance": "",
+"intended_use": "Treatment of glioma",
+"status": "Positive",
+"designation_date": "2018-08-24",
+"related_ema_product_number": "",
+"url": "https://www.ema.europa.eu/en/medicines/human/orphan-designations/eu-3-18-2055",
+"last_updated": ""
+}
+]
+},
+"fda_shortages": {
+"records": [
+{
+"package_ndc": "0641-6000-10",
+"generic_name": "Lorazepam Injection",
+"company_name": "Hikma Pharmaceuticals USA, Inc.",
+"presentation": "Ativan, Injection, 2 mg/1 mL (NDC 0641-6000-10)",
+"dosage_form": "Injection",
+"therapeutic_category": [
+"Neurology"
+],
+"status": "Current",
+"availability": "Unavailable",
+"shortage_reason": "Other",
+"initial_posting_date": "2018-09-05",
+"update_date": "2026-10-14",
+"discontinued_date": ""
+},
+{
+"package_ndc": "0074-2340-30",
+"generic_name": "Ritonavir Tablet",
+"company_name": "AbbVie Inc.",
+"presentation": "Norvir, Tablet, 100 mg (NDC 0074-2340-30)",
+"dosage_form": "Tablet",
+"therapeutic_category": [
+"Antiviral"
+],
+"status": "To Be Discontinued",
+"availability": "",
+"shortage_reason": "",
+"initial_posting_date": "2026-07-24",
+"update_date": "2026-07-24",
+"discontinued_date": "2026-07-24"
+}
+]
+},
+"fda_approvals": {
+"records": [
+{
+"application_number": "NDA211155",
+"application_type": "NDA",
+"sponsor_name": "SECURA",
+"brand_names": [
+"COPIKTRA"
+],
+"active_ingredients": [
+"DUVELISIB"
+],
+"dosage_forms": [
+"CAPSULE"
+],
+"routes": [
+"ORAL"
+],
+"approval_date": "2018-09-24",
+"review_priority": "PRIORITY",
+"submission_class": "Efficacy"
+},
+{
+"application_number": "ANDA071857",
+"application_type": "ANDA",
+"sponsor_name": "MYLAN",
+"brand_names": [],
+"active_ingredients": [],
+"dosage_forms": [],
+"routes": [],
+"approval_date": "1987-07-17",
+"review_priority": "",
+"submission_class": ""
+}
+]
+},
+"hc_approvals": {
+"records": [
+{
+"noc_number": 37160,
+"noc_date": "2026-03-23",
+"company": "APOTEX INC",
+"submission_type": "NDS",
+"submission_class": "Other",
+"product_type": "Biologic",
+"therapeutic_class": "",
+"brand_names": [
+"DENOZA"
+],
+"ingredients": [
+"DENOSUMAB"
+],
+"with_conditions": "no"
+},
+{
+"noc_number": 37133,
+"noc_date": "2026-03-11",
+"company": "APOTEX INC",
+"submission_type": "NDS",
+"submission_class": "Other",
+"product_type": "Biologic",
+"therapeutic_class": "",
+"brand_names": [
+"IDENOS"
+],
+"ingredients": [
+"DENOSUMAB"
+],
+"with_conditions": "no"
+}
+]
+},
+"cso_pharma_exports": {
+"records": [
+{
+"month": "2015-11",
+"country_code": "MT",
+"country": "Malta",
+"exports_eur_thousand": 87.0
+},
+{
+"month": "2020-04",
+"country_code": "IN",
+"country": "India",
+"exports_eur_thousand": 12.0
+}
+]
+},
+"nih_ireland": {
+"records": [
+{
+"project_number": "5U01MH109499-05",
+"fiscal_year": 2020,
+"organisation": "TRINITY COLLEGE DUBLIN",
+"city": "DUBLIN",
+"award_usd": 154482,
+"institute": "NIMH",
+"activity_code": "U01",
+"project_title": "6/7 Psychiatric Genomics Consortium finding actionable variation",
+"project_start": "2016-07-01",
+"project_end": "2023-03-31"
+},
+{
+"project_number": "5U01MH109499-04",
+"fiscal_year": 2019,
+"organisation": "TRINITY COLLEGE DUBLIN",
+"city": "DUBLIN",
+"award_usd": 154482,
+"institute": "NIMH",
+"activity_code": "U01",
+"project_title": "6/7 Psychiatric Genomics Consortium finding actionable variation",
+"project_start": "2016-07-01",
+"project_end": "2021-03-31"
+}
+]
+},
+"cordis_health": {
+"records": [
+{
+"project_id": "772110",
+"acronym": "UFLNMR",
+"title": "Ultrafast Laplace NMR",
+"framework_programme": "H2020",
+"legal_basis": [
+"H2020-EU.1.1."
+],
+"programme_part": [
+"EXCELLENT SCIENCE - European Research Council (ERC)"
+],
+"topic": "ERC-2017-COG",
+"topic_title": "ERC Consolidator Grant",
+"call": "ERC-2017-COG",
+"funding_scheme": "ERC-COG",
+"start_date": "2018-04-01",
+"end_date": "2024-03-31",
+"total_cost_eur": "2625000",
+"eu_contribution_eur": "2625000",
+"coordinator_organisation": "OULUN YLIOPISTO",
+"coordinator_country": "FI",
+"participant_countries": [
+"FI"
+],
+"participant_organisations": [
+"OULUN YLIOPISTO"
+],
+"organisation_count": 1,
+"status": "CLOSED",
+"health_filter_basis": [
+"euroscivoc"
+],
+"health_fields": [
+"oncology"
+],
+"cordis_url": "https://cordis.europa.eu/project/id/772110"
+},
+{
+"project_id": "101200830",
+"acronym": "LegoLiver",
+"title": "(Re)constructing the liver, brick by brick",
+"framework_programme": "HORIZON",
+"legal_basis": [
+"HORIZON.1.1"
+],
+"programme_part": [
+"European Research Council (ERC)"
+],
+"topic": "ERC-2024-ADG",
+"topic_title": "ERC ADVANCED GRANTS",
+"call": "ERC-2024-ADG",
+"funding_scheme": "HORIZON-ERC",
+"start_date": "2025-12-01",
+"end_date": "2030-11-30",
+"total_cost_eur": "0",
+"eu_contribution_eur": "2499920",
+"coordinator_organisation": "VIB VZW",
+"coordinator_country": "BE",
+"participant_countries": [
+"BE"
+],
+"participant_organisations": [
+"VIB VZW"
+],
+"organisation_count": 1,
+"status": "SIGNED",
+"health_filter_basis": [
+"euroscivoc"
+],
+"health_fields": [
+"surgery"
+],
+"cordis_url": "https://cordis.europa.eu/project/id/101200830"
+}
+]
+},
+"cso_pharma_industry_stats": {
+"records": [
+{
+"table": "AIA30",
+"table_title": "Industrial Enterprises",
+"statistic_code": "AIA30C12",
+"statistic": "Turnover - Total",
+"period": "2021",
+"breakdown": "Industrial Sector Nace Rev 2",
+"category_code": "21",
+"category": "Basic pharmaceutical products and preparations (21)",
+"unit": "Euro Thousand",
+"value": "",
+"status": "confidential"
+},
+{
+"table": "PMMA02",
+"table_title": "Employees in Pharmaceutical and Medical Manufacturing",
+"statistic_code": "PMMA02C02",
+"statistic": "Mean age",
+"period": "2019",
+"breakdown": "Sex",
+"category_code": "2",
+"category": "Male",
+"unit": "Number",
+"value": 40.0,
+"status": ""
+}
+]
+},
+"ctgov_europe": {
+"records": [
+{
+"nct_id": "NCT04570618",
+"title": "Early Prediction of Sepsis",
+"phases": [
+"NA"
+],
+"overall_status": "COMPLETED",
+"lead_sponsor": "AlgoDx",
+"conditions": [
+"Sepsis"
+],
+"start_date": "2020-12-01",
+"last_update": "2021-11-03",
+"countries": [
+"Sweden"
+]
+},
+{
+"nct_id": "NCT05884177",
+"title": "Inuit and Cold Exposure",
+"phases": [],
+"overall_status": "UNKNOWN",
+"lead_sponsor": "",
+"conditions": [
+"Healthy"
+],
+"start_date": "2023-09-18",
+"last_update": "2023-08-22",
+"countries": [
+"Denmark"
+]
+}
+]
+},
+"dailymed_spl_index": {
+"records": [
+{
+"setid": "5fe22b62-e836-497e-bd7e-55bba8030499",
+"spl_version": "16",
+"title": "AIR GAS [OXARC, LLC]",
+"labeler": "OXARC, LLC",
+"published_date": "2026-11-16",
+"document_type": "HUMAN PRESCRIPTION DRUG LABEL",
+"rxcuis": [],
+"rxnorm_names": [],
+"url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5fe22b62-e836-497e-bd7e-55bba8030499"
+},
+{
+"setid": "164cb1f7-1a41-675f-e063-6294a90ae0dd",
+"spl_version": "4",
+"title": "TOPIRAMATE TABLET [C]",
+"labeler": "C",
+"published_date": "2026-03-06",
+"document_type": "HUMAN PRESCRIPTION DRUG LABEL",
+"rxcuis": [
+"199889"
+],
+"rxnorm_names": [
+"topiramate 100 MG Oral Tablet"
+],
+"url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=164cb1f7-1a41-675f-e063-6294a90ae0dd"
+}
+]
+},
+"ecdc_antimicrobial_consumption": {
+"records": [
+{
+"table": "D6",
+"table_title": "Table D6. Trends in consumption of quinolones (ATC group J01M) in the community, EU/EEA countries, 2013–2022, expressed as DDD per 1 000 inhabitants per day",
+"sector": "Community",
+"atc_code": "J01M",
+"atc_group": "quinolones",
+"country": "Cyprus",
+"country_label": "Cyprus",
+"year": "2013",
+"value": "",
+"unit": "DDD per 1 000 inhabitants per day",
+"ecdc_trend": "not assessed",
+"ecdc_cagr": ""
+},
+{
+"table": "D6",
+"table_title": "Table D6. Trends in consumption of quinolones (ATC group J01M) in the community, EU/EEA countries, 2013–2022, expressed as DDD per 1 000 inhabitants per day",
+"sector": "Community",
+"atc_code": "J01M",
+"atc_group": "quinolones",
+"country": "France",
+"country_label": "France",
+"year": "2018",
+"value": 1.3,
+"unit": "DDD per 1 000 inhabitants per day",
+"ecdc_trend": "decrease",
+"ecdc_cagr": -0.0507803186777
+}
+]
+},
+"ema_paediatric_plans": {
+"records": [
+{
+"decision_number": "P/0026/2023",
+"pip_number": "EMEA-002698-PIP03-22",
+"active_substance": "Eftilagimod alpha",
+"invented_name": "",
+"condition_indication": "Treatment of non-small cell lung cancer",
+"therapeutic_area": "Oncology",
+"pharmaceutical_forms": "All pharmaceutical forms",
+"routes_of_administration": "All routes of administration",
+"decision_type_code": "",
+"decision_type": "",
+"decision_date": "",
+"compliance_outcome": "",
+"compliance_opinion_date": "",
+"compliance_procedure_number": "",
+"organisation": "Immutep SAS",
+"url": "https://www.ema.europa.eu/en/medicines/human/paediatric-investigation-plans/emea-002698-pip03-22",
+"first_published": "2024-01-11",
+"last_updated": ""
+},
+{
+"decision_number": "P/0057/2021",
+"pip_number": "EMEA-001176-PIP01-11-M06",
+"active_substance": "pitolisant",
+"invented_name": "Wakix",
+"condition_indication": "Treatment of narcolepsy",
+"therapeutic_area": "Neurology",
+"pharmaceutical_forms": "Film-coated tablet",
+"routes_of_administration": "Oral use",
+"decision_type_code": "PM",
+"decision_type": "PM: decision on the application for modification of an agreed PIP",
+"decision_date": "2021-01-27",
+"compliance_outcome": "Positive",
+"compliance_opinion_date": "2022-05-20",
+"compliance_procedure_number": "EMEA-C-001176-PIP01-11-M06",
+"organisation": "Bioprojet PHARMA",
+"url": "https://www.ema.europa.eu/en/medicines/human/paediatric-investigation-plans/emea-001176-pip01-11-m06",
+"first_published": "2012-09-18",
+"last_updated": "2023-06-30"
+}
+]
+},
+"ema_prime": {
+"records": [
+{
+"name": "ApTOLL",
+"substance_type": "Chemical Medicinal Product",
+"therapeutic_area": "Cardiovascular diseases",
+"therapeutic_indication": "Acute Ischemic Stroke",
+"supporting_data": "Non-clinical + Clinical exploratory",
+"applicant_type": "SME",
+"prime_granted_date": "2023-01-26",
+"early_entry": "no",
+"prime_list": "current",
+"status": "Currently in PRIME scheme",
+"list_date": "2026-10-28"
+},
+{
+"name": "Apitegromab",
+"substance_type": "Biological Medicinal Product",
+"therapeutic_area": "Neurology",
+"therapeutic_indication": "Treatment of spinal muscular atrophy",
+"supporting_data": "Non-clinical + Clinical exploratory",
+"applicant_type": "SME",
+"prime_granted_date": "2021-03-25",
+"early_entry": "no",
+"prime_list": "previous",
+"status": "Under evaluation",
+"list_date": "2026-10-28"
+}
+]
+},
+"ema_psusa": {
+"records": [
+{
+"procedure_number": "PSUSA/00000836/202503",
+"active_substances_in_scope": "clozapine",
+"active_substance": "clozapine",
+"related_medicines": "",
+"regulatory_outcome": "Variation",
+"url": "https://www.ema.europa.eu/en/medicines/psusa/psusa-00000836-202503",
+"first_published": "2026-01-07",
+"last_updated": "2026-01-08"
+},
+{
+"procedure_number": "PSUSA/00002254/202304",
+"active_substances_in_scope": "",
+"active_substance": "",
+"related_medicines": "",
+"regulatory_outcome": "Variation",
+"url": "https://www.ema.europa.eu/en/medicines/psusa/psusa-00002254-202304",
+"first_published": "2023-12-21",
+"last_updated": ""
+}
+]
+},
+"ema_referrals": {
+"records": [
+{
+"reference_number": "EMEA/H/A-20/1504/C/003691/0023",
+"referral_name": "Zynteglo",
+"inn": "betibeglogene autotemcel",
+"referral_type": "Article 20 procedures",
+"safety_referral": "no",
+"status": "European Commission final decision",
+"authorisation_model": "Centrally authorised product(s)",
+"therapeutic_class": "Haematological agents",
+"prac_recommendation": "Risk minimisation measures",
+"centrally_authorised_medicines": "Zynteglo",
+"procedure_start_date": "2021-03-11",
+"prac_recommendation_date": "2021-07-09",
+"cmdh_position_date": "",
+"chmp_opinion_date": "2021-07-22",
+"ec_decision_date": "2021-09-16",
+"url": "https://www.ema.europa.eu/en/medicines/human/referrals/zynteglo",
+"first_published": "2021-03-12",
+"last_updated": "2022-07-08"
+},
+{
+"reference_number": "EMEA/H/A-31/1520",
+"referral_name": "Topiramate",
+"inn": "topiramate",
+"referral_type": "Article 31 referrals",
+"safety_referral": "no",
+"status": "CMDh final position",
+"authorisation_model": "Nationally authorised product(s)",
+"therapeutic_class": "",
+"prac_recommendation": "",
+"centrally_authorised_medicines": "",
+"procedure_start_date": "2022-09-01",
+"prac_recommendation_date": "2023-08-31",
+"cmdh_position_date": "2023-11-10",
+"chmp_opinion_date": "",
+"ec_decision_date": "",
+"url": "https://www.ema.europa.eu/en/medicines/human/referrals/topiramate",
+"first_published": "2022-09-02",
+"last_updated": "2023-11-23"
+}
+]
+},
+"epa_pharma_licences": {
+"records": [
+{
+"licence_profile": "P0008",
+"licence_number": "P0008-02",
+"licence_type": "Integrated Pollution Prevention Control Licence",
+"licence_status": "Abandoned",
+"licence_substatus": "",
+"licensee": "LEO Pharma",
+"site_name": "LEO Pharma",
+"county": "Dublin",
+"town": "",
+"eircode_routing_key": "",
+"sector": "Chemicals",
+"activity_class": "5.6",
+"activity_description": "The manufacture of pesticides, pharmaceuticals or veterinary products and their intermediates.",
+"ied_activity_class": "",
+"ied_activity_description": "",
+"nace_code": "2120",
+"first_licence_date": "1995-03-31",
+"current_licence_date": "",
+"licence_versions": 2,
+"url": "https://leap.epa.ie/licence-profile/P0008"
+},
+{
+"licence_profile": "P1087",
+"licence_number": "P1087-02",
+"licence_type": "Industrial Emissions Licence",
+"licence_status": "Licensed",
+"licence_substatus": "Licensable Activity Commenced",
+"licensee": "AbbVie Ireland NL B.V.",
+"site_name": "AbbVie Ireland NL B.V.",
+"county": "Sligo",
+"town": "Ballytivnan",
+"eircode_routing_key": "F91",
+"sector": "Chemicals",
+"activity_class": "5.16",
+"activity_description": "The production of pharmaceutical products including intermediates.",
+"ied_activity_class": "4.5",
+"ied_activity_description": "Production of pharmaceutical products including intermediates",
+"nace_code": "2120",
+"first_licence_date": "2020-04-24",
+"current_licence_date": "2025-12-02",
+"licence_versions": 2,
+"url": "https://leap.epa.ie/licence-profile/P1087"
+}
+]
+},
+"eu_orphan_exclusivity": {
+"records": [
+{
+"eu_product_number": "EU/1/12/794",
+"product_name": "ADCETRIS",
+"active_substance": "Brentuximab vedotin",
+"product_status": "Active",
+"authorisation_date": "2012-10-25",
+"marketing_authorisation_holder": "Takeda Pharma A/S",
+"orphan_designation_number": "EU/3/08/596",
+"orphan_indication": "Treatment of Hodgkin lymphoma",
+"orphan_designation_status": "Withdrawn",
+"exclusivity_start": "2012-10-30",
+"paediatric_extension_months": "24",
+"paediatric_extension_date": "2021-12-14",
+"exclusivity_end_date": "2024-06-20",
+"exclusivity_expiry": "2024-06-20",
+"expiry_basis": "end date recorded in the Union Register",
+"product_url": "https://ec.europa.eu/health/documents/community-register/html/h794.htm",
+"designation_url": "https://ec.europa.eu/health/documents/community-register/html/o596.htm"
+},
+{
+"eu_product_number": "EU/1/26/2025",
+"product_name": "Ojemda",
+"active_substance": "tovorafenib",
+"product_status": "Active",
+"authorisation_date": "2026-04-20",
+"marketing_authorisation_holder": "Ipsen Pharma",
+"orphan_designation_number": "EU/3/21/2434",
+"orphan_indication": "Treatment of glioma",
+"orphan_designation_status": "Active",
+"exclusivity_start": "2026-04-21",
+"paediatric_extension_months": "",
+"paediatric_extension_date": "",
+"exclusivity_end_date": "",
+"exclusivity_expiry": "2036-04-21",
+"expiry_basis": "computed as the Register shows it: start + 10 years",
+"product_url": "https://ec.europa.eu/health/documents/community-register/html/h2025.htm",
+"designation_url": "https://ec.europa.eu/health/documents/community-register/html/o2434.htm"
+}
+]
+},
+"eurostat_pharma_industry": {
+"records": [
+{
+"dataset": "sbs_sc_ovw",
+"country_code": "CY",
+"country": "Cyprus",
+"indicator_code": "ENT_NR",
+"indicator": "Enterprises",
+"unit": "number",
+"year": "2021",
+"value": 8,
+"flags": ""
+},
+{
+"dataset": "sbs_sc_ovw",
+"country_code": "ES",
+"country": "Spain",
+"indicator_code": "ENT_NR",
+"indicator": "Enterprises",
+"unit": "number",
+"year": "2021",
+"value": 369,
+"flags": "b"
+}
+]
+},
+"eurostat_pharma_trade": {
+"records": [
+{
+"freq": "A",
+"period": "2006",
+"reporter_code": "CY",
+"reporter": "Cyprus",
+"partner_code": "IQ",
+"partner": "Iraq",
+"flow": "import",
+"value_eur": 9
+},
+{
+"freq": "A",
+"period": "2002",
+"reporter_code": "MT",
+"reporter": "Malta",
+"partner_code": "OM",
+"partner": "Oman",
+"flow": "import",
+"value_eur": 0
+}
+]
+},
+"faers_counts": {
+"records": [
+{
+"year": 2015,
+"row_type": "year_total",
+"rank": "",
+"drug_generic_name": "",
+"reports": 1187780,
+"serious_reports": 578385,
+"death_reports": 99692,
+"hospitalisation_reports": 233906,
+"life_threatening_reports": 23086,
+"disabling_reports": 19048,
+"congenital_anomaly_reports": 3988,
+"other_serious_reports": 345273,
+"source_last_updated": "2026-10-28"
+},
+{
+"year": 2019,
+"row_type": "drug",
+"rank": 1,
+"drug_generic_name": "ADAPALENE",
+"reports": 55559,
+"serious_reports": "",
+"death_reports": "",
+"hospitalisation_reports": "",
+"life_threatening_reports": "",
+"disabling_reports": "",
+"congenital_anomaly_reports": "",
+"other_serious_reports": "",
+"source_last_updated": "2026-10-28"
+}
+]
+},
+"fda_device_recalls": {
+"records": [
+{
+"recall_number": "Z-0556-2024",
+"event_id": "93419",
+"classification": "Class III",
+"status": "Completed",
+"recalling_firm": "APN Health LLC",
+"firm_country": "United States",
+"product_code": "DQK",
+"product_description": "Navik 3D v2, REF NAVIK3D, 3D Mapping System",
+"reason_for_recall": "IFU update",
+"root_cause": "Process control",
+"voluntary_mandated": "Voluntary: Firm initiated",
+"recall_initiation_date": "2023-11-07",
+"classification_date": "2023-12-14",
+"report_date": "2023-12-20",
+"termination_date": ""
+},
+{
+"recall_number": "Z-1387-2022",
+"event_id": "90520",
+"classification": "Class II",
+"status": "Terminated",
+"recalling_firm": "SONEX HEALTH LLC",
+"firm_country": "United States",
+"product_code": "LXH",
+"product_description": "SX-One MicroKnife",
+"reason_for_recall": "Potential of dull blade",
+"root_cause": "Process control",
+"voluntary_mandated": "Voluntary: Firm initiated",
+"recall_initiation_date": "2022-06-29",
+"classification_date": "2022-07-15",
+"report_date": "2022-07-27",
+"termination_date": "2023-04-14"
+}
+]
+},
+"fda_orange_book": {
+"records": [
+{
+"record_type": "patent",
+"appl_type": "N",
+"appl_no": "202324",
+"product_no": "001",
+"ingredient": "AXITINIB",
+"trade_name": "INLYTA",
+"applicant": "PF PRISM CV",
+"dosage_form": "TABLET",
+"route": "ORAL",
+"strength": "1MG",
+"approval_date": "2012-01-27",
+"reference_listed_drug": "yes",
+"marketing_category": "prescription",
+"patent_no": "8791140",
+"pediatric_extension": "yes",
+"patent_expiry": "2031-06-14",
+"drug_substance_claim": "",
+"drug_product_claim": "",
+"patent_use_code": "",
+"delist_requested": "",
+"patent_submitted": "",
+"exclusivity_code": "",
+"exclusivity_expiry": ""
+},
+{
+"record_type": "patent",
+"appl_type": "N",
+"appl_no": "212028",
+"product_no": "001",
+"ingredient": "LEMBOREXANT",
+"trade_name": "DAYVIGO",
+"applicant": "EISAI INC",
+"dosage_form": "TABLET",
+"route": "ORAL",
+"strength": "5MG",
+"approval_date": "2020-04-07",
+"reference_listed_drug": "yes",
+"marketing_category": "prescription",
+"patent_no": "8268848",
+"pediatric_extension": "",
+"patent_expiry": "2031-09-20",
+"drug_substance_claim": "yes",
+"drug_product_claim": "yes",
+"patent_use_code": "U-2791",
+"delist_requested": "",
+"patent_submitted": "2020-05-05",
+"exclusivity_code": "",
+"exclusivity_expiry": ""
+},
+{
+"record_type": "exclusivity",
+"appl_type": "N",
+"appl_no": "220415",
+"product_no": "002",
+"ingredient": "TAVAPADON",
+"trade_name": "JUVMO",
+"applicant": "ABBVIE INC",
+"dosage_form": "TABLET",
+"route": "ORAL",
+"strength": "5MG",
+"approval_date": "2026-09-25",
+"reference_listed_drug": "yes",
+"marketing_category": "prescription",
+"patent_no": "",
+"pediatric_extension": "",
+"patent_expiry": "",
+"drug_substance_claim": "",
+"drug_product_claim": "",
+"patent_use_code": "",
+"delist_requested": "",
+"patent_submitted": "",
+"exclusivity_code": "NCE",
+"exclusivity_expiry": "2031-09-25"
+}
+]
+},
+"fda_purple_book": {
+"records": [
+{
+"bla_number": "125387",
+"product_number": "001",
+"proprietary_name": "Eylea",
+"proper_name": "aflibercept",
+"applicant": "Regeneron Pharmaceuticals, Inc.",
+"license_type": "351(a)",
+"strength": "2MG/0.05ML",
+"dosage_form": "Injection",
+"route": "Intravitreal",
+"product_presentation": "Single-Dose Vial",
+"marketing_status": "Rx",
+"licensure_status": "Licensed",
+"approval_date": "2011-11-18",
+"interchangeable_approval_date": "",
+"ref_product_proper_name": "",
+"ref_product_proprietary_name": "",
+"license_number": "1760",
+"center": "CDER",
+"date_of_first_licensure": "2011-11-18",
+"exclusivity_expiry": "",
+"first_interchangeable_exclusivity_expiry": "",
+"ref_product_exclusivity_expiry": "2024-05-18",
+"orphan_exclusivity_expiry": "2030-02-08",
+"patent_list_provided": "yes",
+"data_month": "2026-10"
+},
+{
+"bla_number": "761362",
+"product_number": "001",
+"proprietary_name": "Jubbonti",
+"proper_name": "denosumab-bbdz",
+"applicant": "Sandoz Inc.",
+"license_type": "351(k) Interchangeable",
+"strength": "60MG/ML",
+"dosage_form": "Injection",
+"route": "Subcutaneous",
+"product_presentation": "Pre-Filled Syringe",
+"marketing_status": "Rx",
+"licensure_status": "Licensed",
+"approval_date": "2024-03-05",
+"interchangeable_approval_date": "2024-03-05",
+"ref_product_proper_name": "denosumab",
+"ref_product_proprietary_name": "Prolia",
+"license_number": "2003",
+"center": "CDER",
+"date_of_first_licensure": "",
+"exclusivity_expiry": "",
+"first_interchangeable_exclusivity_expiry": "2025-10-29",
+"ref_product_exclusivity_expiry": "",
+"orphan_exclusivity_expiry": "",
+"patent_list_provided": "",
+"data_month": "2026-10"
+}
+]
+},
+"fda_warning_letters": {
+"records": [
+{
+"company": "IndulgeRx Brands, Inc",
+"company_withheld": "no",
+"issuing_office": "Human Foods Program",
+"subject": "New Drug/Misbranded",
+"product_area": [
+"drugs"
+],
+"letter_issue_date": "2025-06-16",
+"posted_date": "2025-07-22",
+"response_letter_date": "",
+"closeout_date": "2025-12-01",
+"fda_case_number": "703668",
+"url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/indulgerx-brands-inc-703668-06162025"
+},
+{
+"company": "Synaptent, LLC",
+"company_withheld": "no",
+"issuing_office": "Office of Human and Animal Food Operations-East 6",
+"subject": "New Drug/Misbranded",
+"product_area": [
+"drugs"
+],
+"letter_issue_date": "2021-11-09",
+"posted_date": "2021-12-07",
+"response_letter_date": "2022-02-01",
+"closeout_date": "",
+"fda_case_number": "610683",
+"url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/synaptent-llc-610683-11092021"
+}
+]
+},
+"hc_drug_product_database": {
+"records": [
+{
+"din": "02229962",
+"drug_code": 48416,
+"brand_name": "ACETAMINOPHEN 325 C & C",
+"descriptor": "",
+"company": "TECHNILAB PHARMA INC.",
+"class": "Human",
+"ingredients": [
+"ACETAMINOPHEN 325 MG",
+"CAFFEINE 15 MG",
+"CODEINE PHOSPHATE 8 MG"
+],
+"number_of_ingredients": 3,
+"atc_codes": [
+"N02AJ06"
+],
+"atc_names": [
+"CODEINE AND PARACETAMOL"
+],
+"schedules": [
+"NARCOTICS (CDSA I)"
+],
+"status": "CANCELLED (UNRETURNED ANNUAL)",
+"status_date": "2017-09-07",
+"first_marketed_date": "",
+"routes": [
+"ORAL"
+],
+"dosage_forms": [
+"TABLET"
+],
+"biosimilar": "",
+"pediatric": "yes",
+"product_categorization": "LS - ANALGESICS/CAFFEINE",
+"ai_group_no": "0311391002",
+"last_update_date": "2025-07-10"
+},
+{
+"din": "02526441",
+"drug_code": 101554,
+"brand_name": "SEMGLEE",
+"descriptor": "PREFILLED PEN",
+"company": "BIOCON SDN.BHD",
+"class": "Human",
+"ingredients": [
+"INSULIN GLARGINE 100 UNIT / ML"
+],
+"number_of_ingredients": 1,
+"atc_codes": [
+"A10AE04"
+],
+"atc_names": [
+"INSULIN GLARGINE"
+],
+"schedules": [
+"SCHEDULE D"
+],
+"status": "MARKETED",
+"status_date": "2024-07-12",
+"first_marketed_date": "2022-10-14",
+"routes": [
+"SUBCUTANEOUS"
+],
+"dosage_forms": [
+"SOLUTION"
+],
+"biosimilar": "yes",
+"pediatric": "",
+"product_categorization": "",
+"ai_group_no": "0147062001",
+"last_update_date": "2026-08-05"
+}
+]
+},
+"medicaid_drug_spending": {
+"records": [
+{
+"year": 2023,
+"ndc_product": "00009-0342",
+"labeler_code": "00009",
+"product_code": "0342",
+"cms_product_name": "",
+"fda_proprietary_name": "",
+"fda_nonproprietary_name": "",
+"fda_substance_name": "",
+"fda_labeler_name": "",
+"fda_name_source": "",
+"number_of_prescriptions": 11,
+"units_reimbursed": 15,
+"total_amount_reimbursed_usd": 0,
+"medicaid_amount_reimbursed_usd": 0
+},
+{
+"year": 2023,
+"ndc_product": "50268-0872",
+"labeler_code": "50268",
+"product_code": "0872",
+"cms_product_name": "UREA CREAM",
+"fda_proprietary_name": "UREA",
+"fda_nonproprietary_name": "UREA",
+"fda_substance_name": "UREA",
+"fda_labeler_name": "AvPAK",
+"fda_name_source": "current",
+"number_of_prescriptions": 86,
+"units_reimbursed": 3912.3,
+"total_amount_reimbursed_usd": 5196.18,
+"medicaid_amount_reimbursed_usd": 5069.16
+}
+]
+},
+"mhra_safety_alerts": {
+"records": [
+{
+"url": "https://www.gov.uk/drug-device-alerts/class-2-medicines-recall-sayana-press-104mg-0-65ml-mdr-055-06-19",
+"document_type": "medical_safety_alert",
+"title": "Class 2 Medicines recall: Sayana Press 104mg/0.65ml  (MDR  055-06/19)",
+"alert_type": [
+"medicines-recall-notification"
+],
+"alert_class": "Class 2",
+"issued_date": "2019-10-23",
+"updated_date": "2019-10-23",
+"description": "Pfizer Ltd is recalling certain batches of Sayana Press for subcutaneous injection.",
+"specialties": [
+"general-practice"
+]
+},
+{
+"url": "https://www.gov.uk/drug-safety-update/tiotropium",
+"document_type": "drug_safety_update",
+"title": "Tiotropium",
+"alert_type": [],
+"alert_class": "",
+"issued_date": "2014-12-11",
+"updated_date": "2014-12-11",
+"description": "Safety studies of Spiriva Respimat▼",
+"specialties": [
+"respiratory-disease-allergy"
+]
+}
+]
+},
+"nadac_prices": {
+"records": [
+{
+"ndc": "24385012576",
+"ndc_description": "FIBER TABS",
+"nadac_per_unit": "0.06248",
+"pricing_unit": "EA",
+"effective_date": "2026-11-18",
+"pharmacy_type_indicator": "C/I",
+"otc": "Y",
+"classification_for_rate_setting": "G",
+"explanation_code": "1",
+"corresponding_generic_drug_nadac_per_unit": "",
+"corresponding_generic_drug_effective_date": "",
+"as_of_date": "2026-11-25"
+},
+{
+"ndc": "50419040501",
+"ndc_description": "YAZ 28 TABLET",
+"nadac_per_unit": "5.85156",
+"pricing_unit": "EA",
+"effective_date": "2026-11-18",
+"pharmacy_type_indicator": "C/I",
+"otc": "N",
+"classification_for_rate_setting": "B",
+"explanation_code": "1",
+"corresponding_generic_drug_nadac_per_unit": "0.19601",
+"corresponding_generic_drug_effective_date": "2026-11-18",
+"as_of_date": "2026-11-25"
+}
+]
+},
+"nhs_prescription_costs": {
+"records": [
+{
+"year": 2023,
+"year_month": "2023-08",
+"bnf_chemical_substance_code": "1311040I0",
+"bnf_chemical_substance": "Iodine",
+"bnf_chapter_code": "13",
+"bnf_chapter": "Skin",
+"unit_of_measure": "ml",
+"items": 2,
+"total_quantity": 51,
+"nic_gbp": 4.0
+},
+{
+"year": 2023,
+"year_month": "2023-09",
+"bnf_chemical_substance_code": "1311040I0",
+"bnf_chemical_substance": "Iodine",
+"bnf_chapter_code": "13",
+"bnf_chapter": "Skin",
+"unit_of_measure": "ml",
+"items": 1,
+"total_quantity": 25,
+"nic_gbp": 10.0
+}
+]
+},
+"ntpf_waiting_lists": {
+"records": [
+{
+"snapshot_date": "2024-12-19",
+"list_type": "Inpatient/Day Case",
+"report": "IPDCNational03",
+"adult_child": "Adult",
+"hospital": "Rotunda Hospital",
+"specialty": "",
+"case_type": "Inpatient",
+"waiting_0_6_months": 60,
+"waiting_6_12_months": 7,
+"waiting_12_18_months": 5,
+"waiting_18_plus_months": 2,
+"total": 74
+},
+{
+"snapshot_date": "2025-06-26",
+"list_type": "Outpatient",
+"report": "OPNational02",
+"adult_child": "Adult",
+"hospital": "",
+"specialty": "Radiology",
+"case_type": "",
+"waiting_0_6_months": 19,
+"waiting_6_12_months": 7,
+"waiting_12_18_months": 0,
+"waiting_18_plus_months": 0,
+"total": 26
+}
+]
+},
+"oecd_pharma_spending": {
+"records": [
+{
+"country_code": "AUT",
+"country": "Austria",
+"function_code": "HC511",
+"function": "Prescribed medicines",
+"financing_code": "_T",
+"financing": "Total",
+"unit_code": "PT_B1GQ",
+"unit": "Percentage of GDP",
+"price_base": "Not applicable",
+"base_year": "",
+"unit_multiplier": "Units",
+"year": "2002",
+"value": 1,
+"flags": ""
+},
+{
+"country_code": "MLT",
+"country": "Malta",
+"function_code": "HC511",
+"function": "Prescribed medicines",
+"financing_code": "_T",
+"financing": "Total",
+"unit_code": "XDC",
+"unit": "National currency",
+"price_base": "Constant prices",
+"base_year": "2020",
+"unit_multiplier": "Millions",
+"year": "2024",
+"value": 290.658,
+"flags": "P"
+}
+]
+},
+"openalex_europe_pharma": {
+"records": [
+{
+"openalex_id": "W7134051169",
+"doi": "10.34865/mb30076d0065_w",
+"title": "Naled",
+"publication_year": 2026,
+"publication_date": "2026-01-01",
+"type": "article",
+"venue": "PUBLISSO",
+"oa_status": "green",
+"is_oa": true,
+"cited_by_count": 0,
+"countries": [
+"DE"
+],
+"primary_topic": "Pesticide Exposure and Toxicity",
+"primary_subfield": "Toxicology",
+"matched_topics": [
+"Pesticide Exposure and Toxicity"
+],
+"filter_basis": "field30",
+"is_retracted": false
+},
+{
+"openalex_id": "W7127553561",
+"doi": "",
+"title": "Les psychotropes et le droit",
+"publication_year": 2025,
+"publication_date": "2025-10-16",
+"type": "book",
+"venue": "HAL",
+"oa_status": "closed",
+"is_oa": false,
+"cited_by_count": 0,
+"countries": [
+"FR"
+],
+"primary_topic": "Criminal Law and Policy",
+"primary_subfield": "Law",
+"matched_topics": [
+"Forensic Toxicology and Drug Analysis"
+],
+"filter_basis": "field30",
+"is_retracted": false
+}
+]
+},
+"openalex_ireland_pharma": {
+"records": [
+{
+"openalex_id": "W7237300795",
+"doi": "",
+"title": "Scorpion Toxicity",
+"publication_year": 2023,
+"publication_date": "2023-08-08",
+"type": "book-chapter",
+"venue": "PubMed",
+"oa_status": "closed",
+"is_oa": false,
+"cited_by_count": 0,
+"irish_institutions": [
+"Beaumont Hospital"
+],
+"primary_topic": "Venomous Animal Envenomation and Studies",
+"primary_subfield": "Toxicology",
+"matched_topics": [
+"Venomous Animal Envenomation and Studies"
+],
+"filter_basis": "field30",
+"is_retracted": false
+},
+{
+"openalex_id": "W4250236286",
+"doi": "10.1093/qjmed/hcz107",
+"title": "Pyroglutamic acidosis",
+"publication_year": 2019,
+"publication_date": "2019-05-14",
+"type": "article",
+"venue": "QJM",
+"oa_status": "closed",
+"is_oa": false,
+"cited_by_count": 2,
+"irish_institutions": [
+"University Hospital Galway"
+],
+"primary_topic": "Acute Kidney Injury Research",
+"primary_subfield": "Nephrology",
+"matched_topics": [
+"Pharmacovigilance and Adverse Drug Reactions"
+],
+"filter_basis": "field30",
+"is_retracted": false
+}
+]
+},
+"pharma_company_ids": {
+"records": [
+{
+"record_basis": "wikidata",
+"wikidata_qid": "Q111546",
+"label": "Ipsen",
+"irish_link": [
+"irish_subsidiary_or_facility"
+],
+"sector_basis": [
+"pharmaceutical company",
+"pharmaceutical industry"
+],
+"via_wikidata_qid": "",
+"hq_country": [],
+"website": [
+"https://www.ipsen.com/"
+],
+"parent_qids": [],
+"parent_labels": [],
+"inception_year": "1929",
+"stock_listings": [
+"Euronext:IPN",
+"OTC Markets Group:IPSEY"
+],
+"opencorporates_id": [
+"fr/419838529"
+],
+"lei": "549300M6SGDPB4Z94P11",
+"lei_source": "wikidata_P1278",
+"gleif_legal_name": "IPSEN",
+"gleif_jurisdiction": "FR",
+"gleif_entity_status": "ACTIVE",
+"gleif_registration_status": "ISSUED",
+"gleif_legal_city": "PARIS",
+"gleif_legal_country": "FR",
+"gleif_registered_at": "RA000189",
+"gleif_registered_as": "419838529",
+"gleif_direct_parent_lei": "",
+"gleif_ultimate_parent_lei": "",
+"wikidata_cro_number": "",
+"cro_company_number": "",
+"cro_company_name": "",
+"cro_company_status": "",
+"cro_company_type": "",
+"cro_registration_date": "",
+"cro_match_method": ""
+},
+{
+"record_basis": "wikidata",
+"wikidata_qid": "Q29123215",
+"label": "Stryker (Ireland)",
+"irish_link": [
+"organisation_in_ireland_of_sector_company"
+],
+"sector_basis": [
+"subsidiary of Stryker Corporation"
+],
+"via_wikidata_qid": "",
+"hq_country": [
+"Ireland"
+],
+"website": [
+"https://www.stryker.com/ie/en/"
+],
+"parent_qids": [
+"Q2357515"
+],
+"parent_labels": [
+"Stryker Corporation"
+],
+"inception_year": "1997",
+"stock_listings": [],
+"opencorporates_id": [],
+"lei": "5493005YQVR5TQ41KN58",
+"lei_source": "gleif_by_cro_number",
+"gleif_legal_name": "STRYKER IRELAND LIMITED",
+"gleif_jurisdiction": "IE",
+"gleif_entity_status": "ACTIVE",
+"gleif_registration_status": "LAPSED",
+"gleif_legal_city": "DUBLIN",
+"gleif_legal_country": "IE",
+"gleif_registered_at": "RA000402",
+"gleif_registered_as": "272391",
+"gleif_direct_parent_lei": "5493002F0SC4JTBU5137",
+"gleif_ultimate_parent_lei": "5493002F0SC4JTBU5137",
+"wikidata_cro_number": "272391",
+"cro_company_number": "272391",
+"cro_company_name": "STRYKER IRELAND LIMITED",
+"cro_company_status": "Normal",
+"cro_company_type": "LTD - Private Company Limited by Shares",
+"cro_registration_date": "1997-09-22",
+"cro_match_method": "wikidata_P9679"
+},
+{
+"record_basis": "gleif_irish_group_entity",
+"wikidata_qid": "",
+"label": "",
+"irish_link": [
+"lei_jurisdiction_ie"
+],
+"sector_basis": [
+"group of Pfizer"
+],
+"via_wikidata_qid": "Q206921",
+"hq_country": [],
+"website": [],
+"parent_qids": [],
+"parent_labels": [],
+"inception_year": "",
+"stock_listings": [],
+"opencorporates_id": [],
+"lei": "5493006REPZ8EO5GIJ28",
+"lei_source": "gleif_ultimate_child",
+"gleif_legal_name": "WYETH MEDICA IRELAND",
+"gleif_jurisdiction": "IE",
+"gleif_entity_status": "NULL",
+"gleif_registration_status": "DUPLICATE",
+"gleif_legal_city": "CORK",
+"gleif_legal_country": "IE",
+"gleif_registered_at": "RA999999",
+"gleif_registered_as": "",
+"gleif_direct_parent_lei": "",
+"gleif_ultimate_parent_lei": "765LHXWGK1KXCLTFYQ30",
+"wikidata_cro_number": "",
+"cro_company_number": "",
+"cro_company_name": "",
+"cro_company_status": "",
+"cro_company_type": "",
+"cro_registration_date": "",
+"cro_match_method": ""
+}
+]
+},
+"cso_health_accounts": {
+"records": [
+{
+"table": "SHA08",
+"table_title": "Reconciliation of HSE Gross Expenditure",
+"statistic_code": "SHA08",
+"statistic": "Reconciliation of HSE Gross Expenditure",
+"unit": "Euro Million",
+"year": "2011",
+"function_code": "",
+"function": "",
+"provider_code": "",
+"provider": "",
+"financing_scheme_code": "",
+"financing_scheme": "",
+"revenue_code": "",
+"revenue": "",
+"item_code": "12",
+"item": "Department of Health (12)",
+"value": 53.27,
+"status": ""
+},
+{
+"table": "SHA09",
+"table_title": "Current Health Care Expenditure",
+"statistic_code": "SHA09",
+"statistic": "Current Health Care Expenditure",
+"unit": "Euro Million",
+"year": "2011",
+"function_code": "",
+"function": "",
+"provider_code": "",
+"provider": "",
+"financing_scheme_code": "07",
+"financing_scheme": "Household Out-of-Pocket Payments - ICHA-HF Code (HF.3)",
+"revenue_code": "18",
+"revenue": "All Revenues (FS.1 - FS.6)",
+"item_code": "",
+"item": "",
+"value": 2491.0,
+"status": ""
+},
+{
+"table": "SHA10",
+"table_title": "Current Health Care Expenditure",
+"statistic_code": "SHA10",
+"statistic": "Current Health Care Expenditure",
+"unit": "Euro Million",
+"year": "2011",
+"function_code": "14",
+"function": "Preventative Care (HC.6)",
+"provider_code": "01",
+"provider": "Hospitals (HP.1)",
+"financing_scheme_code": "",
+"financing_scheme": "",
+"revenue_code": "",
+"revenue": "",
+"item_code": "",
+"item": "",
+"value": 0.0,
+"status": ""
+}
+]
+},
+"cso_hospital_discharges": {
+"records": [
+{
+"table": "HIPE06",
+"table_title": "Number of Bed Days",
+"statistic_code": "HIPE06C02",
+"statistic": "Average length of stay",
+"unit": "Days",
+"year": "2015",
+"sex_code": "",
+"sex": "",
+"age_group_code": "",
+"age_group": "",
+"area_code": "",
+"area": "",
+"diagnosis_code": "",
+"diagnosis": "",
+"procedure_code": "",
+"procedure": "",
+"case_type_code": "10",
+"case_type": "Inpatient",
+"value": 5.6,
+"status": ""
+},
+{
+"table": "DHA83",
+"table_title": "Average Length of Stay by Principal Diagnosis and Age Group",
+"statistic_code": "DHA83C01",
+"statistic": "Average Length of Stay",
+"unit": "Rate",
+"year": "2019",
+"sex_code": "1",
+"sex": "Male",
+"age_group_code": "-",
+"age_group": "All ages",
+"area_code": "",
+"area": "",
+"diagnosis_code": "1308",
+"diagnosis": "Dorsalgia (M54)",
+"procedure_code": "",
+"procedure": "",
+"case_type_code": "",
+"case_type": "",
+"value": 3.8,
+"status": ""
+},
+{
+"table": "DHA110",
+"table_title": "Total Hospital Discharges for Selected Principal Procedures",
+"statistic_code": "DHA110C01",
+"statistic": "Total Hospital Discharges",
+"unit": "Number",
+"year": "2017",
+"sex_code": "1",
+"sex": "Male",
+"age_group_code": "-",
+"age_group": "All ages",
+"area_code": "IE0",
+"area": "Ireland",
+"diagnosis_code": "",
+"diagnosis": "",
+"procedure_code": "1702",
+"procedure": "Mastectomy",
+"case_type_code": "",
+"case_type": "",
+"value": 46.0,
+"status": ""
+}
+]
+},
+"doh_health_key_trends": {
+"records": [
+{
+"table": "KTA30",
+"table_title": "Public acute hospital summary statistics",
+"statistic_code": "KTA30C08",
+"statistic": "Daycases",
+"period": "2014",
+"breakdown": "Ireland",
+"category_code": "IE0",
+"category": "Ireland",
+"unit": "Number",
+"value": 960786.0,
+"status": ""
+},
+{
+"table": "KTA30",
+"table_title": "Public acute hospital summary statistics",
+"statistic_code": "KTA30C08",
+"statistic": "Daycases",
+"period": "2020",
+"breakdown": "Ireland",
+"category_code": "IE0",
+"category": "Ireland",
+"unit": "Number",
+"value": 930176.0,
+"status": ""
+}
+]
+},
+"research_ireland_grants": {
+"records": [
+{
+"source_file": "sfi_2000_2024",
+"grant_id": "20/FFP-P/8818",
+"programme": "#N/A",
+"sub_programme": "#N/A",
+"supplement": "#N/A",
+"research_body": "University College Dublin (UCD)",
+"research_body_ror": "https://ror.org/05m7pjf47",
+"funder": "Science Foundation Ireland",
+"funder_ror": "",
+"funder_crossref_id": "10.13039/501100001602",
+"title": "RobuSTests: Robust Software Tests",
+"title_redacted": "no",
+"start_date": "2021-11-01",
+"end_date": "2022-12-31",
+"amount_eur": 622116,
+"amount_basis": "Current Total Commitment"
+},
+{
+"source_file": "research_ireland",
+"grant_id": "25/DP/13839",
+"programme": "Discover Programme",
+"sub_programme": "",
+"supplement": "",
+"research_body": "Junior Achievement Ire Ltd",
+"research_body_ror": "",
+"funder": "Research Ireland",
+"funder_ror": "https://ror.org/010t7sr36",
+"funder_crossref_id": "",
+"title": "Energize",
+"title_redacted": "no",
+"start_date": "2026-01-01",
+"end_date": "2027-12-31",
+"amount_eur": 190432.5,
+"amount_basis": "Award Amount"
+}
+]
+},
+"etenders_health_awards": {
+"records": [
+{
+"tender_id": "85000",
+"parent_agreement_id": "",
+"contracting_authority": "Health Service Executive (HSE)",
+"client_contracting_authority": "",
+"agreement_owner": "",
+"title": "Daneswood House Redevelopment",
+"published_date": "2014-06-09",
+"directive": "",
+"competition_type": "Bespoke",
+"main_cpv_code": "",
+"main_cpv_description": "",
+"additional_cpv_codes": [
+"45000000",
+"4521510"
+],
+"spend_category": "Minor Building Works and Civils",
+"contract_type": "Works",
+"threshold_level": "National",
+"procedure": "Restricted Procedure",
+"submission_deadline": "2014-07-16",
+"evaluation_type": "",
+"estimated_value_eur": "",
+"duration_months": "",
+"cancelled_date": "2014-09-01",
+"award_published_date": "",
+"awarded_value_eur": "",
+"bids_received": 3,
+"sme_bids_received": 3,
+"awarded_suppliers": [],
+"suppliers_withheld": 0,
+"awarded_smes": "",
+"ted_notice_url": "",
+"ted_award_url": "",
+"platform": "EUS Platform",
+"source_type": "OpenData-Publications",
+"health_filter": [
+"health_authority"
+]
+},
+{
+"tender_id": "217641",
+"parent_agreement_id": "142130",
+"contracting_authority": "Health Service Executive (HSE)",
+"client_contracting_authority": "",
+"agreement_owner": "Health Service Executive (HSE)",
+"title": "Laboratory Screening Services for the Screening of Faecal Immunochemical Test (FIT)",
+"published_date": "2025-01-31",
+"directive": "",
+"competition_type": "DPS Tender",
+"main_cpv_code": "71900000",
+"main_cpv_description": "Laboratory services.",
+"additional_cpv_codes": [
+"7190000"
+],
+"spend_category": "",
+"contract_type": "",
+"threshold_level": "Direct Invite",
+"procedure": "Direct Invite – Mini-Competition",
+"submission_deadline": "",
+"evaluation_type": "",
+"estimated_value_eur": "",
+"duration_months": 0,
+"cancelled_date": "",
+"award_published_date": "",
+"awarded_value_eur": 6841951,
+"bids_received": "",
+"sme_bids_received": "",
+"awarded_suppliers": [],
+"suppliers_withheld": 0,
+"awarded_smes": 0,
+"ted_notice_url": "",
+"ted_award_url": "",
+"platform": "EUS Platform",
+"source_type": "OpenData-Contracts",
+"health_filter": [
+"health_authority"
+]
+},
+{
+"tender_id": "6347882",
+"parent_agreement_id": "",
+"contracting_authority": "Health Service Executive (HSE)",
+"client_contracting_authority": "HSE",
+"agreement_owner": "",
+"title": "Tender for the provision of a National Logistics Solution for Humanitarian Aid.",
+"published_date": "2025-08-22",
+"directive": "Classic",
+"competition_type": "Bespoke",
+"main_cpv_code": "63120000",
+"main_cpv_description": "Storage and warehousing services.",
+"additional_cpv_codes": [
+"63120000"
+],
+"spend_category": "Travel and HR Services",
+"contract_type": "Services",
+"threshold_level": "OJEU",
+"procedure": "Open Procedure",
+"submission_deadline": "2025-09-24",
+"evaluation_type": "MEAT",
+"estimated_value_eur": 1500000,
+"duration_months": 60,
+"cancelled_date": "",
+"award_published_date": "2026-01-21",
+"awarded_value_eur": 1000000,
+"bids_received": 4,
+"sme_bids_received": 3,
+"awarded_suppliers": [
+"JMC Van Trans Ltd"
+],
+"suppliers_withheld": 0,
+"awarded_smes": 0,
+"ted_notice_url": "https://ted.europa.eu/en/notice/-/detail/548299-2025",
+"ted_award_url": "https://ted.europa.eu/en/notice/-/detail/48884-2026",
+"platform": "ED Platform",
+"source_type": "OpenData-Publications",
+"health_filter": [
+"health_authority"
+]
+}
+]
+},
+"eea_industrial_emissions_ireland": {
+"records": [
+{
+"reporting_year": 2007,
+"record_type": "pollutant_release",
+"facility_id": "P0058.FACILITY",
+"epa_licence_profile": "P0058",
+"facility_name": "Kayfoam Woolfson",
+"parent_company": "Kayfoam Woolfson",
+"town": ".",
+"nuts3": "IE061",
+"eprtr_activity": "4(a)(viii)",
+"eprtr_activity_description": "Chemical installations for the production on an industrial scale of basic organic chemicals",
+"facility_status": "functional",
+"number_of_employees": 130,
+"medium": "AIR",
+"pollutant": "DCM",
+"waste_classification": "",
+"waste_treatment": "",
+"transboundary": "",
+"receiver_country": "",
+"receiving_site_country": "",
+"quantity": 3210,
+"unit": "kg",
+"accidental_quantity_kg": 0,
+"method_code": "C",
+"confidentiality_reason": "",
+"eea_record_id": 7751272
+},
+{
+"reporting_year": 2008,
+"record_type": "waste_transfer",
+"facility_id": "P0061.FACILITY",
+"epa_licence_profile": "P0061",
+"facility_name": "Essidev S.A.",
+"parent_company": "Essidev S.A.",
+"town": ".",
+"nuts3": "IE051",
+"eprtr_activity": "4(a)(viii)",
+"eprtr_activity_description": "Chemical installations for the production on an industrial scale of basic organic chemicals",
+"facility_status": "functional",
+"number_of_employees": 0,
+"medium": "",
+"pollutant": "",
+"waste_classification": "HW",
+"waste_treatment": "R",
+"transboundary": "yes",
+"receiver_country": "DE",
+"receiving_site_country": "DE",
+"quantity": 102,
+"unit": "t",
+"accidental_quantity_kg": "",
+"method_code": "M",
+"confidentiality_reason": "",
+"eea_record_id": 10510970
+}
+]
+},
+"oireachtas_medicine_questions": {
+"records": [
+{
+"date": "2021-02-17",
+"year": 2021,
+"question_ref": "8601/21",
+"question_number": 868,
+"question_type": "written",
+"house": "33rd Dáil",
+"department": "Health",
+"topic": "Vaccination Programme",
+"question_text": "Minister for Health the cost of a contract (details supplied). [8601/21]",
+"matched_terms": [
+"vaccine"
+],
+"url": "https://data.oireachtas.ie/ie/oireachtas/question/2021-02-17/pq_868",
+"web_url": "https://www.oireachtas.ie/en/debates/question/2021-02-17/868/",
+"record_xml_url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2021-02-17/writtens/mul@/dbsect_787.xml"
+},
+{
+"date": "2025-02-05",
+"year": 2025,
+"question_ref": "2196/25",
+"question_number": 1040,
+"question_type": "written",
+"house": "34th Dáil",
+"department": "Health",
+"topic": "Departmental Bodies",
+"question_text": "Minister for Health how the HPRA is funded. [2196/25]",
+"matched_terms": [
+"HPRA"
+],
+"url": "https://data.oireachtas.ie/ie/oireachtas/question/2025-02-05/pq_1040",
+"web_url": "https://www.oireachtas.ie/en/debates/question/2025-02-05/1040/",
+"record_xml_url": "https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-02-05/writtens/mul@/dbsect_944.xml"
+}
+]
+},
+"ni_bso_gp_prescribing": {
+"records": [
+{
+"year": 2023,
+"year_month": "2023-12",
+"bnf_chapter": "21",
+"bnf_section": "7",
+"bnf_paragraph": "3",
+"bnf_chemical_substance_code": "",
+"substance": "",
+"presentation": "-",
+"products": 1,
+"practices": 1,
+"items": 1,
+"total_quantity": 1,
+"gross_cost_gbp": 6.0,
+"actual_cost_gbp": 5.4
+},
+{
+"year": 2025,
+"year_month": "2025-05",
+"bnf_chapter": "9",
+"bnf_section": "2",
+"bnf_paragraph": "2",
+"bnf_chemical_substance_code": "0902021X0",
+"substance": "Water",
+"presentation": "-",
+"products": 1,
+"practices": 1,
+"items": 1,
+"total_quantity": 10,
+"gross_cost_gbp": 90.3,
+"actual_cost_gbp": 90.3
+}
+]
+},
+"fda_drug_recalls": {
+"records": [
+{
+"recall_number": "D-0037-2024",
+"event_id": "92952",
+"classification": "Class I",
+"status": "Ongoing",
+"recalling_firm": "",
+"firm_withheld": "yes",
+"firm_country": "United States",
+"product_description": "",
+"reason_for_recall": "Non-Sterility",
+"voluntary_mandated": "Voluntary: Firm initiated",
+"initial_firm_notification": "Letter",
+"product_ndc": [],
+"brand_name": [],
+"generic_name": [],
+"recall_initiation_date": "2023-08-26",
+"classification_date": "2023-10-04",
+"report_date": "2023-10-11",
+"termination_date": ""
+},
+{
+"recall_number": "D-0625-2017",
+"event_id": "76761",
+"classification": "Class II",
+"status": "Terminated",
+"recalling_firm": "Shire",
+"firm_withheld": "no",
+"firm_country": "United States",
+"product_description": "Kalbitor (ecallantide), 10mg/mL, packaged in 3 vials per Carton, Rx Only, Dynax Corp., Burlington, MA. NDC47783-101-01",
+"reason_for_recall": "Presence of Particulate Matter: Glass",
+"voluntary_mandated": "Voluntary: Firm initiated",
+"initial_firm_notification": "Letter",
+"product_ndc": [
+"47783-101"
+],
+"brand_name": [
+"KALBITOR"
+],
+"generic_name": [
+"ECALLANTIDE"
+],
+"recall_initiation_date": "2017-03-17",
+"classification_date": "2017-03-31",
+"report_date": "2017-04-12",
+"termination_date": "2021-05-25"
+}
+]
+},
+"fda_ndc_directory": {
+"records": [
+{
+"product_id": "50474-870_5f8da779-3d40-7790-e063-6394a90af1e7",
+"product_ndc": "50474-870",
+"product_type": "HUMAN PRESCRIPTION DRUG",
+"brand_name": "Briviact",
+"generic_name": "brivaracetam",
+"labeler_name": "UCB, Inc.",
+"labeler_withheld": "no",
+"dosage_form": "SOLUTION",
+"route": [
+"ORAL"
+],
+"marketing_category": "NDA",
+"application_number": "NDA205838",
+"active_ingredients": [
+"BRIVARACETAM 10 mg/mL"
+],
+"pharm_class": [
+"Epoxide Hydrolase Inhibitors [MoA]"
+],
+"dea_schedule": "CV",
+"finished": "yes",
+"package_count": 1,
+"marketing_start_date": "2016-05-12",
+"marketing_end_date": "",
+"listing_expiration_date": "2027-12-31",
+"spl_set_id": "3cf2f439-0e97-443e-8e33-25ecef616f6c"
+},
+{
+"product_id": "62422-0002_31b00fa9-fed0-48ae-e063-6394a90a336e",
+"product_ndc": "62422-0002",
+"product_type": "BULK INGREDIENT",
+"brand_name": "",
+"generic_name": "PACLITAXEL",
+"labeler_name": "SERIPHARM",
+"labeler_withheld": "no",
+"dosage_form": "POWDER",
+"route": [],
+"marketing_category": "BULK INGREDIENT",
+"application_number": "",
+"active_ingredients": [
+"PACLITAXEL 1 g/g"
+],
+"pharm_class": [],
+"dea_schedule": "",
+"finished": "no",
+"package_count": 1,
+"marketing_start_date": "1996-12-27",
+"marketing_end_date": "2026-11-30",
+"listing_expiration_date": "",
+"spl_set_id": ""
+}
+]
+},
+"fi_fimea_medicines": {
+"records": [
+{
+"table": "product",
+"register_date": "2026-11-30",
+"product_id": "REL7103",
+"trade_name": "Ham",
+"atc_code": "",
+"atc_name": "",
+"strength": "",
+"dosage_form": "tabletti",
+"routes": [],
+"active_substances": [],
+"authorisation_type": "myyntilupa",
+"authorisation_number": "4338",
+"eu_authorisation_number": "",
+"holder": "MEDICA",
+"authorisation_status": "Myyntilupa peruuntunut",
+"procedure": "Kansallinen",
+"authorisation_date": "1966-11-30",
+"authorisation_end_date": "1987-11-30",
+"parallel_import": "no",
+"biological": "no",
+"biosimilar": "no",
+"narcotic": "",
+"additional_monitoring": "no",
+"substitution_group": "",
+"packages": 0,
+"packages_marketed": 0,
+"packages_in_shortage": 0,
+"vnr": "",
+"package_size": "",
+"shortage_in_force": "",
+"shortage_start": "",
+"shortage_end": "",
+"shortage_notified": ""
+},
+{
+"table": "product",
+"register_date": "2026-11-30",
+"product_id": "REL21921",
+"trade_name": "Xyrem",
+"atc_code": "N07XX04",
+"atc_name": "natriumoksibaatti",
+"strength": "500 mg/ml",
+"dosage_form": "oraaliliuos",
+"routes": [
+"Suun kautta"
+],
+"active_substances": [
+"Sodium oxybate"
+],
+"authorisation_type": "myyntilupa",
+"authorisation_number": "",
+"eu_authorisation_number": "EU/1/05/312/001",
+"holder": "UCB Pharma SA",
+"authorisation_status": "Myyntilupa peruuntunut",
+"procedure": "Keskitetty",
+"authorisation_date": "2005-10-13",
+"authorisation_end_date": "2026-10-31",
+"parallel_import": "no",
+"biological": "no",
+"biosimilar": "no",
+"narcotic": "Huumausainelääke",
+"additional_monitoring": "no",
+"substitution_group": "2249",
+"packages": 1,
+"packages_marketed": 0,
+"packages_in_shortage": 0,
+"vnr": "",
+"package_size": "",
+"shortage_in_force": "",
+"shortage_start": "",
+"shortage_end": "",
+"shortage_notified": ""
+},
+{
+"table": "shortage",
+"register_date": "2026-11-30",
+"product_id": "REL974",
+"trade_name": "Apolar",
+"atc_code": "D07AB08",
+"atc_name": "desonidi",
+"strength": "0.1 %",
+"dosage_form": "emulsiovoide",
+"routes": [],
+"active_substances": [],
+"authorisation_type": "",
+"authorisation_number": "",
+"eu_authorisation_number": "",
+"holder": "Teva B.V.",
+"authorisation_status": "",
+"procedure": "",
+"authorisation_date": "",
+"authorisation_end_date": "",
+"parallel_import": "",
+"biological": "",
+"biosimilar": "",
+"narcotic": "",
+"additional_monitoring": "",
+"substitution_group": "",
+"packages": "",
+"packages_marketed": "",
+"packages_in_shortage": "",
+"vnr": "117333",
+"package_size": "15 g",
+"shortage_in_force": "yes",
+"shortage_start": "2026-09-02",
+"shortage_end": "2027-02-16",
+"shortage_notified": "2026-08-11"
+}
+]
+},
+"fr_bdpm_availability": {
+"records": [
+{
+"cis_code": "67876901",
+"cip13_code": "3400930915004",
+"medicine_name": "RIFADINE 300 mg, gélule",
+"atc_code": "J04AB02",
+"status_code": 4,
+"status": "Remise à disposition",
+"start_date": "2026-07-20",
+"ansm_updated_date": "2026-08-11",
+"return_date": "2026-07-20",
+"ansm_url": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/rifadine-300-mg-gelule-boites-de-30-et-de-8-gelules-rifampicine",
+"source_updated": "2026-11-03"
+},
+{
+"cis_code": "63877443",
+"cip13_code": "",
+"medicine_name": "",
+"atc_code": "",
+"status_code": 1,
+"status": "Rupture de stock",
+"start_date": "2013-12-11",
+"ansm_updated_date": "2026-06-17",
+"return_date": "",
+"ansm_url": "https://ansm.sante.fr/disponibilites-des-produits-de-sante/medicaments/alkonatrem-150-mg-gelule-chlorhydrate-de-demeclocycline",
+"source_updated": "2026-11-03"
+}
+]
+},
+"fr_bdpm_compositions": {
+"records": [
+{
+"cis_code": "67342541",
+"medicine_name": "CLIPTOL, gel",
+"pharmaceutical_element": "gel",
+"substance_code": "00568",
+"substance": "LÉVOMENTHOL",
+"dosage": "3 g",
+"dosage_reference": "100 g",
+"component_nature": "SA",
+"substance_fraction_link": "2",
+"source_updated": "2026-11-20"
+},
+{
+"cis_code": "67342541",
+"medicine_name": "CLIPTOL, gel",
+"pharmaceutical_element": "gel",
+"substance_code": "02092",
+"substance": "IBUPROFÈNE",
+"dosage": "5 g",
+"dosage_reference": "100 g",
+"component_nature": "SA",
+"substance_fraction_link": "1",
+"source_updated": "2026-11-20"
+}
+]
+},
+"fr_bdpm_has_opinions": {
+"records": [
+{
+"assessment": "SMR",
+"cis_code": "60912743",
+"medicine_name": "",
+"has_file_code": "CT-21719",
+"evaluation_reason": "Inscription (CT)",
+"opinion_date": "2026-07-22",
+"rating": "Important",
+"rating_text": "A compléter après A/R",
+"has_opinion_url": "",
+"source_updated": "2026-11-20"
+},
+{
+"assessment": "SMR",
+"cis_code": "60426353",
+"medicine_name": "OPDIVO 600 mg, solution injectable",
+"has_file_code": "CT-21513",
+"evaluation_reason": "Inscription (CT)",
+"opinion_date": "2026-02-04",
+"rating": "Important",
+"rating_text": "cf. avis",
+"has_opinion_url": "https://www.has-sante.fr/jcms/p_3861353",
+"source_updated": "2026-11-20"
+}
+]
+},
+"fr_bdpm_medicines": {
+"records": [
+{
+"cis_code": "67311535",
+"medicine_name": "TARCEVA 25 mg, comprimé pelliculé",
+"pharmaceutical_form": "comprimé pelliculé",
+"routes": "orale",
+"authorisation_status": "Autorisation active",
+"authorisation_procedure": "Procédure centralisée",
+"marketing_status": "Non commercialisée",
+"authorisation_date": "2005-09-19",
+"bdm_status": "Warning disponibilité",
+"eu_authorisation_number": "EU/1/05/311",
+"holders": "CHEPLAPHARM REGISTRATION (ALLEMAGNE)",
+"enhanced_monitoring": "Non",
+"atc_code": "L01EB02",
+"mitm": true,
+"mitm_publication_date": "2024-12-18",
+"cip7_code": "3692323",
+"cip13_code": "3400936923232",
+"presentation": "plaquette(s) thermoformée(s) PVC-Aluminium de 30 comprimé(s)",
+"presentation_status": "Présentation active",
+"presentation_marketing_status": "Déclaration d'arrêt de commercialisation",
+"marketing_declaration_date": "2026-10-31",
+"hospital_approval": "oui",
+"reimbursement_rate": "100%",
+"price_eur": 388.15,
+"public_price_eur": 389.17,
+"dispensing_fee_eur": 1.02,
+"reimbursement_indications": "Ce médicament peut être pris en charge ou remboursé par l'Assurance Maladie dans les cas suivants :<br><br>- Cancers des bronches \"non à petites cellules\", avancés localement ou métastatiques, caractérisés par des mutations dites \"activatrices du récepteur au facteur de croissance épidermique\", et dans certains cas précisément définis.<br>- Cancers du pancréas, dans certains cas précisément définis. ; JOURNAL OFFICIEL ; 17/12/19",
+"specialities_file_updated": "2026-11-20",
+"presentations_file_updated": "2026-11-30"
+},
+{
+"cis_code": "68878104",
+"medicine_name": "W 442, solution buvable en gouttes",
+"pharmaceutical_form": "solution",
+"routes": "orale",
+"authorisation_status": "Autorisation active",
+"authorisation_procedure": "Enreg homéo (Proc. Nat.)",
+"marketing_status": "Commercialisée",
+"authorisation_date": "2008-05-29",
+"bdm_status": "",
+"eu_authorisation_number": "",
+"holders": "WELEDA",
+"enhanced_monitoring": "Non",
+"atc_code": "",
+"mitm": false,
+"mitm_publication_date": "",
+"cip7_code": "",
+"cip13_code": "",
+"presentation": "",
+"presentation_status": "",
+"presentation_marketing_status": "",
+"marketing_declaration_date": "",
+"hospital_approval": "",
+"reimbursement_rate": "",
+"price_eur": null,
+"public_price_eur": null,
+"dispensing_fee_eur": null,
+"reimbursement_indications": "",
+"specialities_file_updated": "2026-11-20",
+"presentations_file_updated": "2026-11-30"
+}
+]
+},
+"fr_open_medic": {
+"records": [
+{
+"year": 2021,
+"level": "ATC5",
+"code": "D06BB03",
+"label": "ACICLOVIR",
+"consumers": 26,
+"reimbursed_eur": 27.58,
+"reimbursement_base_eur": 83.2,
+"boxes": 14
+},
+{
+"year": 2022,
+"level": "CIP13",
+"code": "3400930189788",
+"label": "",
+"consumers": 11,
+"reimbursed_eur": 56.76,
+"reimbursement_base_eur": 65.7,
+"boxes": 18
+}
+]
+},
+"hc_notice_of_compliance": {
+"records": [
+{
+"noc_number": 24929,
+"noc_date": "2020-12-29",
+"company": "JANSSEN INC",
+"submission_type": "NDS",
+"is_supplement": "no",
+"submission_class": "Labelling Only",
+"product_type": "Biologic",
+"therapeutic_class": "",
+"reason_supplement": "",
+"reason_submission": "ADDITIONAL PRODUCT NAME",
+"with_conditions": "no",
+"brand_names": [
+"OMVYENCE"
+],
+"dins": [
+"02510308"
+],
+"ingredients": [
+"INFLIXIMAB 100 MG per VIAL"
+],
+"reference_product": "",
+"reference_company": "",
+"reference_country": ""
+},
+{
+"noc_number": 946,
+"noc_date": "2000-09-11",
+"company": "GENPHARM INC.",
+"submission_type": "SANDS",
+"is_supplement": "yes",
+"submission_class": "Other",
+"product_type": "Prescription Pharmaceutical",
+"therapeutic_class": "ANTIVIRAL AGENT",
+"reason_supplement": "NEW STRENGTH",
+"reason_submission": "",
+"with_conditions": "no",
+"brand_names": [
+"GEN-ACYCLOVIR"
+],
+"dins": [
+"02242784"
+],
+"ingredients": [
+"ACYCLOVIR 200 MG per TAB"
+],
+"reference_product": "ZOVIRAX",
+"reference_company": "GLAXO WELLCOME INC.",
+"reference_country": "CANADA"
+}
+]
+},
+"hc_recalls": {
+"records": [
+{
+"recall_id": 74308,
+"last_updated": "2023-09-20",
+"title": "Solea",
+"product": "Solea",
+"issue": "Performance",
+"category": "Dental",
+"organization": "Medical devices",
+"recall_class": "Type II",
+"archived": "no",
+"url": "https://recalls-rappels.canada.ca/en/alert-recall/solea"
+},
+{
+"recall_id": 21635,
+"last_updated": "2010-03-15",
+"title": "Slurm",
+"product": "",
+"issue": "",
+"category": "Drugs",
+"organization": "HC",
+"recall_class": "Type II",
+"archived": "yes",
+"url": "https://recalls-rappels.canada.ca/en/alert-recall/slurm"
+}
+]
+},
+"it_aifa_clinical_trials": {
+"records": [
+{
+"eudract_number": "2018-002668-23",
+"aifa_file": "non approvate/ritirate",
+"title": "Studio di fase 1a/1b con LY3405105 somministrato a pazienti con tumori solidi avanzati",
+"study_name": "JZFA",
+"phase": "Fase 1",
+"condition_technical": "Tumori Solidi Avanzati",
+"condition": "Cancro",
+"therapeutic_areas": [
+"Malattie (C) - Neoplasie (C04)"
+],
+"aifa_decision": "",
+"aifa_decision_date": "",
+"ethics_decision": "",
+"ethics_decision_date": "",
+"withdrawal_date": "2021-02-01",
+"paediatric": "SI",
+"adults": "SI",
+"elderly": "SI",
+"female": "SI",
+"male": "SI",
+"coordinating_centre": "FOND.IRCCS \"ISTIT.NAZ.LE TUMORI\"MILANO",
+"coordinating_centre_region": "Lombardia",
+"participating_centres": [],
+"participating_regions": [],
+"participating_centres_count": 0,
+"sponsor": "ELI LILLY & COMPANY, LILLY CORPORATE CENTER",
+"applicant": "ELI LILLY ITALIA",
+"concluded": "",
+"end_date_regular": "",
+"end_date_early": "",
+"early_end_safety": "",
+"early_end_efficacy": "",
+"early_end_quality": "",
+"not_started": "",
+"aifa_authorisation_revoked": "",
+"ethics_opinion_withdrawn": "",
+"early_end_other_reasons": "",
+"data_date": "2025-01-03"
+},
+{
+"eudract_number": "2020-001185-11",
+"aifa_file": "Concluse",
+"title": "Baricitinib per la polmonite da Corona virus: sperimentazione terapeutica",
+"study_name": "BREATH Trial",
+"phase": "Fase 2",
+"condition_technical": "Infezione Covid-19",
+"condition": "Infezione Covid-19",
+"therapeutic_areas": [
+"Malattie (C) - Malattie virali (C02)"
+],
+"aifa_decision": "POSITIVE",
+"aifa_decision_date": "2020-05-06",
+"ethics_decision": "POSITIVE",
+"ethics_decision_date": "2020-04-30",
+"withdrawal_date": "",
+"paediatric": "NO",
+"adults": "SI",
+"elderly": "SI",
+"female": "SI",
+"male": "SI",
+"coordinating_centre": "INMI 'L.SPALLANZANI' - IRCCS",
+"coordinating_centre_region": "Lazio",
+"participating_centres": [
+"POLICLINICO S. MATTEO - PAVIA [Lombardia]"
+],
+"participating_regions": [
+"Lombardia"
+],
+"participating_centres_count": 1,
+"sponsor": "FONDAZIONE I.R.C.C.S. POLICLINICO SAN MATTEO",
+"applicant": "FONDAZIONE I.R.C.C.S. POLICLINICO SAN MATTEO",
+"concluded": "SI",
+"end_date_regular": "2020-07-08",
+"end_date_early": "2020-07-08",
+"early_end_safety": "NO",
+"early_end_efficacy": "NO",
+"early_end_quality": "NO",
+"not_started": "SI",
+"aifa_authorisation_revoked": "NO",
+"ethics_opinion_withdrawn": "NO",
+"early_end_other_reasons": "NO",
+"data_date": "2025-01-03"
+}
+]
+},
+"it_aifa_manufacturing_sites": {
+"records": [
+{
+"company": "CURIUM ITALY S.R.L.",
+"town": "",
+"province": "RM",
+"region": "Lazio",
+"site_type": "medicinali",
+"list_date": "2026-06-30",
+"sites": 1
+},
+{
+"company": "ICE S.P.A.",
+"town": "IVREA",
+"province": "TO",
+"region": "Piemonte",
+"site_type": "medicinali",
+"list_date": "2026-06-30",
+"sites": 1
+}
+]
+},
+"it_aifa_medicines_spending": {
+"records": [
+{
+"year": 2018,
+"reimbursement_class": "C",
+"atc_code": "J04AC",
+"atc_description": "IDRAZIDI",
+"direct_purchase_packs": 0,
+"direct_purchase_spend_eur": 0.0,
+"community_packs": 0,
+"community_spend_eur": 0.0,
+"months_reported": 1,
+"regions_reported": 1
+},
+{
+"year": 2023,
+"reimbursement_class": "C",
+"atc_code": "D11AA",
+"atc_description": "",
+"direct_purchase_packs": "",
+"direct_purchase_spend_eur": "",
+"community_packs": 1,
+"community_spend_eur": 54.0,
+"months_reported": 1,
+"regions_reported": 1
+}
+]
+},
+"it_aifa_reimbursed_medicines": {
+"records": [
+{
+"reimbursement_class": "A",
+"aic_code": "044150011",
+"active_substance": "Clonazepam",
+"equivalence_group_code": "JEB",
+"equivalence_group_description": "CLONAZEPAM 2,5MG/ML 10ML USO ORALE",
+"product_and_pack": "CLONAZEPAM*orale gocce 2,5 mg/ml 10 ml",
+"marketing_authorisation_holder": "EG SpA",
+"atc_code": "N03AE01",
+"retail_price_eur": 1.45,
+"ex_factory_price_eur": "",
+"max_hospital_price_eur": "",
+"price_unit": "per pack",
+"in_transparency_list": "no",
+"regional_list_only": [
+"Toscana"
+],
+"oxygen_cubic_metres": "",
+"list_date": "2026-07-31"
+},
+{
+"reimbursement_class": "H",
+"aic_code": "039132218",
+"active_substance": "Ossigeno",
+"equivalence_group_code": "051",
+"equivalence_group_description": "OSSIGENO GAS CRIOGENICO 1.000 LT METRI CUBI SVOLTI 855,54",
+"product_and_pack": "OSSIGENO*gas med criogenico contenitore fisso 1.000 litri",
+"marketing_authorisation_holder": "SOL SpA",
+"atc_code": "V03AN01",
+"retail_price_eur": 6.55,
+"ex_factory_price_eur": 4.2,
+"max_hospital_price_eur": "",
+"price_unit": "per m³",
+"in_transparency_list": "",
+"regional_list_only": [],
+"oxygen_cubic_metres": 855.54,
+"list_date": "2026-07-31"
+},
+{
+"reimbursement_class": "H",
+"aic_code": "041868011",
+"active_substance": "Proteine Plasmatiche Umane",
+"equivalence_group_code": "BIX",
+"equivalence_group_description": "PROTEINE PLASMATICHE UMANE 200ML 1 UNITA' USO PARENTERALE",
+"product_and_pack": "PLASMAGRADE*1 sacca EV 200 ml",
+"marketing_authorisation_holder": "KEDRION SpA",
+"atc_code": "B05AA02",
+"retail_price_eur": "",
+"ex_factory_price_eur": "",
+"max_hospital_price_eur": 75,
+"price_unit": "",
+"in_transparency_list": "",
+"regional_list_only": [],
+"oxygen_cubic_metres": "",
+"list_date": "2026-07-31"
+}
+]
+},
+"it_aifa_shortages": {
+"records": [
+{
+"medicine": "CANESTEN",
+"aic_code": "022760019",
+"active_substance": "CLOTRIMAZOLO",
+"form_and_strength": "\"1% CREMA\" TUBO DA 30 G",
+"marketing_authorisation_holder": "BAYER S.P.A.",
+"atc_code": "D01AC01",
+"reimbursement_class": "A TOTALE CARICO DELL'ASSISTITO",
+"start_date": "2026-11-10",
+"expected_end_date": "",
+"equivalent_available": "Sì",
+"reason": "Elevata richiesta",
+"aifa_advice": "Per trattamento alternativo si consiglia di rivolgersi allo specialista o al M.M.G",
+"aifa_note": "",
+"list_date": "2026-11-27"
+},
+{
+"medicine": "FOSCAVIR",
+"aic_code": "028192019",
+"active_substance": "FOSCARNET SODICO",
+"form_and_strength": "\"24 MG/ML SOLUZIONE PER INFUSIONE \" 1 FLACONE 250 ML",
+"marketing_authorisation_holder": "CLINIGEN HEALTHCARE B.V.",
+"atc_code": "J05AD01",
+"reimbursement_class": "A CARICO DEL SSN AMBITO OSPED.",
+"start_date": "2026-06-03",
+"expected_end_date": "2027-01-31",
+"equivalent_available": "Sì",
+"reason": "Elevata richiesta",
+"aifa_advice": "Rilasciata determinazione per l’importazione al titolare A.I.C.",
+"aifa_note": "Disponibili confezioni importate dal Titolare AIC",
+"list_date": "2026-11-27"
+}
+]
+},
+"nl_gip_medicine_use": {
+"records": [
+{
+"year": 2013,
+"year_asterisk": false,
+"category": "farmacie",
+"atc_code": "C04AB01",
+"atc_name": "Fentolamine",
+"reimbursement_eur": 7,
+"users": 1,
+"dispensings": 1,
+"ddd": 5,
+"reimbursement_per_user": 7,
+"reimbursement_per_dispensing": 7,
+"dispensings_per_user": 1,
+"ddd_per_dispensing": 5,
+"reimbursement_per_ddd": 1.4,
+"ddd_per_user": 5,
+"atc_version_year": 2017,
+"source_file": "GIP Farmacie Zvw meerjaren 2013-2017_04092018"
+},
+{
+"year": 2014,
+"year_asterisk": false,
+"category": "farmacie",
+"atc_code": "V03AF01",
+"atc_name": "Mesna",
+"reimbursement_eur": 32,
+"users": 1,
+"dispensings": 2,
+"ddd": 4,
+"reimbursement_per_user": 31.63,
+"reimbursement_per_dispensing": 15.82,
+"dispensings_per_user": 2,
+"ddd_per_dispensing": 2,
+"reimbursement_per_ddd": 7.91,
+"ddd_per_user": 4,
+"atc_version_year": 2018,
+"source_file": "GIP Farmacie Zvw meerjaren 2014-2018_04112019"
+}
+]
+},
+"no_fest_medicines": {
+"records": [
+{
+"fest_date": "2026-11-24",
+"varenr": "014763",
+"ean": [
+"7046260147638"
+],
+"atc_code": "N06DA02",
+"atc_name": "Donepezil",
+"name_form_strength": "Aricept tab 10 mg",
+"brand_name": "Aricept",
+"company": "Orifarm AS",
+"reference_product": "Aricept",
+"product_type": "Legemiddel",
+"prescription_group": "C",
+"dosage_form": "Tablett",
+"routes": [
+"Oral bruk"
+],
+"active_substances": [
+"Donepezil"
+],
+"pack_size": "98",
+"pack_unit": "stk",
+"pack_type": "Blisterpakning",
+"marketing_date": "2013-02-01",
+"temporarily_unavailable_from": "2026-09-10",
+"black_triangle": "no",
+"aup_nok": 1405.3,
+"aip_nok": 1073.75,
+"reimbursement_price_nok": 931.1,
+"step_price_nok": 931.1,
+"aup_valid_from": "2019-07-01",
+"reimbursed": "yes",
+"reimbursement_groups": [
+"N06DA02_1"
+],
+"reimbursement_basis": [
+"§5-14 §2"
+],
+"substitution_group": "000693",
+"substitution_group_name": "DONEPEZIL TABLETTER 10MG"
+},
+{
+"fest_date": "2026-11-24",
+"varenr": "996006",
+"ean": [
+"7310100945167"
+],
+"atc_code": "",
+"atc_name": "",
+"name_form_strength": "Semper dråper",
+"brand_name": "Semper",
+"company": "Semper AB",
+"reference_product": "",
+"product_type": "Kosttilskudd",
+"prescription_group": "K",
+"dosage_form": "Dråper",
+"routes": [
+"Oral bruk"
+],
+"active_substances": [
+"Lactobacillus"
+],
+"pack_size": "10",
+"pack_unit": "ml",
+"pack_type": "Flaske",
+"marketing_date": "2013-12-15",
+"temporarily_unavailable_from": "",
+"black_triangle": "no",
+"aup_nok": "",
+"aip_nok": "",
+"reimbursement_price_nok": "",
+"step_price_nok": "",
+"aup_valid_from": "",
+"reimbursed": "no",
+"reimbursement_groups": [],
+"reimbursement_basis": [],
+"substitution_group": "",
+"substitution_group_name": ""
+}
+]
+},
+"nz_pharmac_schedule": {
+"records": [
+{
+"edition": "December 2026",
+"published": "2026-12-01",
+"section": "B Community Pharmaceuticals",
+"therapeutic_group_code": "A040704",
+"therapeutic_group_1": "Blood and Blood Forming Organs",
+"therapeutic_group_2": "Antithrombotic Agents",
+"therapeutic_group_3": "Heparin and Antagonist Preparations",
+"chemical": "Enoxaparin sodium",
+"formulation": "Inj 20 mg in 0.2 ml syringe",
+"brand": "Clexane",
+"pack_id": "P2581868",
+"nzmt_ctpp_id": "50116511000117109",
+"quantity": 10,
+"multiple": 1,
+"subsidy": 21.9,
+"price": 21.9,
+"alternate_subsidy": 21.9,
+"surcharge": 0.0,
+"original_pack": "no",
+"cost_brand_source": "no",
+"sole_supply": "",
+"principal_supply": "2027-06-30",
+"to_be_delisted": "",
+"section_29": "no",
+"special_authority_forms": [
+"SA2628"
+],
+"rules": [
+"SubRxF"
+],
+"restricted": "yes"
+},
+{
+"edition": "December 2026",
+"published": "2026-12-01",
+"section": "B Community Pharmaceuticals",
+"therapeutic_group_code": "A220702",
+"therapeutic_group_1": "Nervous System",
+"therapeutic_group_2": "Antiepilepsy Drugs",
+"therapeutic_group_3": "Control of Epilepsy",
+"chemical": "Gabapentin",
+"formulation": "Cap 100 mg",
+"brand": "Nupentin",
+"pack_id": "P2422751",
+"nzmt_ctpp_id": "50137501000117102",
+"quantity": 100,
+"multiple": "",
+"subsidy": 6.45,
+"price": 6.45,
+"alternate_subsidy": 6.45,
+"surcharge": 0.0,
+"original_pack": "no",
+"cost_brand_source": "no",
+"sole_supply": "2027-06-30",
+"principal_supply": "",
+"to_be_delisted": "",
+"section_29": "no",
+"special_authority_forms": [],
+"rules": [],
+"restricted": "no"
+},
+{
+"edition": "December 2026",
+"published": "2026-12-01",
+"section": "B Community Pharmaceuticals",
+"therapeutic_group_code": "A350101",
+"therapeutic_group_1": "Various",
+"therapeutic_group_2": "Various",
+"therapeutic_group_3": "Various",
+"chemical": "Pharmacy Services",
+"formulation": "Brand switch fee",
+"brand": "BSF Icatibant Lupin",
+"pack_id": "P2737582",
+"nzmt_ctpp_id": "50371661000117101",
+"quantity": 1,
+"multiple": "",
+"subsidy": 4.5,
+"price": 4.5,
+"alternate_subsidy": 4.5,
+"surcharge": 0.0,
+"original_pack": "no",
+"cost_brand_source": "no",
+"sole_supply": "",
+"principal_supply": "",
+"to_be_delisted": "2027-01-01",
+"section_29": "no",
+"special_authority_forms": [],
+"rules": [
+"MaxCoPayment"
+],
+"restricted": "no"
+}
+]
+},
+"scot_phs_prescribing": {
+"records": [
+{
+"year": 2023,
+"year_month": "2023-09",
+"bnf_chapter": "21",
+"bnf_section": "1",
+"bnf_paragraph": "1",
+"bnf_chemical_substance_code": "",
+"bnf_presentations": 1,
+"prescriber_locations": 4,
+"items": 4,
+"paid_quantity": 4,
+"gross_ingredient_cost_gbp": 6.4
+},
+{
+"year": 2023,
+"year_month": "2023-09",
+"bnf_chapter": "3",
+"bnf_section": "1",
+"bnf_paragraph": "3",
+"bnf_chemical_substance_code": "0301030B0",
+"bnf_presentations": 1,
+"prescriber_locations": 2,
+"items": 2,
+"paid_quantity": 2,
+"gross_ingredient_cost_gbp": 1.3
+}
+]
+},
+"sg_hsa_registered_products": {
+"records": [
+{
+"licence_no": "SIN06447P",
+"product_name": "MYCORIL SPRAY 1%",
+"licence_holder": "GOLDPLUS UNIVERSAL PTE LTD",
+"approval_date": "1991-07-15",
+"forensic_classification": "General Sale List",
+"atc_code": "D01AC01",
+"dosage_form": "SPRAY",
+"route": "TOPICAL",
+"manufacturers": [
+"REMEDICA LTD"
+],
+"manufacturer_countries": [
+"CYPRUS"
+],
+"made_in_ireland": "no",
+"active_ingredients": [
+"CLOTRIMAZOLE"
+],
+"strengths": [
+"1%"
+]
+},
+{
+"licence_no": "SIN08264P",
+"product_name": "SEVORANE INHALATION",
+"licence_holder": "ABBVIE PTE. LTD.",
+"approval_date": "1995-07-25",
+"forensic_classification": "Prescription Only",
+"atc_code": "N01AB08",
+"dosage_form": "SOLUTION",
+"route": "NASAL",
+"manufacturers": [
+"AbbVie S.r.l."
+],
+"manufacturer_countries": [
+"ITALY"
+],
+"made_in_ireland": "no",
+"active_ingredients": [
+"SEVOFLURANE"
+],
+"strengths": [
+"100%"
+]
+}
+]
+},
+"worldbank_health_indicators": {
+"records": [
+{
+"indicator_code": "SP.POP.TOTL",
+"indicator": "Population, total",
+"country_code": "BMU",
+"country": "Bermuda",
+"is_aggregate": "no",
+"region": "North America",
+"income_level": "High income",
+"year": 2000,
+"value": 61550,
+"obs_status": "",
+"last_updated": "2026-11-11"
+},
+{
+"indicator_code": "SP.POP.TOTL",
+"indicator": "Population, total",
+"country_code": "WLD",
+"country": "World",
+"is_aggregate": "yes",
+"region": "",
+"income_level": "",
+"year": 2000,
+"value": 6161528496,
+"obs_status": "",
+"last_updated": "2026-11-11"
+}
+]
+},
+"sec_product_revenue": {
+"records": [
+{
+"company": "BIOGEN INC.",
+"company_slug": "biogen",
+"cik": "0000875045",
+"concept": "us-gaap:Revenues",
+"axis": "srt:ProductOrServiceAxis",
+"member": "biib:BYOOVIZMember",
+"member_label": "BYOOVIZ [Member]",
+"geography": "",
+"other_dimensions": [],
+"period_start": "2026-01-01",
+"period_end": "2026-03-31",
+"period_months": 3,
+"value": 0,
+"unit": "iso4217:USD",
+"decimals": "-5",
+"form": "10-Q",
+"filing_fiscal_year": "2026",
+"filing_fiscal_period": "Q1",
+"accession": "0000875045-26-000045",
+"filed": "2026-04-29",
+"filing_url": "https://www.sec.gov/Archives/edgar/data/875045/000087504526000045/"
+},
+{
+"company": "ELI LILLY & Co",
+"company_slug": "lilly",
+"cik": "0000059478",
+"concept": "us-gaap:Revenues",
+"axis": "srt:ProductOrServiceAxis",
+"member": "lly:TyvytMember",
+"member_label": "Tyvyt [Member]",
+"geography": "country:US",
+"other_dimensions": [
+"srt:StatementGeographicalAxis=country:US"
+],
+"period_start": "2023-07-01",
+"period_end": "2023-09-30",
+"period_months": 3,
+"value": 0,
+"unit": "iso4217:USD",
+"decimals": "-5",
+"form": "10-Q",
+"filing_fiscal_year": "2024",
+"filing_fiscal_period": "Q3",
+"accession": "0000059478-24-000245",
+"filed": "2024-10-30",
+"filing_url": "https://www.sec.gov/Archives/edgar/data/59478/000005947824000245/"
+}
+]
+},
+"sec_8k_deals": {
+"records": [
+{
+"company": "STRYKER CORP",
+"company_slug": "stryker",
+"cik": "0000310764",
+"form": "8-K",
+"items": [
+"2.01"
+],
+"item_1_01": "no",
+"item_2_01": "yes",
+"filing_date": "2025-02-19",
+"report_date": "2025-02-19",
+"accession": "0001193125-25-029187",
+"primary_document_description": "8-K",
+"filing_url": "https://www.sec.gov/Archives/edgar/data/310764/000119312525029187/",
+"document_url": "https://www.sec.gov/Archives/edgar/data/310764/000119312525029187/d934806d8k.htm"
+},
+{
+"company": "STRYKER CORP",
+"company_slug": "stryker",
+"cik": "0000310764",
+"form": "8-K",
+"items": [
+"2.01"
+],
+"item_1_01": "no",
+"item_2_01": "yes",
+"filing_date": "2020-11-16",
+"report_date": "2020-11-11",
+"accession": "0001193125-20-294811",
+"primary_document_description": "8-K",
+"filing_url": "https://www.sec.gov/Archives/edgar/data/310764/000119312520294811/",
+"document_url": "https://www.sec.gov/Archives/edgar/data/310764/000119312520294811/d86700d8k.htm"
+}
+]
+},
+"ec_merger_cases_pharma": {
+"records": [
+{
+"case_number": "M.12470",
+"title": "SUN PHARMA / ORGANON",
+"title_withheld": "no",
+"nace_codes": [
+"C.21.20"
+],
+"nace_labels": [
+"Manufacture of pharmaceutical preparations"
+],
+"case_type": "Merger",
+"regulation": "Council Regulation (EC) No 139/2004",
+"procedure": "Normal",
+"notification_date": "2026-10-28",
+"initiation_date": "2026-05-18",
+"deadline_date": "2026-12-03",
+"last_decision_date": "",
+"decision_count": 0,
+"decision_dates": [],
+"decision_types": [],
+"oj_publication_dates": [
+"2026-11-06"
+],
+"case_url": "https://competition-cases.ec.europa.eu/cases/M.12470"
+},
+{
+"case_number": "M.1716",
+"title": "GEHE / HERBA",
+"title_withheld": "no",
+"nace_codes": [
+"G.46.46"
+],
+"nace_labels": [
+"Wholesale of pharmaceutical goods"
+],
+"case_type": "Merger",
+"regulation": "Council Regulation (EEC) No 4064/89",
+"procedure": "Normal",
+"notification_date": "1999-12-02",
+"initiation_date": "1999-09-20",
+"deadline_date": "2000-01-12",
+"last_decision_date": "2000-01-12",
+"decision_count": 1,
+"decision_dates": [
+"2000-01-12"
+],
+"decision_types": [
+"Art. 6(1)(b)"
+],
+"oj_publication_dates": [
+"1999-11-11"
+],
+"case_url": "https://competition-cases.ec.europa.eu/cases/M.1716"
+}
+]
+},
+"pcrs_reimbursable_items": {
+"records": [
+{
+"code": "13825",
+"item": "Aulin Gel 3% 50 G. (B)",
+"name": "AULIN",
+"pack_size": "50",
+"strength": "3%",
+"inn": "NIMESULIDE",
+"reference_priced": "no",
+"dental": "no",
+"categories": "Drugs"
+},
+{
+"code": "17469",
+"item": "Codis Tabs. 24 (A)",
+"name": "CODIS",
+"pack_size": "24",
+"strength": "",
+"inn": "",
+"reference_priced": "no",
+"dental": "no",
+"categories": "Drugs"
+}
+]
+},
+"ctgov_india": {
+"records": [
+{
+"nct_id": "NCT00351429",
+"title": "Study of PGA Suture in Ophthalmology",
+"phases": [
+"PHASE4"
+],
+"overall_status": "COMPLETED",
+"lead_sponsor": "Aurolab",
+"conditions": [
+"Glaucoma"
+],
+"start_date": "2005-10",
+"last_update": "2009-02-11",
+"countries": [
+"India"
+]
+},
+{
+"nct_id": "NCT04425044",
+"title": "AiM Covid Self Monitoring",
+"phases": [],
+"overall_status": "COMPLETED",
+"lead_sponsor": "",
+"conditions": [
+"Covid19"
+],
+"start_date": "2020-04-12",
+"last_update": "2020-06-11",
+"countries": [
+"India"
+]
+}
+]
+},
+"ctgov_china": {
+"records": [
+{
+"nct_id": "NCT04310098",
+"title": "CADASIL Registry Study",
+"phases": [],
+"overall_status": "RECRUITING",
+"lead_sponsor": "",
+"conditions": [
+"Cadasil"
+],
+"start_date": "2020-03-09",
+"last_update": "2023-09-28",
+"countries": [
+"China"
+]
+},
+{
+"nct_id": "NCT05734898",
+"title": "NKG2D CAR-NK & r/rAML",
+"phases": [
+"NA"
+],
+"overall_status": "UNKNOWN",
+"lead_sponsor": "Zhejiang University",
+"conditions": [
+"AML"
+],
+"start_date": "2023-03",
+"last_update": "2023-03-03",
+"countries": [
+"China"
+]
+}
+]
+},
+"cso_gms_medicine_use": {
+"records": [
+{
+"table": "GMSA03",
+"table_title": "Persons taking multiple medications over the Year on the General Medical Services (GMS) Scheme",
+"statistic_code": "GMSA03C01",
+"statistic": "Persons",
+"unit": "Number",
+"year": "2016",
+"sex_code": "1",
+"sex": "Male",
+"health_region_code": "IE",
+"health_region": "Ireland",
+"age_group_code": "-",
+"age_group": "All ages",
+"base_atc1_code": "",
+"base_atc1": "",
+"atc_code": "",
+"atc": "",
+"distinct_substances_code": "10",
+"distinct_substances": "1 distinct chemical substance",
+"value": 90510.0,
+"status": ""
+},
+{
+"table": "GMSA04",
+"table_title": "Persons receiving Medications on the General Medical Services (GMS) Scheme",
+"statistic_code": "GMSA04C02",
+"statistic": "Percentage of persons receiving an item from ATC1 that also received an item from ATC3",
+"unit": "%",
+"year": "2016",
+"sex_code": "1",
+"sex": "Male",
+"health_region_code": "IE",
+"health_region": "Ireland",
+"age_group_code": "-",
+"age_group": "All ages",
+"base_atc1_code": "V",
+"base_atc1": "Various (V)",
+"atc_code": "N02A",
+"atc": "Opioids (N02A)",
+"distinct_substances_code": "",
+"distinct_substances": "",
+"value": 32.9,
+"status": ""
+}
+]
+},
+"fda_drug_establishments": {
+"records": [
+{
+"fei_number": "3003699094",
+"duns_number": "306960209",
+"firm_name": "GMPack APS",
+"site_location": "Plastvænget 9, Hadsund,  9560, Denmark (DNK)",
+"country_code": "DNK",
+"country": "Denmark",
+"registration_expiry": "2027-12-31",
+"operations": "PACK",
+"registrant_name": "GMPack APS",
+"registrant_duns": "306960209",
+"excluded": "N",
+"name_status": ""
+},
+{
+"fei_number": "3030771142",
+"duns_number": "263737551",
+"firm_name": "",
+"site_location": "",
+"country_code": "FRA",
+"country": "France",
+"registration_expiry": "2027-12-31",
+"operations": "ANALYSIS",
+"registrant_name": "",
+"registrant_duns": "263737551",
+"excluded": "N",
+"name_status": "withheld: firm and registrant name may be a person"
+}
+]
+},
+"eu_union_register_medicines": {
+"records": [
+{
+"register_id": "h275",
+"register_url": "http://ec.europa.eu/health/documents/community-register/html/h275.htm",
+"product_type": "Human",
+"category": "Centrally authorised",
+"status": "Active",
+"eu_number": "EU/1/04/275",
+"name": "Litak",
+"other_names": "",
+"active_substance": "Cladribine",
+"indication": "treatment of hairy cell leukaemia",
+"atc_codes": "L01BB04",
+"orphan_designation_ids": "o055",
+"holder_id": "mh11758",
+"holder_name": "Lipomed GmbH",
+"holder_location": "Hegenheimer Straße 2, 79576 Weil/Rhein, Deutschland",
+"holder_country_code": "DE",
+"authorisation_date": "2004-04-14",
+"last_decision_date": "2024-12-19",
+"total_procedures": "16",
+"total_decisions": "6",
+"ema_url": "https://www.ema.europa.eu/en/medicines/human/EPAR/litak",
+"name_status": ""
+},
+{
+"register_id": "ho8701",
+"register_url": "http://ec.europa.eu/health/documents/community-register/html/ho8701.htm",
+"product_type": "Human",
+"category": "Nationally authorised",
+"status": "Active",
+"eu_number": "",
+"name": "Pulairmax",
+"other_names": "Budesonida TEVA; Pulmax",
+"active_substance": "Budesonide",
+"indication": "",
+"atc_codes": "R03BA02",
+"orphan_designation_ids": "",
+"holder_id": "",
+"holder_name": "",
+"holder_location": "",
+"holder_country_code": "",
+"authorisation_date": "",
+"last_decision_date": "2008-09-09",
+"total_procedures": "1",
+"total_decisions": "1",
+"ema_url": "",
+"name_status": ""
+},
+{
+"register_id": "o3203",
+"register_url": "http://ec.europa.eu/health/documents/community-register/html/o3203.htm",
+"product_type": "Orphan designation",
+"category": "Centrally authorised",
+"status": "Active",
+"eu_number": "EU/3/26/3203",
+"name": "EU/3/26/3203",
+"other_names": "",
+"active_substance": "Spironolactone",
+"indication": "Treatment of limbal stem cell deficiency",
+"atc_codes": "",
+"orphan_designation_ids": "",
+"holder_id": "",
+"holder_name": "",
+"holder_location": "",
+"holder_country_code": "FR",
+"authorisation_date": "2026-02-23",
+"last_decision_date": "2026-02-23",
+"total_procedures": "1",
+"total_decisions": "1",
+"ema_url": "",
+"name_status": "withheld: holder name may be a person"
+}
+]
+},
+"hmrc_regional_pharma_trade": {
+"records": [
+{
+"quarter": "2014-Q4",
+"year": "2014",
+"quarter_number": "4",
+"flow": "Imports",
+"flow_type_id": "3",
+"region_code": "EA",
+"region": "East",
+"country_code": "MT",
+"country": "Malta",
+"country_group": "European Union",
+"sitc_code": "54",
+"sitc": "Medicinal & pharmaceutical products",
+"value_gbp": 0.0,
+"net_mass_kg": 0.0
+},
+{
+"quarter": "2014-Q4",
+"year": "2014",
+"quarter_number": "4",
+"flow": "Imports",
+"flow_type_id": "3",
+"region_code": "WA",
+"region": "Wales",
+"country_code": "MT",
+"country": "Malta",
+"country_group": "European Union",
+"sitc_code": "54",
+"sitc": "Medicinal & pharmaceutical products",
+"value_gbp": 0.0,
+"net_mass_kg": 0.0
+}
+]
+},
+"ema_union_critical_medicines": {
+"records": [
+{
+"atc_code": "N03AE01",
+"substance": "CLONAZEPAM",
+"route_of_administration": "oral use",
+"inclusion_date": "2023-12-01",
+"atc_anatomical_group": "N",
+"therapeutic_area": "Nervous system",
+"atc_subgroup": "N03A",
+"atc_subgroup_name": "Antiepileptics",
+"list_version": "2.1 (revision 2)",
+"list_date": "2026-11-04",
+"document_reference": "EMA/229885/2026"
+},
+{
+"atc_code": "N05AN01",
+"substance": "LITHIUM",
+"route_of_administration": "oral use",
+"inclusion_date": "2023-12-01",
+"atc_anatomical_group": "N",
+"therapeutic_area": "Nervous system",
+"atc_subgroup": "N05A",
+"atc_subgroup_name": "Antipsychotics",
+"list_version": "2.1 (revision 2)",
+"list_date": "2026-11-04",
+"document_reference": "EMA/229885/2026"
+}
+]
+},
+"ema_dhpc": {
+"records": [
+{
+"medicine_name": "Amfepramone",
+"active_substances": "amfepramone",
+"dhpc_type": "Referral - Article 31",
+"regulatory_outcome": "Revocation",
+"procedure_number": "EMEA/H/A-31/1501",
+"referral_name": "Amfepramone-containing medicinal products",
+"atc_code": "A08AA03",
+"therapeutic_area": [
+"Obesity"
+],
+"related_national_medicines": "Regenon; Tenuate Retard; Amfepramon-Hormosan; Regenon Retard",
+"dissemination_date": "2023-02-08",
+"url": "https://www.ema.europa.eu/en/medicines/dhpc/amfepramone",
+"first_published": "2023-02-08",
+"last_updated": ""
+},
+{
+"medicine_name": "Libtayo",
+"active_substances": "cemiplimab",
+"dhpc_type": "Quality defect",
+"regulatory_outcome": "",
+"procedure_number": "",
+"referral_name": "",
+"atc_code": "L01XC33",
+"therapeutic_area": [
+"Carcinoma, Squamous Cell"
+],
+"related_national_medicines": "",
+"dissemination_date": "2025-11-10",
+"url": "https://www.ema.europa.eu/en/medicines/dhpc/libtayo",
+"first_published": "2025-11-10",
+"last_updated": "2025-11-10"
+}
+]
+},
+"ema_post_authorisation": {
+"records": [
+{
+"ema_product_number": "EMEA/H/C/000909",
+"medicine_name": "Qutenza",
+"inn": "capsaicin",
+"active_substance": "capsaicin",
+"holder": "Grunenthal GmbH",
+"atc_code": "N01BX04",
+"therapeutic_area": [
+"Neuralgia"
+],
+"procedure_status": "Application withdrawn",
+"opinion_status": "",
+"opinion_date": "",
+"withdrawal_date": "2012-03-14",
+"authorisation_date": "2009-05-15",
+"orphan": "no",
+"biosimilar": "no",
+"generic": "no",
+"conditional_approval": "no",
+"exceptional_circumstances": "no",
+"accelerated_assessment": "no",
+"prime": "no",
+"advanced_therapy": "no",
+"additional_monitoring": "no",
+"url": "https://www.ema.europa.eu/en/medicines/human/variation/qutenza",
+"first_published": "2012-04-16",
+"last_updated": "2012-04-16",
+"holder_status": ""
+},
+{
+"ema_product_number": "EMEA/H/C/005030",
+"medicine_name": "Sogroya",
+"inn": "somapacitan",
+"active_substance": "somapacitan",
+"holder": "Novo Nordisk A/S",
+"atc_code": "H01AC07",
+"therapeutic_area": [
+"Growth"
+],
+"procedure_status": "Opinion",
+"opinion_status": "Positive",
+"opinion_date": "2026-09-17",
+"withdrawal_date": "",
+"authorisation_date": "2021-03-31",
+"orphan": "no",
+"biosimilar": "no",
+"generic": "no",
+"conditional_approval": "no",
+"exceptional_circumstances": "no",
+"accelerated_assessment": "no",
+"prime": "no",
+"advanced_therapy": "no",
+"additional_monitoring": "yes",
+"url": "https://www.ema.europa.eu/en/medicines/human/variation/sogroya",
+"first_published": "2026-05-22",
+"last_updated": "2026-09-18",
+"holder_status": ""
+}
+]
+},
+"ema_herbal_medicines": {
+"records": [
+{
+"latin_name": "Calendulae herba",
+"english_name": "Marigold",
+"botanical_name": "Calendula officinalis L.",
+"combination": "no",
+"therapeutic_area": [],
+"status": "D: Draft under discussion",
+"assessment_outcome": "",
+"additional_information": "",
+"inventory_date": "2014-01-28",
+"priority_list_date": "2014-01-28",
+"url": "https://www.ema.europa.eu/en/medicines/herbal/calendulae-herba",
+"first_published": "2014-02-14",
+"last_updated": "2014-02-14"
+},
+{
+"latin_name": "Orthosiphonis folium",
+"english_name": "Java Tea",
+"botanical_name": "Orthosiphon aristatus (Blume) Miq. var. aristatus",
+"combination": "no",
+"therapeutic_area": [
+"Urinary tract and genital disorders"
+],
+"status": "F: Assessment finalised",
+"assessment_outcome": "European Union herbal monograph",
+"additional_information": "The European Medicines Agency is currently developing this information.",
+"inventory_date": "2007-11-01",
+"priority_list_date": "2008-01-11",
+"url": "https://www.ema.europa.eu/en/medicines/herbal/orthosiphonis-folium",
+"first_published": "2009-12-31",
+"last_updated": "2021-12-14"
+}
+]
+},
+"ema_outside_eu_opinions": {
+"records": [
+{
+"opinion_number": "EMEA/H/W/004252",
+"medicine_name": "Arpraziquantel",
+"opinion_status": "Positive opinion",
+"active_substance": "arpraziquantel",
+"inn": "arpraziquantel",
+"therapeutic_area": [],
+"atc_code": "P02BA03",
+"pharmacotherapeutic_group": "Anthelmintics",
+"latest_procedure": "",
+"holder": "Merck Europe B.V.",
+"opinion_date": "2023-12-14",
+"outcome_date": "",
+"url": "https://www.ema.europa.eu/en/opinion-medicine-use-outside-EU/human/arpraziquantel",
+"first_published": "2023-12-19",
+"last_updated": "2024-02-08",
+"holder_status": ""
+},
+{
+"opinion_number": "H-W-005779",
+"medicine_name": "Actrapid",
+"opinion_status": "Positive opinion",
+"active_substance": "insulin human",
+"inn": "insulin human",
+"therapeutic_area": [
+"Diabetes Mellitus"
+],
+"atc_code": "A10AC01",
+"pharmacotherapeutic_group": "Drugs used in diabetes",
+"latest_procedure": "H-W-005779",
+"holder": "Novo Nordisk A/S",
+"opinion_date": "2022-04-22",
+"outcome_date": "2022-04-22",
+"url": "https://www.ema.europa.eu/en/opinion-medicine-use-outside-EU/human/actrapid",
+"first_published": "2022-04-22",
+"last_updated": "2022-07-22",
+"holder_status": ""
+}
+]
+},
+"eurostat_health_personnel": {
+"records": [
+{
+"dataset": "hlth_rs_physcat",
+"country_code": "MT",
+"country": "Malta",
+"year": "2011",
+"profession_code": "PSY",
+"profession": "Psychiatrists",
+"work_status_code": "",
+"work_status": "",
+"unit_code": "NR",
+"unit": "Number",
+"value": 26,
+"flags": "b"
+},
+{
+"dataset": "hlth_rs_prs2",
+"country_code": "CY",
+"country": "Cyprus",
+"year": "2009",
+"profession_code": "DENT",
+"profession": "Dentists",
+"work_status_code": "PRACT",
+"work_status": "Practising",
+"unit_code": "NR",
+"unit": "Number",
+"value": 757,
+"flags": "e"
+}
+]
+},
+"eurostat_hospital_beds": {
+"records": [
+{
+"dataset": "hlth_rs_bds1",
+"country_code": "MT",
+"country": "Malta",
+"year": "2014",
+"bed_type_code": "HBEDT_OTH",
+"bed_type": "Other beds in hospitals (HP.1)",
+"care_type_code": "TOTAL",
+"care_type": "Total",
+"ownership_code": "",
+"ownership": "",
+"unit_code": "NR",
+"unit": "Number",
+"value": 0,
+"flags": "b"
+},
+{
+"dataset": "hlth_rs_bds2",
+"country_code": "IS",
+"country": "Iceland",
+"year": "2023",
+"bed_type_code": "",
+"bed_type": "",
+"care_type_code": "",
+"care_type": "",
+"ownership_code": "PUB",
+"ownership": "Public ownership",
+"unit_code": "NR",
+"unit": "Number",
+"value": 992,
+"flags": ""
+}
+]
+},
+"eurostat_causes_of_death": {
+"records": [
+{
+"dataset": "hlth_cd_asdr2",
+"country_code": "HR",
+"country": "Croatia",
+"year": "2012",
+"sex_code": "T",
+"sex": "Total",
+"age_code": "TOTAL",
+"age": "Total",
+"cause_code": "TOTAL",
+"cause": "Total",
+"unit_code": "RT",
+"unit": "Rate",
+"value": 912.28,
+"flags": "d"
+},
+{
+"dataset": "hlth_cd_asdr2",
+"country_code": "MT",
+"country": "Malta",
+"year": "2011",
+"sex_code": "M",
+"sex": "Males",
+"age_code": "TOTAL",
+"age": "Total",
+"cause_code": "TOTAL",
+"cause": "Total",
+"unit_code": "RT",
+"unit": "Rate",
+"value": 1264,
+"flags": ""
+}
+]
+},
+"eurostat_health_expenditure": {
+"records": [
+{
+"dataset": "hlth_sha11_hc",
+"country_code": "MT",
+"country": "Malta",
+"year": "2017",
+"category_code": "HC1",
+"category": "Curative care",
+"unit_code": "MIO_EUR",
+"unit": "Million euro",
+"value": 498.3,
+"flags": ""
+},
+{
+"dataset": "hlth_sha11_hc",
+"country_code": "MT",
+"country": "Malta",
+"year": "2024",
+"category_code": "HC1",
+"category": "Curative care",
+"unit_code": "MIO_EUR",
+"unit": "Million euro",
+"value": 942.2,
+"flags": "p"
+}
+]
+},
+"eurostat_pharma_berd": {
+"records": [
+{
+"dataset": "rd_e_berdindr2",
+"country_code": "EL",
+"country": "Greece",
+"year": "2011",
+"nace_code": "C",
+"nace": "Manufacturing",
+"unit_code": "MIO_EUR",
+"unit": "Million euro",
+"value": 190.585,
+"flags": "b"
+},
+{
+"dataset": "rd_e_berdindr2",
+"country_code": "LV",
+"country": "Latvia",
+"year": "2014",
+"nace_code": "C",
+"nace": "Manufacturing",
+"unit_code": "MIO_EUR",
+"unit": "Million euro",
+"value": 30,
+"flags": ""
+}
+]
+},
+"eurostat_medicine_use_ehis": {
+"records": [
+{
+"dataset": "hlth_ehis_md1e",
+"country_code": "ES",
+"country": "Spain",
+"year": "2014",
+"medicine": "prescribed",
+"education_code": "TOTAL",
+"education": "All ISCED 2011 levels",
+"sex_code": "M",
+"sex": "Males",
+"age_code": "TOTAL",
+"age": "Total",
+"unit_code": "PC",
+"unit": "Percentage",
+"value": 46.2,
+"flags": ""
+},
+{
+"dataset": "hlth_ehis_md1e",
+"country_code": "MT",
+"country": "Malta",
+"year": "2014",
+"medicine": "prescribed",
+"education_code": "ED5-8",
+"education": "Tertiary education (levels 5-8)",
+"sex_code": "M",
+"sex": "Males",
+"age_code": "Y_GE65",
+"age": "65 years or over",
+"unit_code": "PC",
+"unit": "Percentage",
+"value": 75.1,
+"flags": "u"
+}
+]
+},
+"oecd_pharma_consumption": {
+"records": [
+{
+"country_code": "ESP",
+"country": "Spain",
+"atc_code": "A02A",
+"atc_group": "Antacids",
+"unit_code": "DDD_10P3HB",
+"unit": "Defined daily dose per 1 000 inhabitants per day",
+"year": "2024",
+"value": 0,
+"flags": ""
+},
+{
+"country_code": "ESP",
+"country": "Spain",
+"atc_code": "A02A",
+"atc_group": "Antacids",
+"unit_code": "DDD_10P3HB",
+"unit": "Defined daily dose per 1 000 inhabitants per day",
+"year": "2025",
+"value": 0,
+"flags": "P"
+}
+]
+},
+"oecd_pharma_sales": {
+"records": [
+{
+"country_code": "EST",
+"country": "Estonia",
+"atc_code": "_T",
+"atc_group": "Total",
+"unit_code": "XDC",
+"unit": "National currency",
+"unit_multiplier": "Millions",
+"year": "2000",
+"value": 72,
+"flags": ""
+},
+{
+"country_code": "LVA",
+"country": "Latvia",
+"atc_code": "_T",
+"atc_group": "Total",
+"unit_code": "XDC",
+"unit": "National currency",
+"unit_multiplier": "Millions",
+"year": "2023",
+"value": 572,
+"flags": "D"
+}
+]
+},
+"oecd_pharma_market_indicators": {
+"records": [
+{
+"country_code": "ITA",
+"country": "Italy",
+"indicator_code": "PH_MARKET",
+"indicator": "Share of generics in respective pharmaceutical market",
+"market_code": "_T",
+"market": "Total",
+"unit_code": "PT_SL_VOL_M",
+"unit": "Percentage of sales volume in the same market",
+"year": "2011",
+"value": 14.4,
+"flags": "B"
+},
+{
+"country_code": "ITA",
+"country": "Italy",
+"indicator_code": "PH_MARKET",
+"indicator": "Share of generics in respective pharmaceutical market",
+"market_code": "_T",
+"market": "Total",
+"unit_code": "PT_SL_VOL_M",
+"unit": "Percentage of sales volume in the same market",
+"year": "2020",
+"value": 27,
+"flags": ""
+}
+]
+}
+}
+}

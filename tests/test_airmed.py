@@ -179,16 +179,29 @@ if __name__ == "__main__":
     unittest.main()
 
 
+def _fixture_module():
+    """tests/make_fixture_release.py, loaded by path (the tests folder is not always importable as a package)."""
+    import importlib.util
+    path = Path(__file__).resolve().parent / "make_fixture_release.py"
+    spec = importlib.util.spec_from_file_location("make_fixture_release", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 class TestRelease(unittest.TestCase):
-    """The release builder must refuse anything unsafe or broken. Offline: small hand-made datasets."""
+    """The release builder must refuse anything unsafe or broken. Offline: the real sample records of every dataset
+    in tests/fixtures/release_sample.json (since ADS-1 the release checks every cell against its schema, so
+    placeholder values such as "x" in a date column would be refused)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fixture = _fixture_module()
+        cls.sample = cls.fixture.load_sample()
 
     def _collect(self, root, override=None, sources=None):
-        from airmed.collectors import ALL
-        for key, mod in ALL.items():
-            recs = (override or {}).get(key, [{f: "x" for f in mod.FIELDS} for _ in range(10)])
-            # held sources are written too (as an older copy left in out/ would be): the release must skip them
-            src = (sources or {}).get(key) or (load_registry()[key] if key in HELD else approved_source(key))
-            write_dataset(key, src, mod.FIELDS, recs, Path(root), {})
+        # held sources are written too (as an older copy left in out/ would be): the release must skip them
+        self.fixture.collect(Path(root), override=override, sources=sources, include_held=True, sample=self.sample)
 
     def test_full_release_builds_catalog(self):
         from airmed.release import build
@@ -227,12 +240,14 @@ class TestRelease(unittest.TestCase):
             build(Path(d) / "out", Path(d) / "dist" / "v1")
             folder = Path(d) / "dist" / "v1" / "nih_ireland"
             pkg = json.loads((folder / "datapackage.json").read_text(encoding="utf-8"))
-            self.assertIn("ODbL", pkg["licenses"][0]["title"])
-            self.assertEqual(pkg["licenses"][0]["path"], "https://opendatacommons.org/licenses/odbl/1.0/")
+            # ADS-1: the licence named by its SPDX id points to the licence text; the registry's statement follows
+            self.assertEqual(pkg["licenses"][0]["name"], "ODbL-1.0")
+            self.assertIn("ODbL", pkg["licenses"][1]["title"])
+            self.assertEqual(pkg["licenses"][1]["path"], "https://opendatacommons.org/licenses/odbl/1.0/")
             self.assertIn("ODbL", pkg["description"])
             payload = json.loads((folder / "nih_ireland.json").read_text(encoding="utf-8"))
             self.assertIn("ODbL", payload["licence"])
-            self.assertEqual(len(payload["records"]), 10)
+            self.assertEqual(len(payload["records"]), len(self.sample["nih_ireland"]))
             res = next(r for r in pkg["resources"] if r["format"] == "json")
             self.assertEqual(res["hash"], "sha256:" + hashlib.sha256((folder / "nih_ireland.json").read_bytes()).hexdigest())
 
@@ -250,16 +265,17 @@ class TestRelease(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self._collect(Path(d) / "out")
             build(Path(d) / "out", Path(d) / "dist" / "v1")
-            from airmed.collectors import ema_shortages
-            self._collect(Path(d) / "out2", {"ema_shortages": [{f: "x" for f in ema_shortages.FIELDS}]})
-            with self.assertRaises(ReleaseRefused):
+            self.assertGreaterEqual(len(self.sample["ema_shortages"]), 2)
+            self._collect(Path(d) / "out2", {"ema_shortages": self.sample["ema_shortages"][:1]})
+            with self.assertRaises(ReleaseRefused) as cm:
                 build(Path(d) / "out2", Path(d) / "dist" / "v1")
+            self.assertIn("smaller", str(cm.exception))
 
     def test_contact_details_refused_at_release(self):
+        import copy
         from airmed.release import ReleaseRefused, build
-        from airmed.collectors import nih_ireland
         with tempfile.TemporaryDirectory() as d:
-            bad = [{f: "x" for f in nih_ireland.FIELDS} for _ in range(10)]
+            bad = copy.deepcopy(self.sample["nih_ireland"])
             bad[0]["project_title"] = "write to pi@example.ie"
             self._collect(Path(d) / "out", {"nih_ireland": bad})
             with self.assertRaises(ReleaseRefused):

@@ -118,6 +118,10 @@ def main(argv=None) -> int:
             return 1
         print(f"ok    release: {res['datasets']} datasets, {res['records']:,} records -> {res['dist']}"
               + (f" (held, not released: {', '.join(res['held'])})" if res.get("held") else ""))
+        print(f"ok    data version {res['version']}; G2 {res['g2']}: {res['exact_duplicates_dropped']} exact duplicate "
+              f"rows dropped, {len(res['g2_warnings'])} warnings (g2.json)")
+        for w in res["g2_warnings"]:
+            print(f"warn  {w}")
         return 0
     held = held_sources()
     keys = list(ALL) if a.source == "all" else [a.source]
