@@ -1,5 +1,5 @@
 {
- "_about": "Every source Airmed may collect from. A collector refuses to run unless its source is listed here with status 'approved'. Changing a status needs a reviewed pull request that cites the licence page. Status 'pending' means a collector exists but the source is held until the publisher confirms the licence: it is never collected or released, and 'run all' and the release skip it. Field 'licence_notes' lists conditions or disclaimers that must travel with the data; '{retrieved_date}' in attribution or notes is filled with the collection date.",
+ "_about": "Every source Airmed may collect from. A collector refuses to run unless its source is listed here with status 'approved'. Changing a status needs a reviewed pull request that cites the licence page. Status 'pending' means a collector exists but the source is held until the publisher confirms the licence: it is never collected or released, and 'run all' and the release skip it. Field 'licence_notes' lists conditions or disclaimers that must travel with the data; '{retrieved_date}' in attribution or notes is filled with the collection date. Status 'derived' marks a dataset that the release builds from files in this repository instead of collecting it (no collector): org_groups, the organisation crosswalk (ADS-1 section 6, sources/org_groups/), released only when the release runs with --org-groups.",
  "licence_refs": {
   "LicenseRef-airmid-us-public-domain": {
    "title": "U.S. public domain: works of the United States Government (17 U.S.C. § 105)",
@@ -7347,6 +7347,81 @@
     "unit_code": "PT_SL_VAL_M % of sales value in the same market, PT_SL_VOL_M % of volume in the same market (DDDs, packs or units, see the country notes)",
     "unit": "Unit label",
     "value": "Value as published by the OECD"
+   }
+  },
+  "org_groups": {
+   "name": "Organisation groups: crosswalk of organisation names to corporate groups",
+   "status": "derived",
+   "reason": "Built by the release from sources/org_groups/ (tools/build_org_groups.py), not collected; released only with the release option --org-groups (the owner decides when it is published)",
+   "publisher": "Wikidata (Wikimedia Foundation); GLEIF (Global Legal Entity Identifier Foundation); Companies Registration Office, Ireland",
+   "endpoint": "https://priyalifescience.com/opendata/airmid/v1/pharma_company_ids/",
+   "licence": "CC0 1.0 and CC BY 4.0: Airmid Éireann's compilation of Wikidata (CC0) and GLEIF (CC0) data; the Companies Registration Office company names in aliases.csv (basis cro) are CRO open data under CC BY 4.0, credited in the attribution",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "licence_urls": {
+    "cro": "https://opendata.cro.ie/dataset/companies",
+    "gleif": "https://www.gleif.org/en/meta/lei-data-terms-of-use",
+    "wikidata": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+   },
+   "licence_id": "CC0-1.0 AND CC-BY-4.0",
+   "keywords": [
+    "organisations",
+    "corporate groups",
+    "company identifiers",
+    "crosswalk",
+    "lei",
+    "wikidata",
+    "cro"
+   ],
+   "spatial": [
+    "IE"
+   ],
+   "themes": [
+    "ECON"
+   ],
+   "cadence": "P3M",
+   "card": {
+    "motivation": "Answer \"everything about one company group across Airmid\" without guessing: each organisation column of a released dataset gets a <column>_org_group column with the group from this table (ADS-1 section 6.1).",
+    "limitations": "Auto layer only: the groups come from the pharma_company_ids dataset (Wikidata, GLEIF and CRO records of pharma, biotech and medtech companies relevant to Ireland), so most organisation names in the other datasets have no group yet. A name gets a group only by an exact match of its normalised form with an alias; spellings that differ after normalisation (an apostrophe, an accent, a lost ampersand) stay unmatched until they are added by hand. A group is the parent the identifiers state on the build date; later mergers and acquisitions are not reflected until the next build.",
+    "personal_data": "Legal entities only (the pharma_company_ids rule): names that look like a person's are left out of the aliases, and names withheld in a dataset never get a group."
+   },
+   "rai": {
+    "collection_type": "Derived: computed by Airmid Éireann from the pharma_company_ids dataset (identifier links only)",
+    "timeframe": "Corporate parents as the identifiers state them on the build date of the crosswalk"
+   },
+   "attribution": "Compiled by Airmid Éireann from its pharma_company_ids dataset: groups follow identifier links only (GLEIF ultimate accounting-consolidating parent, Wikidata parent organisation P749), never name similarity. Sources: Wikidata (CC0); GLEIF LEI data (CC0; Airmid's use is not endorsed by GLEIF, and Airmid Éireann claims no intellectual property in the LEIs); Companies Registration Office open data: Contains Irish Public Sector Data licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.",
+   "licence_notes": [
+    "A group is the corporate parent that the identifiers state (GLEIF ultimate parent, Wikidata parent organisation) on the build date of the crosswalk; it is not a statement about control. Groups with status auto are not checked by hand. Report a wrong grouping through https://priyalifescience.com/airmed."
+   ],
+   "fields_kept": [
+    "org_group_id",
+    "label",
+    "parent_lei",
+    "parent_qid",
+    "ror",
+    "hq_iso2",
+    "kind",
+    "status",
+    "verified_by",
+    "verified_date",
+    "notes"
+   ],
+   "fields_never": [
+    "person names",
+    "addresses",
+    "contact details"
+   ],
+   "field_docs": {
+    "org_group_id": "Stable id of the group, og:<slug>. Never reused: a merged group keeps its id with status merged_into:<id>",
+    "label": "Display name of the group: the English Wikidata label of its top entity (else its GLEIF legal name)",
+    "parent_lei": "LEI of the group's top entity (GLEIF ultimate parent), when known",
+    "parent_qid": "Wikidata item of the group's top entity, when known",
+    "ror": "ROR id, only for research organisations; empty in the auto layer",
+    "hq_iso2": "Country of the headquarters, ISO 3166-1 alpha-2; empty in the auto layer",
+    "kind": "pharma, biotech, medtech, cro, cdmo, distributor, generic, public_body, university or other; in the auto layer from the Wikidata sector classes of the pharma_company_ids dataset (top entity first)",
+    "status": "verified (checked by hand), auto (built from identifiers, not checked), merged_into:<org_group_id>, or retired",
+    "verified_by": "Initials of the person who checked the group by hand (never a full name); empty for auto groups",
+    "verified_date": "Date of the hand check (the group is the parent as of this date); empty for auto groups",
+    "notes": "Note on the group, e.g. a name used in some countries only"
    }
   }
  }

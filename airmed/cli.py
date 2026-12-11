@@ -79,6 +79,18 @@ def check(registry_path: Path = None, schema_dir: Path = None, collectors: dict 
             print(f"FAIL  {key}: approved in the registry but there is no collector")
     for key in schema_keys(schema_dir):
         if key not in collectors:
+            src = sources.get(key) or {}
+            if src.get("status") == "derived":  # built by the release from repository files (org_groups), no collector
+                problems = schema_problems(key, src.get("fields_kept") or [], schema_dir)
+                lic = licence_id_problem(src.get("licence_id"), refs)
+                problems += [lic] if lic else []
+                if problems:
+                    bad += 1
+                    for p in problems:
+                        print(f"FAIL  {key}: {p}")
+                else:
+                    print(f"ok    {key} (derived)")
+                continue
             bad += 1
             print(f"FAIL  {key}: schema file sources/schemas/{key}.json has no collector")
     return 1 if bad else 0
@@ -97,6 +109,8 @@ def main(argv=None) -> int:
     rel = sub.add_parser("release")
     rel.add_argument("--src", default="out")
     rel.add_argument("--dist", default="dist/v1")
+    rel.add_argument("--org-groups", action="store_true",
+                     help="add <column>_org_group columns and the org_groups dataset (ADS-1 section 6; owner's go)")
     a = ap.parse_args(argv)
     if a.cmd == "list":
         for key, s in load_registry().items():
@@ -112,7 +126,7 @@ def main(argv=None) -> int:
     if a.cmd == "release":
         from .release import ReleaseRefused, build
         try:
-            res = build(Path(a.src), Path(a.dist))
+            res = build(Path(a.src), Path(a.dist), org_groups=a.org_groups)
         except ReleaseRefused as e:
             print(f"REFUSED  {e}")
             return 1
@@ -120,6 +134,10 @@ def main(argv=None) -> int:
               + (f" (held, not released: {', '.join(res['held'])})" if res.get("held") else ""))
         print(f"ok    data version {res['version']}; G2 {res['g2']}: {res['exact_duplicates_dropped']} exact duplicate "
               f"rows dropped, {len(res['g2_warnings'])} warnings (g2.json)")
+        if res.get("org_groups"):
+            o = res["org_groups"]
+            print(f"ok    org groups: {o['cells_grouped']:,} of {o['cells_named']:,} organisation cells got a group "
+                  f"({(o['coverage'] or 0) * 100:.1f}%)")
         if res.get("g7"):
             print(f"ok    G7 schema diff: {res['g7']} (CHANGELOG.md)")
         for w in res["g2_warnings"]:

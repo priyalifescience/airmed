@@ -499,6 +499,13 @@ def root_doc(catalog: dict, entries: list, root_pkg: dict, refs: dict, citation:
                 f"{d.get('attribution', '')} Own Croissant file with this licence alone: "
                 f"{BASE_URL}{key}/{FILE_NAME}")
         record_sets.append(record_set(key, schema, file_id, key, desc, notes.get(key)))
+    if any(d["key"] == "org_groups" for d, _, _, _ in entries):  # ADS-1 section 6.3: references to the crosswalk
+        target = {"field": {"@id": field_uri("org_groups", "org_group_id")}}
+        for rs in record_sets:
+            names = {f["name"] for f in rs["field"]}
+            for f in rs["field"]:
+                if rs["name"] != "org_groups" and f["name"].endswith("_org_group") and f["name"][:-10] in names:
+                    f["references"] = target
     published = sorted(d.get("first_released") for d, _, _, _ in entries if d.get("first_released"))
     blanked = sum((pkg.get("airmed") or {}).get("values_blanked_by_privacy_guard", 0) or 0 for _, _, _, pkg in entries)
     doc = {

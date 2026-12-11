@@ -1,0 +1,26 @@
+{
+ "_about": "How the auto layer of sources/org_groups/ was built (tools/build_org_groups.py).",
+ "built": "2026-12-11",
+ "from": {
+  "dataset": "pharma_company_ids",
+  "retrieved": "2026-10-26T05:45:13+00:00",
+  "rows": 100
+ },
+ "groups": {
+  "total": 28,
+  "auto": 28,
+  "retired": 0
+ },
+ "aliases": {
+  "total": 107,
+  "by_basis": {
+   "lei": 22,
+   "gleif_child": 50,
+   "cro": 2,
+   "qid": 33
+  },
+  "with_seen_in": 107
+ },
+ "dropped_names_looking_personal": 4,
+ "conflicts": {}
+}

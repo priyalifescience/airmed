@@ -505,7 +505,10 @@ def dataset_card(d: dict, schema: dict, source: dict, ctx: dict, pkg: dict = Non
     L += [f"Dataset `{key}` of Airmid Éireann, Ireland's open pharma data project by {PUBLISHER}. "
           f"Data version {version} (standard ADS-1).", ""]
     files = [f"[{name.format(key=key)}]({name.format(key=key)})" for name, _ in DATASET_FILES if name != "README.md"]
-    L += ["Files: " + " · ".join(files) + f". Live copy: {base}{key}/", ""]
+    listed = {name.format(key=key) for name, _ in DATASET_FILES}
+    files += [f"[{n}]({n})" for n in (str(f.get("url", "")).rsplit("/", 1)[-1] for f in d.get("files") or [])
+              if n and n not in listed]  # extra tables, e.g. org_groups/aliases.csv
+    L +=["Files: " + " · ".join(files) + f". Live copy: {base}{key}/", ""]
 
     # 1. Summary
     lic_short = licence_id or d.get("licence", "")

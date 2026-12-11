@@ -1,0 +1,105 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "org_group_id",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "pattern": "og:[a-z0-9-]{2,40}"
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_entity": "organisation",
+   "x_reviewed": true
+  },
+  {
+   "name": "parent_lei",
+   "type": "string",
+   "constraints": {
+    "pattern": "[A-Z0-9]{18}\\d{2}"
+   },
+   "x_vocabulary": "GLEIF LEI",
+   "x_reviewed": true
+  },
+  {
+   "name": "parent_qid",
+   "type": "string",
+   "constraints": {
+    "pattern": "Q[1-9]\\d*"
+   },
+   "x_vocabulary": "Wikidata QID",
+   "x_reviewed": true
+  },
+  {
+   "name": "ror",
+   "type": "string",
+   "constraints": {
+    "pattern": "https://ror\\.org/0[a-z0-9]{6}\\d{2}"
+   },
+   "x_vocabulary": "ROR",
+   "x_reviewed": true
+  },
+  {
+   "name": "hq_iso2",
+   "type": "string",
+   "constraints": {
+    "pattern": "[A-Z]{2}"
+   },
+   "x_vocabulary": "ISO 3166-1 alpha-2",
+   "x_reviewed": true
+  },
+  {
+   "name": "kind",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "pattern": "pharma|biotech|medtech|cro|cdmo|distributor|generic|public_body|university|other"
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "status",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "pattern": "verified|auto|retired|merged_into:og:[a-z0-9-]{2,40}"
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "verified_by",
+   "type": "string",
+   "constraints": {
+    "pattern": "[A-Z]{2,4}"
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "verified_date",
+   "type": "date",
+   "x_reviewed": true
+  },
+  {
+   "name": "notes",
+   "type": "string",
+   "x_reviewed": true
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "org_group_id"
+ ],
+ "x_decisions": [
+  "org_groups is derived (registry status 'derived'): the release builds it from sources/org_groups/groups.csv (tools/build_org_groups.py), not from a collector. The alias table sources/org_groups/aliases.csv is published next to it as aliases.csv with the schema airmed.orgs.ALIAS_SCHEMA (ADS-1 section 6.2).",
+  "label is x_entity organisation but never gets an org_groups column of its own (the release skips the org_groups dataset when it adds <column>_org_group columns)."
+ ]
+}

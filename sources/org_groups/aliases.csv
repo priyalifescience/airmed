@@ -1,0 +1,108 @@
+alias_norm,org_group_id,entity_lei,entity_qid,entity_cro,basis,example_raw,seen_in,verified
+ABBVIE,og:abbvie,FR5LCKFTG8054YNNRU85,Q14662364,510846,lei,ABBVIE INC.,ch_specialities_list; cordis_health; ctgov_china; ctgov_europe; ctgov_india; ctgov_ireland; dailymed_spl_index; ema_medicines; ema_paediatric_plans; etenders_health_awards; eu_union_register_medicines; fda_approvals; fda_drug_establishments; fda_drug_recalls; fda_ndc_directory; fda_orange_book; fda_purple_book; fda_shortages; fi_fimea_medicines; fr_bdpm_medicines; hc_approvals; hc_drug_product_database; hc_notice_of_compliance; hpra_medicines; it_aifa_reimbursed_medicines; medicaid_drug_spending; no_fest_medicines; pharma_company_ids; sec_8k_deals; sec_product_revenue; sg_hsa_registered_products,False
+ABBVIE INTERNATIONAL HOLDINGS UNLIMITED,og:abbvie,254900G1ZR5QWOOR9W61,,683223,gleif_child,ABBVIE INTERNATIONAL HOLDINGS UNLIMITED COMPANY,pharma_company_ids,False
+ABBVIE IRELAND HOLDINGS,og:abbvie,549300WNXDH99N734A82,,,gleif_child,ABBVIE IRELAND HOLDINGS LIMITED,pharma_company_ids,False
+ABBVIE IRELAND HOLDINGS UNLIMITED,og:abbvie,549300WNXDH99N734A82,,518404,cro,ABBVIE IRELAND HOLDINGS UNLIMITED COMPANY,pharma_company_ids,False
+ABBVIE IRELAND UNLIMITED,og:abbvie,549300UGLN8IS551VC97,,515639,gleif_child,ABBVIE IRELAND UNLIMITED COMPANY,pharma_company_ids,False
+ABBVIE MANUFACTURING MANAGEMENT UNLIMITED,og:abbvie,549300W2SNQKMQAVI071,,521800,gleif_child,ABBVIE MANUFACTURING MANAGEMENT UNLIMITED COMPANY,pharma_company_ids,False
+ACTAVIS,og:allergan,549300T0GJTEK811VI53,Q343204,,lei,"Actavis, Inc.",fda_approvals; fda_drug_establishments; fda_drug_recalls; no_fest_medicines; pharma_company_ids; sg_hsa_registered_products,False
+ACTELION TREASURY UNLIMITED,og:johnson-and-johnson,549300YVRD2ZHV3HZS88,,668349,gleif_child,ACTELION TREASURY UNLIMITED COMPANY,pharma_company_ids,False
+AFFIMMUNE,og:affimmune,,Q141620109,,qid,Affimmune,pharma_company_ids,False
+ALCON,og:alcon,549300LDT5AP8S0NBM78,Q684825,,lei,ALCON AG,dailymed_spl_index; fda_approvals; fda_ndc_directory; fi_fimea_medicines; hc_notice_of_compliance; medicaid_drug_spending; no_fest_medicines; pharma_company_ids,False
+ALCON IRELAND,og:alcon,,Q107519630,,qid,Alcon (Ireland),pharma_company_ids,False
+ALKERMES,og:alkermes,549300YHRMYLL071E243,Q4727688,,lei,"ALKERMES, INC.",ctgov_europe; ctgov_ireland; dailymed_spl_index; fda_approvals; fda_drug_establishments; fda_drug_recalls; fda_ndc_directory; fda_orange_book; hc_drug_product_database; medicaid_drug_spending; pharma_company_ids; sg_hsa_registered_products,False
+ALLERGAN,og:allergan,635400FWJZQC1IPYUH69,Q906187,,lei,Allergan plc,cordis_health; ctgov_china; ctgov_europe; ctgov_india; ctgov_ireland; dailymed_spl_index; fda_approvals; fda_device_recalls; fda_drug_establishments; fda_drug_recalls; fda_ndc_directory; fi_fimea_medicines; hc_approvals; hc_drug_product_database; hc_notice_of_compliance; it_aifa_clinical_trials; medicaid_drug_spending; no_fest_medicines; pharma_company_ids,False
+ALLERGAN PHARMACEUTICALS HOLDINGS IRELAND UNLIMITED,og:allergan,549300H4OSWMT675QH86,,322424,gleif_child,Allergan Pharmaceuticals Holdings (Ireland) Unlimited Company,pharma_company_ids,False
+ALLERGAN PHARMACEUTICALS IRELAND UNLIMITED,og:abbvie,2549002UGSOFSLSA2L36,,514125,gleif_child,Allergan Pharmaceuticals Ireland Unlimited Company,eea_industrial_emissions_ireland; epa_pharma_licences; pharma_company_ids,False
+ALLERGAN UNLIMITED,og:allergan,635400FWJZQC1IPYUH69,,527629,cro,ALLERGAN UNLIMITED COMPANY,pharma_company_ids,False
+AMGEN,og:amgen,5493007TDQLA2Z7RB387,Q470517,,lei,AMGEN,cordis_health; ctgov_china; ctgov_europe; ctgov_india; ctgov_ireland; dailymed_spl_index; fda_approvals; fda_drug_establishments; fda_drug_recalls; fda_ndc_directory; fda_orange_book; fda_purple_book; fda_shortages; fda_warning_letters; hc_notice_of_compliance; it_aifa_clinical_trials; medicaid_drug_spending; pharma_company_ids; sec_8k_deals; sec_product_revenue,False
+AMO INTERNATIONAL HOLDINGS UNLIMITED,og:johnson-and-johnson,254900E05910TF66EJ49,,320486,gleif_child,AMO INTERNATIONAL HOLDINGS UNLIMITED COMPANY,pharma_company_ids,False
+AMO REGIONAL HOLDINGS,og:johnson-and-johnson,549300GQB7W17OXTWF17,,,gleif_child,AMO REGIONAL HOLDINGS,pharma_company_ids,False
+BAUSCH HEALTH,og:bausch-health,,Q1700871,,qid,Bausch Health,no_fest_medicines; pharma_company_ids,False
+BAUSCH HEALTH AMERICAS,og:bausch-health,KOO0397YRO83WY5MGD97,,,lei,"BAUSCH HEALTH AMERICAS, INC.",ctgov_europe; ctgov_india; fda_orange_book; pharma_company_ids,False
+BECKMAN COULTER,og:danaher,5493008CNCZVRJ77MV44,,,lei,"BECKMAN COULTER, INC.",cordis_health; ctgov_china; ctgov_europe; fda_device_recalls; fda_warning_letters; pharma_company_ids,False
+BECKMAN COULTER IRELAND,og:danaher,,Q30343835,,qid,Beckman Coulter (Ireland),fda_device_recalls; pharma_company_ids,False
+BECTON DICKINSON AND,og:becton-dickinson,ICE2EP6D98PQUILVRZ91,,,lei,"BECTON, DICKINSON AND COMPANY",ctgov_china; ctgov_europe; ctgov_india; dailymed_spl_index; fda_device_recalls; fda_drug_establishments; fda_drug_recalls; fda_ndc_directory; fda_orange_book; pharma_company_ids,False
+BECTON DICKINSON IRELAND,og:becton-dickinson,,Q29123858,,qid,Becton Dickinson (Ireland),pharma_company_ids,False
+CILAG HOLDING TREASURY UNLIMITED,og:johnson-and-johnson,549300ISHSM99HBJCS21,,614887,gleif_child,CILAG HOLDING TREASURY UNLIMITED COMPANY,pharma_company_ids,False
+COVIDIEN,og:medtronic,,Q908172,,qid,Covidien,dailymed_spl_index; fda_approvals; fda_device_recalls; pharma_company_ids,False
+DANAHER,og:danaher,,Q1159256,,qid,Danaher Corporation,pharma_company_ids,False
+DEPUY IRELAND UNLIMITED,og:johnson-and-johnson,549300BY4LMEVCRS2G17,,263572,gleif_child,DEPUY IRELAND UNLIMITED COMPANY,cordis_health; pharma_company_ids,False
+ENDO INTERNATIONAL,og:endo-international,,Q5376211,,qid,Endo International plc,pharma_company_ids,False
+ENZOLVE TECHNOLOGIES IRELAND,og:enzolve-technologies-ireland,,Q55454011,,qid,Enzolve Technologies (Ireland),pharma_company_ids,False
+FOURNIER LABORATORIES IRELAND,og:abbvie,549300EA04TY04J42B85,,345437,gleif_child,FOURNIER LABORATORIES IRELAND LIMITED,ema_medicines; ema_paediatric_plans; fda_drug_establishments; fda_ndc_directory; pharma_company_ids; sg_hsa_registered_products,False
+GLAXOSMITHKLINE IRELAND,og:gsk,,Q29123153,,qid,GlaxoSmithKline (Ireland),ema_medicines; ema_paediatric_plans; eu_orphan_exclusivity; eu_union_register_medicines; fi_fimea_medicines; fr_bdpm_medicines; hpra_medicines; it_aifa_reimbursed_medicines; no_fest_medicines; openalex_ireland_pharma; pharma_company_ids,False
+GLAXOSMITHKLINE TRADING SERVICES,og:gsk,549300LUUARXC1IWCI61,,406446,gleif_child,GLAXOSMITHKLINE TRADING SERVICES LIMITED,ema_medicines; ema_paediatric_plans; eu_orphan_exclusivity; eu_union_register_medicines; fi_fimea_medicines; hpra_medicines; it_aifa_reimbursed_medicines; it_aifa_shortages; no_fest_medicines; pharma_company_ids,False
+GSK,og:gsk,5493000HZTVUYLO1D793,Q212322,,lei,GSK PLC,pharma_company_ids; sec_product_revenue,False
+HORIZON THERAPEUTICS,og:amgen,,Q16844753,,qid,Horizon Therapeutics,ema_paediatric_plans; pharma_company_ids,False
+HOSPIRA IRELAND HOLDINGS UNLIMITED,og:pfizer,549300V70EK10U0EN673,,381955,gleif_child,HOSPIRA IRELAND HOLDINGS UNLIMITED COMPANY,pharma_company_ids,False
+HOWMEDICA INTERNATIONAL S DE R L,og:stryker,549300YWWIKX3228SV54,,901582,gleif_child,HOWMEDICA INTERNATIONAL S. DE R.L.,eea_industrial_emissions_ireland; pharma_company_ids,False
+ICON,og:icon,,Q78151302,,qid,ICON plc,cordis_health; pharma_company_ids,False
+IDENTIGEN,og:identigen,,Q5988181,,qid,IdentiGEN,pharma_company_ids,False
+IPSEN,og:ipsen,549300M6SGDPB4Z94P11,Q111546,,lei,IPSEN,ctgov_china; ctgov_europe; ctgov_india; ctgov_ireland; fda_approvals; hc_notice_of_compliance; it_aifa_reimbursed_medicines; no_fest_medicines; pharma_company_ids,False
+IPSEN IRELAND,og:ipsen,,Q29109892,,qid,Ipsen (Ireland),pharma_company_ids,False
+JANSSEN FRANCE TREASURY UNLIMITED,og:johnson-and-johnson,54930006S2NTYGBMQV61,,727929,gleif_child,JANSSEN FRANCE TREASURY UNLIMITED COMPANY,pharma_company_ids,False
+JANSSEN IRISH FINANCE UNLIMITED,og:johnson-and-johnson,549300AA3K3YTQKEGS51,,561973,gleif_child,JANSSEN IRISH FINANCE UNLIMITED COMPANY,pharma_company_ids,False
+JANSSEN JAPAN TREASURY UNLIMITED,og:johnson-and-johnson,54930006SAGOBNBT2H37,,727931,gleif_child,JANSSEN JAPAN TREASURY UNLIMITED COMPANY,pharma_company_ids,False
+JANSSEN MEXICO TREASURY UNLIMITED,og:johnson-and-johnson,54930006SIJVMPZUH313,,728161,gleif_child,JANSSEN MEXICO TREASURY UNLIMITED COMPANY,pharma_company_ids,False
+JANSSEN PHARMACEUTICAL SCIENCES UNLIMITED,og:johnson-and-johnson,549300ZLWKENTK81C428,,572261,gleif_child,JANSSEN PHARMACEUTICAL SCIENCES UNLIMITED COMPANY,fda_drug_establishments; fda_ndc_directory; pharma_company_ids,False
+JANSSEN PHARMACEUTICAL UNLIMITED,og:johnson-and-johnson,549300PB7J53DZG89587,,79963,gleif_child,JANSSEN PHARMACEUTICAL UNLIMITED COMPANY,pharma_company_ids,False
+JANSSEN SCIENCES IRELAND UNLIMITED,og:johnson-and-johnson,549300O8V57MJNOAS059,,472372,gleif_child,JANSSEN SCIENCES IRELAND UNLIMITED COMPANY,epa_pharma_licences; hpra_medicines; it_aifa_clinical_trials; pharma_company_ids,False
+JAZZ PHARMACEUTICALS,og:jazz-pharmaceuticals,,Q16255113,,qid,Jazz Pharmaceuticals,ctgov_china; ctgov_europe; ctgov_india; ctgov_ireland; dailymed_spl_index; fda_ndc_directory; fda_orange_book; fda_purple_book; it_aifa_clinical_trials; medicaid_drug_spending; pharma_company_ids; sec_8k_deals; sec_product_revenue,False
+JOHNSON AND JOHNSON,og:johnson-and-johnson,549300G0CFPGEF6X2043,Q333718,,lei,Johnson & Johnson,fda_approvals; fda_drug_recalls; hc_drug_product_database; hc_notice_of_compliance; no_fest_medicines; pharma_company_ids; sec_8k_deals; sec_product_revenue,False
+JOHNSON AND JOHNSON EUROPEAN TREASURY UNLIMITED,og:johnson-and-johnson,549300C19T5D8W2HKM77,,369983,gleif_child,JOHNSON & JOHNSON EUROPEAN TREASURY UNLIMITED COMPANY,pharma_company_ids,False
+JOHNSON AND JOHNSON INTERNATIONAL FINANCIAL SERVICES UNLIMITED,og:johnson-and-johnson,549300830QN2NJ5LC280,,210175,gleif_child,JOHNSON & JOHNSON INTERNATIONAL FINANCIAL SERVICES UNLIMITED COMPANY,pharma_company_ids,False
+JOHNSON AND JOHNSON IRELAND,og:johnson-and-johnson,,Q30338426,,qid,Johnson & Johnson (Ireland),etenders_health_awards; pharma_company_ids,False
+JOHNSON AND JOHNSON IRISH FINANCE COMPANY,og:johnson-and-johnson,549300AMHRACN7BOM302,,723544,gleif_child,JOHNSON & JOHNSON IRISH FINANCE COMPANY LIMITED,pharma_company_ids,False
+JOHNSON AND JOHNSON VISION CARE IRELAND UNLIMITED,og:johnson-and-johnson,549300LWR1LNYNYI1C91,,210174,gleif_child,JOHNSON & JOHNSON VISION CARE IRELAND UNLIMITED COMPANY,pharma_company_ids,False
+LEO HOLDING,og:leo-holding,,Q107057887,,qid,LEO Holding,pharma_company_ids,False
+LEO PHARMA,og:leo-holding,52990077KVK7QCK2NG31,Q1798020,,lei,LEO Pharma A/S,cordis_health; ctgov_china; ctgov_europe; ctgov_india; ctgov_ireland; dailymed_spl_index; eea_industrial_emissions_ireland; ema_medicines; ema_paediatric_plans; epa_pharma_licences; eu_union_register_medicines; fda_approvals; fda_drug_establishments; fda_drug_recalls; fda_ndc_directory; fda_orange_book; fda_purple_book; fi_fimea_medicines; hc_approvals; hc_drug_product_database; hc_notice_of_compliance; hpra_medicines; it_aifa_clinical_trials; it_aifa_reimbursed_medicines; medicaid_drug_spending; no_fest_medicines; pharma_company_ids; sg_hsa_registered_products,False
+LEO PHARMA IRELAND,og:leo-holding,,Q28974301,,qid,Leo Pharma (Ireland),pharma_company_ids,False
+MALLINCKRODT IRELAND,og:mallinckrodt-pharmaceuticals,,Q30273990,,qid,Mallinckrodt (Ireland),fda_approvals; openalex_ireland_pharma; pharma_company_ids,False
+MALLINCKRODT PHARMACEUTICALS,og:mallinckrodt-pharmaceuticals,,Q6744211,,qid,Mallinckrodt Pharmaceuticals,fda_drug_recalls; pharma_company_ids,False
+MCCAULEY,og:mccauley,,Q117196729,,qid,McCauley,pharma_company_ids,False
+MEDTRONIC,og:medtronic,,Q642189,,qid,Medtronic plc,cordis_health; ctgov_china; ctgov_europe; ctgov_india; ctgov_ireland; fda_device_recalls; fda_drug_establishments; fda_warning_letters; pharma_company_ids; sec_8k_deals,False
+MEDTRONIC IRELAND,og:medtronic,,Q29123588,,qid,Medtronic (Ireland),etenders_health_awards; pharma_company_ids,False
+MINDFIELD BIOSYSTEMS,og:mindfield-biosystems,984500FF9D3B59EFA315,Q141163810,645652,lei,MINDFIELD BIOSYSTEMS LIMITED,pharma_company_ids,False
+NEURAVI,og:johnson-and-johnson,549300T4S8DQDSBGS351,,468507,gleif_child,NEURAVI LIMITED,cordis_health; ctgov_europe; ctgov_ireland; pharma_company_ids,False
+PERKINELMER,og:perkinelmer,,Q2066858,,qid,PerkinElmer,pharma_company_ids,False
+PERKINELMER IRELAND,og:perkinelmer,,Q30343796,,qid,PerkinElmer (Ireland),pharma_company_ids,False
+PERRIGO COMPANY,og:perrigo-company,,Q2916497,,qid,Perrigo Company Plc,fda_drug_recalls; pharma_company_ids,False
+PERRIGO COMPANY PUBLIC LIMITED,og:perrigo-company,549300IFOQS6R1QLY196,,529592,lei,PERRIGO COMPANY PUBLIC LIMITED COMPANY,pharma_company_ids,False
+PERRIGO FINANCE UNLIMITED,og:perrigo-company,549300E86RB6YCTMRM83,,392565,gleif_child,PERRIGO FINANCE UNLIMITED COMPANY,pharma_company_ids,False
+PFIZER,og:pfizer,765LHXWGK1KXCLTFYQ30,Q206921,,lei,PFIZER INC.,ch_specialities_list; cordis_health; ctgov_china; ctgov_europe; ctgov_india; ctgov_ireland; dailymed_spl_index; ema_medicines; ema_paediatric_plans; ema_post_authorisation; eu_orphan_exclusivity; eu_union_register_medicines; fda_approvals; fda_device_recalls; fda_drug_establishments; fda_drug_recalls; fda_orange_book; fda_purple_book; fda_shortages; fi_fimea_medicines; hc_notice_of_compliance; it_aifa_clinical_trials; it_aifa_reimbursed_medicines; no_fest_medicines; pharma_company_ids; sec_8k_deals; sec_product_revenue,False
+PFIZER CORK,og:pfizer,549300EFJSN25CD1DK58,,218371,gleif_child,PFIZER CORK LIMITED,pharma_company_ids,False
+PFIZER GLOBAL SUPPLY UNLIMITED,og:pfizer,549300HQJD9EWMA52875,,392629,gleif_child,PFIZER GLOBAL SUPPLY UNLIMITED COMPANY,pharma_company_ids,False
+PFIZER HEALTHCARE IRELAND UNLIMITED,og:pfizer,549300FGM84PB662TJ98,,127002,gleif_child,PFIZER HEALTHCARE IRELAND UNLIMITED COMPANY,cordis_health; hpra_medicines; pharma_company_ids,False
+PFIZER HOLDING VENTURES UNLIMITED,og:pfizer,549300RPIPTTERLCEW31,,373286,gleif_child,PFIZER HOLDING VENTURES UNLIMITED COMPANY,pharma_company_ids,False
+PFIZER HOLDINGS EUROPE UNLIMITED,og:pfizer,549300W821XJJBM8SY91,,260334,gleif_child,PFIZER HOLDINGS EUROPE UNLIMITED COMPANY,pharma_company_ids,False
+PFIZER INVESTMENT CAPITAL UNLIMITED,og:pfizer,4AI57B9S5JMWNID5H796,,346615,gleif_child,PFIZER INVESTMENT CAPITAL UNLIMITED COMPANY,pharma_company_ids,False
+PFIZER IRELAND PHARMACEUTICALS,og:pfizer,,Q30274031,,qid,Pfizer Ireland Pharmaceuticals,cordis_health; eea_industrial_emissions_ireland; ema_medicines; fda_approvals; hpra_medicines; it_aifa_reimbursed_medicines; pharma_company_ids,False
+PFIZER IRELAND PHARMACEUTICALS UNLIMITED,og:pfizer,254900916EI8NU0SVV60,,490938,lei,PFIZER IRELAND PHARMACEUTICALS UNLIMITED COMPANY,eea_industrial_emissions_ireland; ema_medicines; epa_pharma_licences; eu_union_register_medicines; fda_drug_establishments; fda_ndc_directory; fda_purple_book; fi_fimea_medicines; no_fest_medicines; pharma_company_ids; sg_hsa_registered_products,False
+PFIZER IRELAND VENTURES UNLIMITED,og:pfizer,549300UIRPWUKR8LSS76,,331419,gleif_child,PFIZER IRELAND VENTURES UNLIMITED COMPANY,pharma_company_ids,False
+PFIZER MANUFACTURING IRELAND UNLIMITED,og:pfizer,549300I9VNI3ESCYRO60,,79355,gleif_child,PFIZER MANUFACTURING IRELAND UNLIMITED COMPANY,pharma_company_ids,False
+PFIZER MANUFACTURING SERVICES UNLIMITED,og:pfizer,5493000Y3NC07VIPVH21,,396029,gleif_child,PFIZER MANUFACTURING SERVICES UNLIMITED COMPANY,pharma_company_ids,False
+PFIZER SERVICE COMPANY IRELAND UNLIMITED,og:pfizer,549300CU3OGJ7EMS2U55,,167647,gleif_child,PFIZER SERVICE COMPANY IRELAND UNLIMITED COMPANY,pharma_company_ids,False
+PFIZER SHARED SERVICES UNLIMITED,og:pfizer,549300JBHFOL5SPE1J86,,355755,gleif_child,PFIZER SHARED SERVICES UNLIMITED COMPANY,pharma_company_ids,False
+PFIZER TRANSACTIONS IRELAND UNLIMITED,og:pfizer,54930017XQ3IZWXX5166,,485322,gleif_child,PFIZER TRANSACTIONS IRELAND UNLIMITED COMPANY,pharma_company_ids,False
+PFIZER WORLDWIDE SERVICES UNLIMITED,og:pfizer,5493007J03RWC66D2U30,,559324,gleif_child,PFIZER WORLDWIDE SERVICES UNLIMITED COMPANY,pharma_company_ids,False
+REVVITY,og:perkinelmer,549300IKL1SDPFI7N655,,,lei,"Revvity, Inc.",pharma_company_ids,False
+SHIRE,og:takeda-pharmaceutical,54930005LQRLI2UXRQ59,Q905049,,lei,SHIRE PLC,ctgov_china; ctgov_europe; ctgov_india; ctgov_ireland; dailymed_spl_index; fda_approvals; fda_drug_recalls; no_fest_medicines; pharma_company_ids,False
+SHIRE IRELAND,og:takeda-pharmaceutical,,Q28999518,,qid,Shire (Ireland),pharma_company_ids,False
+SHIRE PHARMACEUTICALS IRELAND,og:takeda-pharmaceutical,549300W38NDHJFQCL870,,349143,gleif_child,SHIRE PHARMACEUTICALS IRELAND LIMITED,ema_paediatric_plans; etenders_health_awards; eu_union_register_medicines; fi_fimea_medicines; hc_approvals; hc_notice_of_compliance; pharma_company_ids,False
+SMITHKLINE BEECHAM CORK,og:gsk,549300HZWFXYDEEPO255,,217028,gleif_child,SMITHKLINE BEECHAM (CORK) LIMITED,eea_industrial_emissions_ireland; fda_drug_establishments; pharma_company_ids,False
+STIEFEL LABORATORIES LEGACY IRELAND,og:gsk,2138008PMGGC7WN2QO54,,49850,gleif_child,STIEFEL LABORATORIES LEGACY (IRELAND) LIMITED,it_aifa_shortages; pharma_company_ids,False
+STRYKER,og:stryker,5493002F0SC4JTBU5137,Q2357515,,lei,STRYKER CORPORATION,fda_device_recalls; pharma_company_ids; sec_8k_deals; sec_product_revenue,False
+STRYKER IFSC DESIGNATED ACTIVITY,og:stryker,549300TL3FOFZ8E27057,,272392,gleif_child,STRYKER IFSC DESIGNATED ACTIVITY COMPANY,pharma_company_ids,False
+STRYKER IRELAND,og:stryker,5493005YQVR5TQ41KN58,Q29123215,272391,lei,STRYKER IRELAND LIMITED,pharma_company_ids,False
+STRYKER NV OPERATIONS,og:stryker,549300K7RRLJP1IKQS02,,491248,gleif_child,STRYKER NV OPERATIONS LIMITED,pharma_company_ids,False
+STRYKER PUERTO RICO,og:stryker,5493006PT8KZ7SIU1502,,349554,gleif_child,STRYKER PUERTO RICO LIMITED,pharma_company_ids,False
+TAKEDA PHARMACEUTICAL,og:takeda-pharmaceutical,,Q899133,,qid,Takeda Pharmaceutical Company,pharma_company_ids,False
+TEVA PHARMACEUTICAL INDUSTRIES,og:teva-pharmaceutical-industries,,Q898750,,qid,Teva Pharmaceutical Industries Ltd.,cordis_health; fda_drug_establishments; fda_drug_recalls; fda_orange_book; hc_drug_product_database; hc_notice_of_compliance; no_fest_medicines; pharma_company_ids; sg_hsa_registered_products,False
+TEVA PHARMACEUTICALS IRELAND,og:teva-pharmaceutical-industries,,Q30274073,,qid,Teva Pharmaceuticals (Ireland),openalex_ireland_pharma; pharma_company_ids,False
+VALEANT PHARMACEUTICALS IRELAND,og:bausch-health,,Q29122992,,qid,Valeant Pharmaceuticals (Ireland),pharma_company_ids,False
+VISION CARE FINANCE UNLIMITED,og:johnson-and-johnson,549300D58HG4F7X77J51,,660145,gleif_child,VISION CARE FINANCE UNLIMITED COMPANY,pharma_company_ids,False
+WYETH MEDICA G CASTLE,og:pfizer,549300NMP2CRHLZWJL64,,,gleif_child,WYETH MEDICA G CASTLE,pharma_company_ids,False
+WYETH MEDICA IRELAND,og:pfizer,5493006REPZ8EO5GIJ28,,,gleif_child,WYETH MEDICA IRELAND,fi_fimea_medicines; pharma_company_ids,False
+ÉLAN,og:perrigo-company,,Q1324860,,qid,Élan,pharma_company_ids,False
+טבע תעשיות פרמצבטיות בע מ,og:teva-pharmaceutical-industries,549300BAFGM4RC74ZJ94,,,lei,"טבע תעשיות פרמצבטיות בע""מ",pharma_company_ids,False

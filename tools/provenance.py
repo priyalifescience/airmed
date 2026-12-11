@@ -143,6 +143,13 @@ def dataset_record(dist: Path, entry: dict, source: dict) -> dict:
     if any(f.get("name") == ROW_ID for f in schema.get("fields", [])):
         steps.append({"step": "release", "column_added": ROW_ID,
                       "how": "first 16 hex characters of the SHA-256 of the canonical row (ADS-1 section 4.3)"})
+    names = [f.get("name", "") for f in schema.get("fields", [])]
+    for name in names:
+        if name.endswith("_org_group") and name[:-len("_org_group")] in names:
+            steps.append({"step": "release", "column_added": name,
+                          "how": "organisation group of " + name[:-len("_org_group")] + ": exact match of the "
+                                 "normalised name with an identifier-derived alias of the org_groups dataset "
+                                 "(ADS-1 section 6); empty when unknown or withheld"})
     return {
         "title": entry.get("title", ""),
         "records": entry.get("records"),

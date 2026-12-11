@@ -409,6 +409,8 @@ def audit_dataset(dist: Path, meta: dict, release_time, source: dict, issues: li
         # beyond ADS-1 section 8: what G8 and the 2026-11-09 audit also look at
         "exact_duplicates_after_drop": left,
     }
+    if extra.orgs:  # the counts behind org_group_coverage (summed in the summary)
+        entry["org_group_cells"] = {name: {"named": o["named"], "grouped": o["grouped"]} for name, o in extra.orgs.items()}
     if not pk.get("unique"):
         entry["pk_problem"] = pk.get("problem") or f"{pk['repeats']} repeats, {pk['empty']} empty"
     if dups.get("kept") and dups["count"]:
@@ -448,6 +450,15 @@ def g7_result(dist: Path) -> "str | None":
     return m[1] if m else "no previous release"
 
 
+def _org_summary(cells: list) -> dict:
+    """ADS-1 section 6: the release-wide share of organisation cells (rows x organisation columns, with a name) whose
+    <column>_org_group is filled."""
+    named = sum(c["named"] for c in cells)
+    grouped = sum(c["grouped"] for c in cells)
+    return {"columns": len(cells), "cells_named": named, "cells_grouped": grouped,
+            "coverage": _ratio(grouped, named) if named else None}
+
+
 def audit(dist: Path, registry: dict = None, known: dict = None, progress=None) -> dict:
     """quality.json for a release folder (ADS-1 section 8), without the G8 block (see gate())."""
     dist = Path(dist)
@@ -478,7 +489,8 @@ def audit(dist: Path, registry: dict = None, known: dict = None, progress=None) 
     g7 = g7_result(dist)
     if g7:
         gates["G7"] = g7
-    overall =[d["score"]["overall"] for d in datasets.values()]
+    overall = [d["score"]["overall"] for d in datasets.values()]
+    cells = [c for d in datasets.values() for c in (d.get("org_group_cells") or {}).values()]
     version = catalog.get("version") or ""
     if not version:  # a catalog from before ADS-1: the generator names the software version
         m = re.search(r"(\d+\.\d+\.\d+)", str(catalog.get("generator", "")))
@@ -493,6 +505,7 @@ def audit(dist: Path, registry: dict = None, known: dict = None, progress=None) 
             "gates": gates,
             "stale": sorted(k for k, d in datasets.items() if d["freshness"]["stale"]),
             "score_median": round(statistics.median(overall), 3) if overall else None,
+            **({"org_group_coverage": _org_summary(cells)} if cells else {}),
         },
         "generated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "generator": f"tools/quality_audit.py (airmed {__version__})",
@@ -622,7 +635,11 @@ def markdown(q: dict) -> str:
         f"- Datasets: {s['datasets']}; records: {s['records']:,}",
         "- Gates: " + (", ".join(f"{k} {v}" for k, v in s["gates"].items()) or "none recorded"),
         f"- Median overall score: {s['score_median']}",
-        "- Stale datasets: " + (", ".join(f"`{k}`" for k in s["stale"]) or "none"), "",
+        "- Stale datasets: " + (", ".join(f"`{k}`" for k in s["stale"]) or "none"),
+        *([f"- Organisation groups: {s['org_group_coverage']['cells_grouped']:,} of "
+           f"{s['org_group_coverage']['cells_named']:,} organisation cells have a group "
+           f"({_pct(s['org_group_coverage']['coverage'])}) in {s['org_group_coverage']['columns']} columns"]
+          if s.get("org_group_coverage") else []), "",
         f"## Gate G8: {g8['result']}", "",
     ]
     if g8.get("previous"):

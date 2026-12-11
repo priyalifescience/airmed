@@ -15,6 +15,8 @@ schema.json (Table Schema v2, typed, from sources/schemas/<key>.json), plus:
   <key>/README.md and <key>/dictionary.csv   the dataset card and its fields
   CHANGELOG.md        record counts compared with the previous release, then the schema changes (gate G7)
   provenance.json     per dataset: source, collection time, collector code, changes made (tools/provenance.py)
+  org_groups/         only with the option org_groups (ADS-1 section 6): the organisation crosswalk as a dataset,
+                      org_groups.csv (the groups) and aliases.csv, from sources/org_groups/ (airmed/orgs.py)
 
 After the release, the weekly run (tools/weekly.sh, ADS-1 section 7.2) adds, in this order: links/ (tools/
 link_medicines.py), croissant.json and <key>/croissant.json (tools/croissant.py), quality.json and quality.md with
@@ -39,7 +41,15 @@ ADS-1 steps (Airmid Data Standard v1, sections 4.3 and 7.2):
     schema.json (schema_sha256) next to the hashes of the data files;
   - G7: the schemas are compared with the release being replaced (tools/schema_diff.py): a removed, renamed or
     incompatibly retyped field or a primary-key change refuses the release unless the MAJOR version went up;
-    additions are listed in CHANGELOG.md.
+    additions are listed in CHANGELOG.md;
+  - organisation groups (ADS-1 section 6), only when build() gets org_groups=True (`release --org-groups`; publishing
+    the org_groups dataset needs the owner's go): sources/org_groups/ is checked first (orgs.crosswalk_problems; a
+    problem refuses the release), then every dataset whose schema marks columns "x_entity": "organisation" gets
+    <column>_org_group after them at the end of the CSV and JSON records (after airmid_row_id), filled by an exact
+    match of the normalised name with an alias (never fuzzy; withheld and person-looking names never get a group; a
+    list column gets the list of groups of its items). The source columns are unchanged. The org_groups dataset is
+    released next to the others, and the root datapackage.json declares foreign keys from each string
+    <column>_org_group (and from aliases.csv) to org_groups.org_group_id. Without the option nothing changes.
 
 Safety: the release is refused if any approved source is missing, if a dataset fails its privacy re-check, if a
 dataset's CSV and JSON copies disagree (row count, or any value of any row: the JSON copy must hold the CSV's rows in
@@ -64,6 +74,8 @@ from .collectors import ALL
 from .docs_out import write_docs
 from .output import (CONTRIBUTOR_TITLE, DATAPACKAGE_PROFILE, HOMEPAGE, data_version, datapackage,
                      licence_entry, licence_metadata, licence_tokens, source_file_date, write_json)
+from . import orgs
+from .output import _cell
 from .privacy import EMAIL_RE, PHONE_RE
 from .registry import approved_source, held_sources, licence_refs, load_registry
 from .schema import (ROW_ID, copies_disagree, exact_duplicate_rows, json_list_problems, load_schema, public_schema,
@@ -180,18 +192,19 @@ def _read_csv(path: Path) -> tuple:
     return header, rows
 
 
-def _write_csv(path: Path, header: list, rows, extra: tuple = None) -> None:
+def _write_csv(path: Path, header: list, rows, extra=None) -> None:
     """Write a table with the dialect output.write_dataset uses (csv.writer defaults = CSV_DIALECT). `extra` =
-    (name, values) appends one column."""
+    (name, values) appends one column, a list of such pairs appends several in that order."""
+    if extra is not None and isinstance(extra, tuple):
+        extra = [extra]
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        if extra is None:
+        if not extra:
             w.writerow(header)
             w.writerows(rows)
         else:
-            name, values = extra
-            w.writerow(list(header) + [name])
-            w.writerows(list(row) + [v] for row, v in zip(rows, values))
+            w.writerow(list(header) + [name for name, _ in extra])
+            w.writerows(list(row) + list(cells) for row, cells in zip(rows, zip(*(v for _, v in extra))))
 
 
 def _rows(n: int) -> str:
@@ -339,9 +352,89 @@ def _root_package(datasets: list, resources: list, version: str, now: str, refs:
     }
 
 
+def _org_groups_dataset(staged: Path, org_dir, registry: dict, refs: dict, version: str, now: str, base_url: str,
+                        schema_dir, max_error_ratio: float) -> tuple:
+    """Write staged/org_groups/ (ADS-1 section 6.2): org_groups.csv (groups.csv as curated), org_groups.json, aliases.csv,
+    schema.json, aliases.schema.json and datapackage.json. Returns (catalog entry, root resources, G2 summary)."""
+    key = orgs.ORG_KEY
+    source = registry.get(key)
+    if not source or source.get("status") != orgs.DERIVED_STATUS:
+        raise ReleaseRefused(f"{key}: no registry entry with status {orgs.DERIVED_STATUS!r}")
+    org_dir = Path(org_dir or orgs.ORG_DIR)
+    out = staged / key
+    out.mkdir()
+    built = {}
+    if (org_dir / "build.json").exists():
+        built = json.loads((org_dir / "build.json").read_text(encoding="utf-8"))
+    retrieved = built.get("built") or now[:10]
+    schema = load_schema(key, schema_dir, registry)
+    header, rows = _read_csv(org_dir / "groups.csv")
+    g2 = g2_check(key, schema, header, rows, None, max_error_ratio)
+    a_header, a_rows = _read_csv(org_dir / "aliases.csv")
+    g2_check(f"{key}/aliases.csv", orgs.ALIAS_SCHEMA, a_header, a_rows, None, max_error_ratio)
+    shutil.copyfile(org_dir / "groups.csv", out / f"{key}.csv")
+    shutil.copyfile(org_dir / "aliases.csv", out / "aliases.csv")
+    records = [dict(zip(header, r)) for r in rows]
+    lic = licence_metadata(source, retrieved, refs)
+    with open(out / f"{key}.json", "w", encoding="utf-8") as f:
+        json.dump({"source": source["name"], "attribution": lic["attribution"], "licence": source["licence"],
+                   "retrieved": retrieved, "count": len(records), "records": records}, f, ensure_ascii=False,
+                  separators=(",", ":"))
+    pub = public_schema(key, schema_dir=schema_dir, sources=registry)
+    write_json(out / "schema.json", pub)
+    write_json(out / "aliases.schema.json", orgs.ALIAS_SCHEMA)
+    pkg = datapackage(key, source, out, lic, version=version, created=retrieved,
+                      airmed={"records": len(records), "aliases": len(a_rows), "values_blanked_by_privacy_guard": 0,
+                              "blanked_by_field": {}, "exact_duplicates_dropped": 0})
+    from .output import table_resource
+    alias_res = table_resource("org-groups-aliases-csv", "aliases.csv", out / "aliases.csv", "aliases.schema.json")
+    pkg["resources"].append(alias_res)
+    with open(out / "datapackage.json", "w", encoding="utf-8") as f:
+        json.dump(pkg, f, ensure_ascii=False, indent=1)
+    csv_res = pkg["resources"][0]
+    common = {"sources": pkg["sources"], "licenses": lic["licenses"]}
+    resources = [
+        {"name": "org-groups", "type": "table", "path": f"{key}/{key}.csv", "title": source["name"],
+         **{k: csv_res[k] for k in ("format", "mediatype", "encoding", "dialect", "bytes", "hash")},
+         "schema": f"{key}/schema.json", **common},
+        {"name": "org-groups-aliases", "type": "table", "path": f"{key}/aliases.csv",
+         "title": "Organisation groups: normalised names (aliases) and the group each belongs to",
+         **{k: alias_res[k] for k in ("format", "mediatype", "encoding", "dialect", "bytes", "hash")},
+         "schema": dict(orgs.ALIAS_SCHEMA, foreignKeys=[{"fields": ["org_group_id"], "reference": {
+             "resource": "org-groups", "fields": ["org_group_id"]}}]), **common},
+    ]
+    entry = {
+        "key": key, "title": source["name"], "publisher": source["publisher"], "licence": source["licence"],
+        "licence_url": source["licence_url"], "attribution": lic["attribution"], "licence_notes": lic["licence_notes"],
+        "source_endpoint": source["endpoint"], "browse_url": source.get("browse_url", "https://priyalifescience.com/airmed"),
+        "records": len(records), "retrieved": retrieved,
+        "fields": [_catalog_field(f) for f in pub["fields"]],
+        "files": [{"format": fmt, "url": f"{base_url}{key}/{name}", "sha256": _sha(out / name), "bytes": (out / name).stat().st_size}
+                  for fmt, name in (("csv", f"{key}.csv"), ("json", f"{key}.json"), ("datapackage", "datapackage.json"),
+                                    ("csv", "aliases.csv"))],
+        "version": version, "schema_url": f"{base_url}{key}/schema.json", "schema_sha256": _sha(out / "schema.json"),
+        "card_url": f"{base_url}{key}/README.md", "dictionary_url": f"{base_url}{key}/dictionary.csv",
+        "croissant_url": f"{base_url}{key}/croissant.json", "primary_key": pub.get("primaryKey", []),
+        "field_count": len(pub["fields"]), "exact_duplicates_dropped": 0, "licence_id": source.get("licence_id", ""),
+        "keywords": list(source.get("keywords") or []), "spatial": list(source.get("spatial") or []),
+        "first_released": source.get("first_released") or now[:10],
+        "aliases": len(a_rows),
+    }
+    return entry, resources, g2
+
+
 def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = None,
-          max_error_ratio: float = G2_MAX_ERROR_RATIO) -> dict:
+          max_error_ratio: float = G2_MAX_ERROR_RATIO, org_groups: bool = False, org_dir: Path = None) -> dict:
+    """org_groups=True adds the organisation-group columns and the org_groups dataset (ADS-1 section 6; see the
+    module docstring); org_dir = the crosswalk folder (default sources/org_groups/)."""
     src, dist = Path(src), Path(dist)
+    matcher = None
+    if org_groups:
+        problems = orgs.crosswalk_problems(org_dir)
+        if problems:
+            raise ReleaseRefused(f"{orgs.ORG_KEY}: crosswalk problems: " + "; ".join(problems[:10]))
+        matcher = orgs.Matcher(orgs.load_aliases(org_dir))
+    org_cells = {}
     previous = {}
     old_cat = dist / "catalog.json"
     if old_cat.exists():
@@ -398,11 +491,27 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
         out = staged / key
         out.mkdir()
         derived = schema.get("x_primary_key") == ROW_ID
+        extra = []  # release-time columns, in order: airmid_row_id, then <column>_org_group
         if derived:  # no natural key: the content-derived airmid_row_id becomes the last column
             ids = list(row_ids(schema, header, rows))
-            _write_csv(out / f"{key}.csv", header, rows, (ROW_ID, ids))
+            extra.append((ROW_ID, ids))
             for r, rid in zip(records, ids):
                 r[ROW_ID] = rid
+        org_cols = orgs.org_columns(schema) if matcher else {}
+        group_fields = [orgs.group_field(c, is_list) for c, is_list in org_cols.items()]
+        if org_cols:  # ADS-1 section 6.3: <column>_org_group after the dataset's columns (the source names unchanged)
+            values = orgs.apply(records, org_cols, matcher=matcher)
+            counts = org_cells.setdefault(key, {})
+            for c in org_cols:
+                name = c + orgs.SUFFIX
+                col = [v[name] for v in values]
+                extra.append((name, [_cell(x) for x in col]))
+                for r, x in zip(records, col):
+                    r[name] = x
+                named = sum(1 for r in records if any(str(i).strip() for i in orgs._items(r.get(c))))
+                counts[c] = {"named": named, "grouped": sum(1 for x in col if x)}
+        if extra:
+            _write_csv(out / f"{key}.csv", header, rows, extra)
         elif drop:
             _write_csv(out / f"{key}.csv", header, rows)
         else:
@@ -410,7 +519,7 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
 
         lic = licence_metadata(source, payload.get("retrieved", ""), refs)
         stamp = (source["name"], lic["attribution"], lic["licence"])
-        if derived or drop or (payload.get("source"), payload.get("attribution"), payload.get("licence")) != stamp:
+        if extra or drop or (payload.get("source"), payload.get("attribution"), payload.get("licence")) != stamp:
             payload.update(source=stamp[0], attribution=stamp[1], licence=stamp[2], count=n, records=records)
             with open(out / f"{key}.json", "w", encoding="utf-8") as f:
                 json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
@@ -418,7 +527,7 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
             shutil.copy2(files[1], out / f"{key}.json")
 
         # metadata written again from the current registry and schema (a fix needs no new collection)
-        pub = public_schema(key, schema_dir=schema_dir, sources=registry)
+        pub = public_schema(key, ([ROW_ID] if derived else []) + group_fields, schema_dir=schema_dir, sources=registry)
         write_json(out / "schema.json", pub)
         old_pkg = json.loads(files[2].read_text(encoding="utf-8"))
         old_airmed = old_pkg.get("airmed") or {}
@@ -431,6 +540,12 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
             lic = dict(lic, description=lic["description"] + (
                 f" Changed by Airmid Éireann at release: {len(drop)} exact duplicate "
                 f"{'row' if len(drop) == 1 else 'rows'} (identical in every column) dropped, first copy kept."))
+        if group_fields:
+            lic = dict(lic, description=lic["description"] + (
+                " Added by Airmid Éireann at release: organisation-group column(s) "
+                + ", ".join(f["name"] for f in group_fields)
+                + " (org_groups dataset; exact match of the normalised name with an identifier-derived alias, "
+                  "empty when unknown; the source names are unchanged)."))
         pkg = datapackage(key, source, out, lic, version=version, created=created, airmed=airmed,
                           source_version=source_file_date(pub, records))
         with open(out / "datapackage.json", "w", encoding="utf-8") as f:
@@ -440,6 +555,9 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
                           "title": source["name"],
                           **{k: csv_res[k] for k in ("format", "mediatype", "encoding", "dialect", "bytes", "hash")},
                           "schema": f"{key}/schema.json", "sources": pkg["sources"], "licenses": lic["licenses"]})
+        fks = orgs.foreign_keys(group_fields)
+        if fks:  # ADS-1 section 6.3: the schema inline, with the foreign keys to org_groups (the root package only)
+            resources[-1]["schema"] = dict(pub, foreignKeys=fks)
 
         datasets.append({
             "key": key,
@@ -477,6 +595,13 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
         before = previous.get(key, {}).get("records")
         changes.append(f"| `{key}` | {before if before is not None else 'new'} | {n} |")
 
+    if matcher:
+        entry, org_res, g2[orgs.ORG_KEY] = _org_groups_dataset(staged, org_dir, registry, refs, version, now, base_url,
+                                                               schema_dir, max_error_ratio)
+        datasets.append(entry)
+        resources += org_res
+        before = previous.get(orgs.ORG_KEY, {}).get("records")
+        changes.append(f"| `{orgs.ORG_KEY}` | {before if before is not None else 'new'} | {entry['records']} |")
     write_json(staged / "datapackage.json", _root_package(datasets, resources, version, now, refs))
     warnings = [f"{k}: {w}" for k, s in g2.items() for w in s["warnings"]]
     g2_doc = {"standard": STANDARD, "gate": "G2", "release": now, "version": version,
@@ -550,4 +675,13 @@ def build(src: Path, dist: Path, base_url: str = BASE_URL, schema_dir: Path = No
     return {"dist": str(dist), "datasets": len(datasets), "records": sum(d["records"] for d in datasets),
             "held": sorted(k for k in held if k in ALL), "version": version, "g2": g2_doc["result"],
             "g2_warnings": warnings, "exact_duplicates_dropped": g2_doc["exact_duplicates_dropped"],
-            "g7": g7["result"]}
+            "g7": g7["result"], "org_groups": _coverage(org_cells) if matcher else None}
+
+
+def _coverage(org_cells: dict) -> dict:
+    """{"cells_named", "cells_grouped", "coverage", "datasets"}: organisation cells (one per row and column) with a
+    name, and with at least one group, over the datasets that have organisation columns."""
+    named = sum(c["named"] for d in org_cells.values() for c in d.values())
+    grouped = sum(c["grouped"] for d in org_cells.values() for c in d.values())
+    return {"cells_named": named, "cells_grouped": grouped, "coverage": round(grouped / named, 4) if named else None,
+            "datasets": org_cells}

@@ -729,7 +729,10 @@ class TestRealSchemas(unittest.TestCase):
         from airmed.collectors import ALL
         for key, mod in ALL.items():  # held sources too: ADS-1 phase A writes their schemas as well
             self.assertEqual(schema.schema_problems(key, mod.FIELDS), [], key)
-        self.assertEqual(sorted(schema.schema_keys()), sorted(ALL))
+        # plus the derived dataset org_groups (ADS-1 phase E: built by the release, no collector)
+        from airmed.orgs import GROUP_FIELDS, ORG_KEY
+        self.assertEqual(schema.schema_problems(ORG_KEY, GROUP_FIELDS), [])
+        self.assertEqual(sorted(schema.schema_keys()), sorted(list(ALL) + [ORG_KEY]))
 
     def test_kept_duplicates_and_row_id_exclusions(self):
         keep = {k for k in schema.schema_keys() if schema.read_schema_file(k).get("x_keep_exact_duplicates")}

@@ -241,6 +241,18 @@ source name is never changed. Where a release adds an organisation-group column 
 `<column>_org_group`, added at the end, filled only from identifier matches (never guessed), and empty when unknown.
 Names withheld as possible personal names never get a group.
 
+The groups are published as the dataset `org_groups` (`org_groups.csv`: one row per group, `org_group_id` of the
+form `og:<slug>`, never reused; and `aliases.csv`: one row per normalised name, with the group, the legal entity's
+LEI, Wikidata QID or Irish CRO number, and the basis of the alias). A name gets a group only when its normalised form
+equals an alias. The normalised form: Unicode NFKC, upper case, `&` as `AND`, every other character that is not a
+letter or digit as a space, spaces collapsed, then one trailing legal form (`LTD`, `PLC`, `INC`, `GMBH`, `S P A`,
+`A S`...) removed. Words such as `PHARMACEUTICALS` are kept. In the automatic layer, groups and aliases come only from
+identifier links in the `pharma_company_ids` dataset (GLEIF ultimate parent, Wikidata parent organisation, CRO numbers
+linked by identifier); a name that two groups claim is left out. A list column gets a list of groups. The root
+`datapackage.json` declares a foreign key from each single-value `<column>_org_group` to `org_groups.org_group_id`,
+and Croissant a `references` link. `quality.json` gives the share of organisation cells with a group, per column and
+for the release.
+
 ---
 
 ## 6. Licences
