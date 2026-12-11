@@ -1,5 +1,5 @@
 """ADS-1 registry keys (spec sections 5.2, 9 and 10): every approved or pending source carries licence_id,
-licence_nal, keywords, spatial, themes, first_released, cadence and rai; the 15 most-used datasets carry a card.
+licence_nal, keywords, spatial, themes, first_released, cadence and rai; the 15 most-used datasets carry a card, and so does eurostat_pharma_products_cn8 (its code-list caveats need one).
 
 Blocked sources are never collected or released and have no licence to identify, so they are not checked."""
 
@@ -27,9 +27,9 @@ CARD_KEYS = {"motivation", "limitations", "uses_to_avoid", "personal_data"}
 CARD_DATASETS = {"ctgov_ireland", "ctgov_europe", "hpra_medicines", "ema_medicines", "ema_shortages", "fda_approvals",
                  "fda_shortages", "fda_drug_recalls", "fda_device_recalls", "cso_pharma_exports",
                  "cso_gms_medicine_use", "eu_union_register_medicines", "ema_union_critical_medicines",
-                 "pcrs_reimbursable_items", "ntpf_waiting_lists"}
+                 "pcrs_reimbursable_items", "ntpf_waiting_lists", "eurostat_pharma_products_cn8"}
 FIRST_RELEASE = dt.date(2026, 10, 13)   # Airmid's first public data release
-LATEST_ALLOWED = dt.date(2026, 12, 6)
+LATEST_ALLOWED = dt.date(2026, 12, 18)  # 1.9.0, planned 18 Dec 2026: first release of eurostat_pharma_products_cn8
 CADENCE = re.compile(r"^P\d+[DWM]$")
 
 

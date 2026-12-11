@@ -7349,6 +7349,85 @@
     "value": "Value as published by the OECD"
    }
   },
+  "eurostat_pharma_products_cn8": {
+   "name": "Eurostat: EU member states' imports of pharmaceutical products by CN8 code (hand-checked pharma-only code list), by partner, value in euro and quantity in kg, 2015 on",
+   "publisher": "Eurostat (European Commission), Comext dataset DS-045409",
+   "endpoint": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409",
+   "licence": "Eurostat free re-use policy (Commission Decision 2011/833/EU; editorial content CC BY 4.0): \"Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged.\" The exception in the same notice for data declared by countries outside the EU/EFTA/candidate countries is respected: only EU member states are kept as reporters.",
+   "licence_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "licence_id": "LicenseRef-airmid-eurostat",
+   "licence_nal": "http://publications.europa.eu/resource/authority/licence/COM_REUSE",
+   "keywords": [
+    "pharmaceutical trade",
+    "cn8",
+    "combined nomenclature",
+    "eurostat",
+    "comext",
+    "imports",
+    "active pharmaceutical ingredients",
+    "medicines"
+   ],
+   "spatial": [
+    "EU"
+   ],
+   "themes": [
+    "HEAL",
+    "ECON"
+   ],
+   "first_released": "2026-12-18",
+   "cadence": "P7D",
+   "card": {
+    "motivation": "Product detail behind eurostat_pharma_trade (SITC 54 totals): which medicines, active ingredients, biologics and medical devices each EU member state imports, and from where, at the 8-digit Combined Nomenclature level, value in euro and quantity in kg. The CN8 codes are a hand-checked pharma-only list kept in the repository (sources/pharma_cn8_codes.json), so the selection can be reviewed and reproduced.",
+    "limitations": "Imports only, EU member states as reporters only, annual from 2015. Pharma by the wording of each CN8 code: tier A_pharma is pharmaceutical by the code's own definition, A2_mostly_pharma lines also hold some non-medicine substances, B_device lines are chapter 30 medical devices (dressings, sutures, cements, first-aid kits). Rows with flags carry known mixed use (e.g. immunological lines that include diagnostic or laboratory products, the 'other alkaloids' baskets, which held nicotine before 2017) or controlled substances. Left out on purpose: vitamins (2936), caffeine, nicotine, micro-organism and cell cultures, diagnostics, waste pharmaceuticals and the chapter 29 'other compound' baskets, so the totals understate API trade. CN codes change in some years (HS 2017 and 2022 revisions); codes are not chained across those breaks. Partner rows include Eurostat groupings (partner_is_group true) that overlap the country rows. Eurostat's confidentiality rules can leave trade out of a CN8 line for a reporter; a missing value is empty, never zero.",
+    "uses_to_avoid": "Do not add the group partners (WORLD, EXT_EU27_2020, INT_EU27_2020 and the others) to the country rows: use partner_is_group. Do not report B_device or A2_mostly_pharma lines, or flagged lines, as medicines without saying so. Imports declared by a member state are not consumption in that state: much is used in manufacturing or sent on to other countries. Not medical advice (Airmid catalog note).",
+    "personal_data": "None: aggregate trade statistics by country, partner and product code."
+   },
+   "rai": {
+    "collection_type": "Secondary data: read from the publisher's public API",
+    "timeframe": "Annual series from 2015"
+   },
+   "attribution": "Source: Eurostat, EU trade since 1988 by HS2-4-6 and CN8 (DS-045409), imports of the CN8 codes in Airmid Éireann's pharma-only code list. Compiled into long format by Airmid Éireann (filtered to the listed CN8 codes, imports and EU27 reporters; quantity converted from 100 kg to kg; code class, tier and flags added). Data modified by Airmid Éireann (filtered, reshaped and converted). Eurostat has no responsibility for this reuse or for any errors in it.",
+   "licence_notes": [
+    "Eurostat copyright notice (https://ec.europa.eu/eurostat/help/copyright-notice): \"When reuse involves translations of publications or modifications to the data or text, this must be stated clearly to the end user of the information. A disclaimer regarding the non-responsibility of Eurostat shall be included.\" These data were modified by Airmid Éireann (filtered to the CN8 codes of Airmid's pharma-only code list, imports and EU member-state reporters, reshaped to long format, quantity converted from 100 kg to kg, and code class, tier and flags added from the code list). Eurostat has no responsibility for this reuse or for any errors in it."
+   ],
+   "fields_kept": [
+    "year",
+    "reporter_code",
+    "reporter",
+    "partner_code",
+    "partner",
+    "partner_is_group",
+    "cn8",
+    "cn8_label",
+    "product_class",
+    "tier",
+    "flags",
+    "value_eur",
+    "quantity_kg"
+   ],
+   "fields_never": [
+    "reporters outside the EU (Eurostat commercial-reuse exception)",
+    "exports (flow 2)",
+    "SUPPLEMENTARY_QUANTITY",
+    "CN8 codes outside the pharma-only code list (vitamins 2936, caffeine, nicotine, micro-organism and cell cultures, diagnostics, waste pharmaceuticals, chapter 29 mixed-use baskets)"
+   ],
+   "status": "approved",
+   "field_docs": {
+    "year": "Reference year (YYYY)",
+    "reporter_code": "Reporting (declaring) EU member state, Eurostat Comext code (GR = Greece)",
+    "reporter": "Reporting member state as labelled by Eurostat",
+    "partner_code": "Partner country (country of origin for imports from outside the EU, member state of consignment within the EU) or grouping, Eurostat Comext code: country codes, special codes (QU-QZ countries not specified, QP-QS high seas and stores) and groupings (WORLD, EXT_EU27_2020 = extra-EU, INT_EU27_2020 = intra-EU and other groupings). NA = Namibia",
+    "partner": "Partner country or grouping as labelled by Eurostat",
+    "partner_is_group": "true for Eurostat groupings (WORLD, EXT_EU27_2020, INT_EU27_2020 ...), false for countries and two-letter special codes; sum only the false rows to avoid double counting",
+    "cn8": "Combined Nomenclature code, 8 digits",
+    "cn8_label": "CN8 description from the Airmid code list (sources/pharma_cn8_codes.json), taken from Eurostat's CN code list",
+    "product_class": "Airmid class of the code, e.g. api_named, api_alkaloid, api_antibiotic, api_hormone, biologic, finished_medicine, medical_device",
+    "tier": "A_pharma = pharmaceutical by the code's own definition; A2_mostly_pharma = named medicine lines that also hold some non-medicine substances; B_device = medical devices in chapter 30",
+    "flags": "Caveats from the Airmid code list: mixed_use: <reason> (the line also holds non-pharma or diagnostic goods), controlled_substance (UN drug-control lines); usually empty",
+    "value_eur": "Import value in euro (not thousands), as published (VALUE_IN_EUROS); empty when Eurostat publishes no value",
+    "quantity_kg": "Net mass in kilograms: Eurostat's QUANTITY_IN_100KG x 100; empty when Eurostat publishes no quantity. 0 means less than about 0.5 kg"
+   }
+  },
   "org_groups": {
    "name": "Organisation groups: crosswalk of organisation names to corporate groups",
    "status": "derived",

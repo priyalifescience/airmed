@@ -1,0 +1,150 @@
+{
+ "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+ "fields": [
+  {
+   "name": "year",
+   "type": "year",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "reporter_code",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "pattern": "[A-Z]{2}"
+   },
+   "x_vocabulary": "Eurostat Comext reporter code",
+   "x_reviewed": true
+  },
+  {
+   "name": "reporter",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "partner_code",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_missing_meaning": {
+    "NA": "Namibia (the partner column gives \"Namibia\" on these rows): a partner country code, not missing data"
+   },
+   "x_vocabulary": "Eurostat Comext partner code",
+   "x_reviewed": true
+  },
+  {
+   "name": "partner",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "partner_is_group",
+   "type": "boolean",
+   "trueValues": [
+    "true"
+   ],
+   "falseValues": [
+    "false"
+   ],
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "cn8",
+   "type": "string",
+   "constraints": {
+    "required": true,
+    "pattern": "\\d{8}"
+   },
+   "x_vocabulary": "Combined Nomenclature (CN8)",
+   "x_reviewed": true
+  },
+  {
+   "name": "cn8_label",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_reviewed": true
+  },
+  {
+   "name": "product_class",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_vocabulary": "Airmid pharma CN8 code list (sources/pharma_cn8_codes.json)",
+   "x_reviewed": true
+  },
+  {
+   "name": "tier",
+   "type": "string",
+   "constraints": {
+    "required": true
+   },
+   "x_vocabulary": "Airmid pharma CN8 code list (sources/pharma_cn8_codes.json)",
+   "x_reviewed": true
+  },
+  {
+   "name": "flags",
+   "type": "list",
+   "delimiter": "; ",
+   "itemType": "string",
+   "x_reviewed": true
+  },
+  {
+   "name": "value_eur",
+   "type": "integer",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_currency": "EUR",
+   "x_reviewed": true
+  },
+  {
+   "name": "quantity_kg",
+   "type": "number",
+   "constraints": {
+    "minimum": 0
+   },
+   "x_unit": "kg",
+   "x_reviewed": true
+  }
+ ],
+ "missingValues": [
+  ""
+ ],
+ "primaryKey": [
+  "year",
+  "reporter_code",
+  "partner_code",
+  "cn8"
+ ],
+ "x_inference": {
+  "records": 506685,
+  "inferred_on": "2026-12-11"
+ },
+ "x_decisions": [
+  "Primary key year + reporter_code + partner_code + cn8: the Comext series key plus time (freq A and flow 1 = imports are fixed, and the two indicators are columns). The labels reporter, partner and cn8_label and the code-list columns product_class, tier and flags follow their codes, so they are left out. Unique in the 506,685 rows parsed from the downloads of 11 Dec 2026 (24 member states, 2015-2025, codes of the final list only).",
+  "reporter_code: EU member states only (Comext uses GR for Greece): pattern ^[A-Z]{2}$, no aggregate reporter (unlike eurostat_pharma_trade, EU27_2020 is not requested).",
+  "partner_code: country codes, Eurostat's two-letter special codes (QP high seas, QQ-QS stores and provisions, QU-QZ countries not specified, XC Ceuta, XL Melilla, XS Serbia) and the groupings WORLD, EXT_EU27_2020, INT_EU27_2020, EXT_EU, INT_EU, EXT_EA, INT_EA, EXT_EA21, INT_EA21; no pattern. partner_is_group is true exactly for codes that are not two letters (the groupings); the two-letter special codes are needed to add countries up to WORLD, so they count as partners, not groups.",
+  "partner_code 'NA' is Namibia, as the partner column says on every such row (e.g. DE 2016 30029030): x_missing_meaning, as in eurostat_pharma_trade.",
+  "partner_is_group: boolean written as true/false by the collector (trueValues ['true'], falseValues ['false']).",
+  "cn8: the 8-digit CN code as a string (codes are identifiers, leading digits kept), pattern ^\\d{8}$; every code must be in sources/pharma_cn8_codes.json or the collector refuses the run.",
+  "product_class, tier: values of the hand-checked Airmid code list (classes such as api_named, api_alkaloid, biologic, finished_medicine, medical_device; tiers A_pharma, A2_mostly_pharma, B_device); string without enum, because the list is versioned and may gain values.",
+  "flags: list of the code list's caveats (mixed_use: ..., controlled_substance), delimiter '; ', usually empty. The list itself must not hold ';' inside a flag (the collector refuses it); the one flag that did ('theobromine, piperine; nicotine before 2017') was reworded with a comma when the list was copied into the repository.",
+  "value_eur: whole euro as published (VALUE_IN_EUROS), integer, minimum 0. quantity_kg: QUANTITY_IN_100KG x 100; Eurostat gives at most two decimals of 100 kg, so the values are whole kilograms, but the type is number so that a finer source value never fails the release check. Both are optional: a cell Eurostat does not publish stays empty, never 0. In the 11 Dec 2026 downloads neither was ever empty (Comext leaves out a cell rather than publishing one indicator only), and quantity_kg 0 with a value above 0 means less than about 0.5 kg."
+ ]
+}

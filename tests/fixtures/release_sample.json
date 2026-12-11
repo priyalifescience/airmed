@@ -4146,6 +4146,43 @@
 "flags": ""
 }
 ]
+},
+"eurostat_pharma_products_cn8": {
+"records": [
+{
+"year": "2025",
+"reporter_code": "IE",
+"reporter": "Ireland (Eire)",
+"partner_code": "CN",
+"partner": "China",
+"partner_is_group": "false",
+"cn8": "29397990",
+"cn8_label": "Vegetal alkaloids, natural or reproduced by synthesis, and their salts, ethers, esters and other derivatives (excl. alkaloids of opium, alkaloids of cinchons, theophylline, aminophylline \"theophylline-ethylenediamine\" alkaloids of rye ergot and their salts and derivatives, cocaine, ecgonine, levometamfetamine, metamfetamine (INN), metamfetamine racemate, and salts, esters and other derivatives thereof, caffeine and ephedrines, and their salts, nicotine and its salts, ethers, esters and other derivatives thereof)",
+"product_class": "api_alkaloid",
+"tier": "A_pharma",
+"flags": [
+"mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+"controlled_substance"
+],
+"value_eur": 70715,
+"quantity_kg": 656
+},
+{
+"year": "2025",
+"reporter_code": "IE",
+"reporter": "Ireland (Eire)",
+"partner_code": "CN",
+"partner": "China",
+"partner_is_group": "false",
+"cn8": "29411000",
+"cn8_label": "Penicillins and their derivatives with a penicillanic acid structure; salts thereof",
+"product_class": "api_antibiotic",
+"tier": "A_pharma",
+"flags": [],
+"value_eur": 768014,
+"quantity_kg": 26691
+}
+]
 }
 }
 }

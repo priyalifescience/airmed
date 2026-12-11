@@ -1,0 +1,1485 @@
+{
+ "29055100": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ethchlorvynol (INN)"
+ },
+ "29182200": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "o-Acetylsalicylic acid, its salts and esters"
+ },
+ "29214600": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Amfetamine (INN), benzfetamine (INN), dexamfetamine (INN), etilamfetamine (INN), fencamfamine (INN), lefetamine (INN), levamfetamine (INN), mefenorex (INN) and phentermine (INN), and salts thereof"
+ },
+ "29221400": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Dextropropoxyphene (INN) and its salts"
+ },
+ "29223100": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Amfepramone (INN), methadone (INN) and normethadone (INN), and salts thereof"
+ },
+ "29224400": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Tilidine (INN) and its salts"
+ },
+ "29241100": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Meprobamate (INN)"
+ },
+ "29242400": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ethinamate (INN)"
+ },
+ "29242910": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Lidocaine (INN)"
+ },
+ "29242930": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Paracetamol (INN)"
+ },
+ "29251200": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Glutethimide (INN)"
+ },
+ "29263000": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Fenproporex (INN) and its salts; methadone (INN)-intermediate \"4-cyano-2-dimethylamino-4,4-diphenylbutane\""
+ },
+ "29331110": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Propyphenazone"
+ },
+ "29331190": {
+  "class": "api_mostly_pharma",
+  "tier": "A2_mostly_pharma",
+  "flags": [],
+  "label": "Phenazone \"antipyrin\" and its derivatives (excl. propyphenazone (INN))"
+ },
+ "29331910": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Phenylbutazone (INN)"
+ },
+ "29332910": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Naphazoline hydrochloride \"INNM\" and naphazoline nitrate \"INNM\"; phentolamine (INN); tolazoline hydrochloride \"INNM\""
+ },
+ "29333300": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Alfentanil (INN), anileridine (INN), bezitramide (INN), bromazepam (INN), difenoxin (INN), diphenoxylate (INN), dipipanone (INN), fentanyl (INN), ketobemidone (INN), methylphenidate (INN), pentazocine (INN), pethidine (INN), pethidine (INN) intermediate A, phencyclidine (INN) \"PCP\", phenoperidine (INN), pipradol (INN), piritramide (INN), propiram (INN) and trimeperidine (INN), and salts thereof"
+ },
+ "29333910": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Iproniazid (INN); ketobemidone hydrochloride \"INNM\"; pyrodostigmine bromide (INN)"
+ },
+ "29334010": {
+  "class": "api_mostly_pharma",
+  "tier": "A2_mostly_pharma",
+  "flags": [],
+  "label": "Halogen derivatives of quinoline; quinolinecarboxylic acid derivatives"
+ },
+ "29334030": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Dextromethorphan (INN) and its salts"
+ },
+ "29334100": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Levorphanol (INN) and its salts"
+ },
+ "29334910": {
+  "class": "api_mostly_pharma",
+  "tier": "A2_mostly_pharma",
+  "flags": [],
+  "label": "Halogen derivatives of quinoline; quinolinecarboxylic acid derivatives"
+ },
+ "29334930": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Dextromethorphan (INN) and its salts"
+ },
+ "29335110": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Phenobarbital (INN) and its salts"
+ },
+ "29335120": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Phenobarbital (INN), barbital (INN), and their salts"
+ },
+ "29335130": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Barbital (INN) and its salts"
+ },
+ "29335310": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Phenobarbital (INN), barbital (INN), and salts thereof"
+ },
+ "29335390": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Allobarbital (INN), amobarbital (INN), butalbital (INN), butobarbital (INN), cyclobarbital (INN), methylphenobarbital (INN), pentobarbital (INN), secbutabarbital (INN), secobarbital (INN) and vinylbital (INN), and salts thereof"
+ },
+ "29335400": {
+  "class": "api_mostly_pharma",
+  "tier": "A2_mostly_pharma",
+  "flags": [],
+  "label": "Derivatives of malonylurea \"barbituric acid\" and salts thereof (excl. salts of malonylurea)"
+ },
+ "29335500": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Loprazolam (INN), mecloqualone (INN), methaqualone (INN) and zipeprol (INN), and salts thereof"
+ },
+ "29337200": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Clobazam (INN) and methyprylon (INN)"
+ },
+ "29339110": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Chlorodiazepoxide (INN)"
+ },
+ "29339190": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Alprazolam (INN), camazepam (INN), clonazepam (INN), clorazepate, delorazepam (INN), diazepam (INN), estazolam (INN), ethyl loflazepate (INN), fludiazepam (INN), flunitrazepam (INN), flurazepam (INN), halazepam (INN), lorazepam (INN), lormetazepam (INN), mazindol (INN), medazepam (INN), midazolam (INN), nimetazepam (INN), nitrazepam (INN), nordazepam (INN), oxazepam (INN), pinazepam (INN), prazepam (INN), pyrovalerone (INN), temazepam (INN), tetrazepam (INN) and triazolam (INN), salts thereof, and salts of chlordiazepoxide (INN)"
+ },
+ "29339940": {
+  "class": "api_mostly_pharma",
+  "tier": "A2_mostly_pharma",
+  "flags": [],
+  "label": "Diazepines"
+ },
+ "29343010": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Thiethylperazine (INN); thioridazine (INN) and its salts"
+ },
+ "29349030": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Chlorprothixene (INN); thenalidine(INN) and its tartrates and maleates"
+ },
+ "29349040": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Furazolidone (INN)"
+ },
+ "29349085": {
+  "class": "ksm_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "7-Aminocephalosporanic acid"
+ },
+ "29349091": {
+  "class": "ksm_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Salts and esters of \"6R, 7R\"-3-acetoxymethyl-7-{\"R\"-2-formyloxy-2-phenylacetamido}-8-oxo-5-thia-1-azabicyclo{4.2.0}oct-2-ene-2-carboxylic acid"
+ },
+ "29349100": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Aminorex (INN), brotizolam (INN), clotiazepam (INN), cloxazolam (INN), dextromoramide (INN), haloxazolam (INN), ketazolam (INN), mesocarb (INN), oxazolam (INN), pemoline (INN), phendimetrazine (INN), phenmetrazine (INN) and sufentanil (INN), and salts thereof"
+ },
+ "29349910": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Chlorprothixene (INN); thenalidine (INN) and its tartrates and maleates"
+ },
+ "29349920": {
+  "class": "api_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Furazolidone (INN)"
+ },
+ "29349930": {
+  "class": "ksm_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "7-Aminocephalosporanic acid"
+ },
+ "29349940": {
+  "class": "ksm_named",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Salts and esters of \"6R, 7R\"-3-acetoxymethyl-7-{\"R\"-2-formyloxy-2-phenylacetamido}-8-oxo-5-thia-1-azabicyclo{4.2.0}oct-2-ene-2-carboxylic acid"
+ },
+ "29371000": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Pituitary \"anterior\" or similar hormones, and derivatives, used primarily as hormones"
+ },
+ "29371010": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Gonadotrophic hormones"
+ },
+ "29371090": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Pituitary \"anterior\" or similar hormones, and their derivatives, used primarily as hormones (excl. gonadotrophic hormones)"
+ },
+ "29371100": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Somatropin, its derivatives and structural analogues, used primarily as hormones"
+ },
+ "29371200": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Insulin and its salts, used primarily as hormones"
+ },
+ "29371900": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Polypeptide hormones, protein hormones and glycoprotein hormones, their derivatives and structural analogues, used primarily as hormones (excl. somatropin, its derivatives and structural analogues, and insulin and its salts)"
+ },
+ "29372100": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Cortisone, hydrocortisone, prednisone \"dehydrocortisone\" and prednisolone \"dehydrohydrocortisone\""
+ },
+ "29372200": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Halogenated derivatives of corticosteroidal hormones"
+ },
+ "29372300": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Oestrogens and progestogens"
+ },
+ "29372900": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Steroidal hormones, their derivatives and structural analogues, used primarily as hormones (excl. cortisone, hydrocortisone, prednisone \"dehydrocortisone\", prednisolone \"dehydrohydrocortisone\", halogenated derivatives of corticosteroidal hormones, oestrogens and progestogens)"
+ },
+ "29372910": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Acetates of cortisone or hydrocortisone"
+ },
+ "29372990": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Adrenal cortical hormones and their derivatives which are used primarily as hormones (excl. cortisone, hydrocortisone, prednisone (dehydrocortisone), prednisolone (dehydrohydrocortisone), halogenated derivatives of adrenal cortical hormones and acetates of cortisone or hydrocortisone)"
+ },
+ "29373100": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Epinephrine"
+ },
+ "29373900": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Catecholamine hormones, their derivatives and structural analogues, used primarily as hormones (excl. epinephrine)"
+ },
+ "29374000": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Amino-acid derivatives, used primarily as hormones"
+ },
+ "29375000": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Prostaglandins, thromboxanes and leukotrienes, their derivatives and structural analogues, used primarily as hormones"
+ },
+ "29379000": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Hormones, natural or reproduced by synthesis; derivatives and structural analogues thereof, used primarily as hormones (excl. polypeptide hormones, protein hormones, glycoprotein hormones, steroidal hormones, catecholamine hormones, prostaglandins, thromboxanes and leukotrienes, their derivatives and structural analogues, and amino-acid derivatives, and products of 3002 10)"
+ },
+ "29379100": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Insulin and its salts"
+ },
+ "29379200": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Oestrogens and progestogens"
+ },
+ "29379900": {
+  "class": "api_hormone",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Hormones and their derivatives used primarily as hormones (excl. pituitary \"anterior\" or similar hormones and their derivatives, adrenal cortical hormones and their derivatives, insulin and its salts, oestrogens and progestogens)"
+ },
+ "29381000": {
+  "class": "api_glycoside",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: rutin: large food-supplement use"
+  ],
+  "label": "Rutoside \"rutin\" and its derivatives"
+ },
+ "29389010": {
+  "class": "api_glycoside",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Digitalis glycosides"
+ },
+ "29391000": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Alkaloids of opium and their derivatives; salts thereof"
+ },
+ "29391100": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "controlled_substance"
+  ],
+  "label": "Concentrates of poppy straw; buprenorphine (INN), codeine, dihydrocodeine (INN), ethylmorphine, etorphine (INN), heroin, hydrocodone (INN), hydromorphone (INN), morphine, nicomorphine (INN), oxycodone (INN), oxymorphone (INN), pholcodine (INN), thebacon (INN) and thebaine, and salts thereof"
+ },
+ "29391900": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "controlled_substance"
+  ],
+  "label": "Alkaloids of opium and their derivatives, and salts thereof (excl. concentrates of poppy straw; buprenorphine (INN), codeine, dihydrocodeine (INN), ethylmorphine, etorphine (INN), heroin, hydrocodone (INN), hydromorphone (INN), morphine, nicomorphine (INN), oxycodone (INN), oxymorphone (INN), pholcodine (INN), thebacon (INN) and thebaine, and salts thereof)"
+ },
+ "29392000": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Alkaloids of cinchona and their derivatives; salts thereof"
+ },
+ "29392100": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Quinine and its salts"
+ },
+ "29392110": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Quinine and quinine sulphate"
+ },
+ "29392190": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Salts of quinine (excl. quinine sulphate)"
+ },
+ "29392900": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Alkaloids of cinchons and their derivatives; salts thereof (excl. quinine and its salts)"
+ },
+ "29394000": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ephedrines and their salts"
+ },
+ "29394010": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ephedrine and its salts"
+ },
+ "29394030": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Pseudoephedrine (INN) and its salts"
+ },
+ "29394090": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ephedrines and their salts (excl. ephedrine, pseudoephedrine (INN) and their salts)"
+ },
+ "29394100": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ephedrine and its salts"
+ },
+ "29394200": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Pseudoephedrine (INN) and its salts"
+ },
+ "29394300": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Cathine (INN) and its salts"
+ },
+ "29394400": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Norephedrine and its salts"
+ },
+ "29394500": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "controlled_substance"
+  ],
+  "label": "Levometamfetamine, metamfetamine \"INN\", metamfetamine racemate and their salts"
+ },
+ "29394900": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ephedrines and their salts (excl. ephedrine, pseudoephedrine (INN), cathine (INN), norephedrine, and their salts)"
+ },
+ "29395000": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Theophylline and aminophylline \"theophylline-ethylenediamine\" and their derivatives; salts thereof"
+ },
+ "29395010": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Theophylline and aminophylline \"theophylline-ethylenediamine\" and salts thereof"
+ },
+ "29395090": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Derivatives of theophylline and aminophylline \"theophylline-ethylenediamine\""
+ },
+ "29395100": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Fenetylline (INN) and its salts"
+ },
+ "29395900": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Theophylline and aminophylline \"theophylline-ethylenediamine\" and their derivatives, and salts thereof (excl. fenetylline (INN) and its salts)"
+ },
+ "29396000": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Alkaloids of rye ergot and their derivatives; salts thereof"
+ },
+ "29396010": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ergometrine (INN) and its salts"
+ },
+ "29396030": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ergotamine (INN) and its salts"
+ },
+ "29396050": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "controlled_substance"
+  ],
+  "label": "Lysergic acid and its salts"
+ },
+ "29396090": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "controlled_substance"
+  ],
+  "label": "Alkaloids of rye ergot and their derivatives; salts thereof (excl. lysergic acid, ergotamine, ergometrine and their salts)"
+ },
+ "29396100": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ergometrine (INN) and its salts"
+ },
+ "29396200": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ergotamine (INN) and its salts"
+ },
+ "29396300": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "controlled_substance"
+  ],
+  "label": "Lysergic acid and its salts"
+ },
+ "29396900": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "controlled_substance"
+  ],
+  "label": "Alkaloids of rye ergot and their derivatives; salts thereof (excl. lysergic acid, ergotamine and ergometrine, and their salts)"
+ },
+ "29397100": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "controlled_substance"
+  ],
+  "label": "Cocaine, ecgonine, levometamfetamine, metamfetamine (INN), metamfetamine racemate, and salts, esters and other derivatives thereof"
+ },
+ "29397200": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "controlled_substance"
+  ],
+  "label": "Cocaine, ecgonine; salts, esters and other derivatives thereof"
+ },
+ "29397900": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+   "controlled_substance"
+  ],
+  "label": "Vegetable alkaloids, natural or reproduced by synthesis, and their salts, ethers, esters and other derivatives (excl. alkaloids of opium, alkaloids of cinchons, theophylline, aminophylline \"theophylline-ethylenediamine\" alkaloids of rye ergot and their salts and derivatives, cocaine, ecgonine, levometamfetamine, metamfetamine \"INN\", metamfetamine racemate, and salts, esters and other derivatives thereof, caffeine and ephedrines, and their salts)"
+ },
+ "29397990": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+   "controlled_substance"
+  ],
+  "label": "Vegetal alkaloids, natural or reproduced by synthesis, and their salts, ethers, esters and other derivatives (excl. alkaloids of opium, alkaloids of cinchons, theophylline, aminophylline \"theophylline-ethylenediamine\" alkaloids of rye ergot and their salts and derivatives, cocaine, ecgonine, levometamfetamine, metamfetamine (INN), metamfetamine racemate, and salts, esters and other derivatives thereof, caffeine and ephedrines, and their salts, nicotine and its salts, ethers, esters and other derivatives thereof)"
+ },
+ "29398000": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Non-vegetal alkaloids, natural or reproduced by synthesis, and their salts, ethers, esters and other derivatives"
+ },
+ "29399011": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+   "controlled_substance"
+  ],
+  "label": "Crude cocaine"
+ },
+ "29399019": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+   "controlled_substance"
+  ],
+  "label": "Cocaine and its salts (excl. crude)"
+ },
+ "29399030": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)"
+  ],
+  "label": "Emetine and its salts"
+ },
+ "29399090": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+   "controlled_substance"
+  ],
+  "label": "Vegetable alkaloids, natural or reproduced by synthesis, and their salts, ethers, esters and other derivatives (excl. alkaloids of opium, alkaloids of cinchons, theophylline, aminophylline \"theophylline-ethylenediamine\" alkaloids of rye ergot and their salts and derivatives, caffeine, ephedrines, nicotine, cocaine, emetine and their salts)"
+ },
+ "29399100": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+   "controlled_substance"
+  ],
+  "label": "Cocaine, ecgonine, levometamfetamine, metamfetamine (INN), metamfetamine racemate, and salts, esters and other derivatives thereof"
+ },
+ "29399111": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+   "controlled_substance"
+  ],
+  "label": "Crude cocaine"
+ },
+ "29399119": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+   "controlled_substance"
+  ],
+  "label": "Cocaine and its salts (excl. crude cocain)"
+ },
+ "29399190": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+   "controlled_substance"
+  ],
+  "label": "Ecgonine, levometamfetamine, metamfetamine (INN), metamfetamine racemate, and salts, esters and other derivatives thereof, and esters and other derivatives of cocaine (excl. salts of cocaine)"
+ },
+ "29399900": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+   "controlled_substance"
+  ],
+  "label": "Vegetable alkaloids, natural or reproduced by synthesis, and their salts, ethers, esters and other derivatives (excl. alkaloids of opium, alkaloids of cinchons, theophylline, aminophylline \"theophylline-ethylenediamine\" alkaloids of rye ergot and their salts and derivatives, cocaine, ecgonine, levometamfetamine, metamfetamine (INN), metamfetamine racemate, and salts, esters and other derivatives thereof caffeine and ephedrines, and their salts)"
+ },
+ "29399910": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)"
+  ],
+  "label": "Emetine and its salts"
+ },
+ "29399990": {
+  "class": "api_alkaloid",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: alkaloid basket (theobromine, piperine, and nicotine before 2017)",
+   "controlled_substance"
+  ],
+  "label": "Vegetable alkaloids, natural or reproduced by synthesis, and their salts, ethers, esters and other derivatives (excl. alkaloids of opium, alkaloids of cinchons, theophylline, aminophylline \"theophylline-ethylenediamine\" alkaloids of rye ergot and their salts and derivatives, cocaine, ecgonine, levometamfetamine, metamfetamine (INN), metamfetamine racemate, and salts, esters and other derivatives thereof caffeine and ephedrines, emetine and their salts)"
+ },
+ "29411000": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Penicillins and their derivatives with a penicillanic acid structure; salts thereof"
+ },
+ "29411010": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Amoxicillin (INN), and its salts"
+ },
+ "29411020": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Ampicillin (INN), metampicillin (INN), pivampicillin (INN), and their salts"
+ },
+ "29411090": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Penicillins and their derivatives with a penicillanic acid structure; salts thereof (excl. amoxicillin (INN), ampicillin (INN), metampicillin (INN), pivampicillin (INN), and their salts)"
+ },
+ "29412010": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Dihydrostreptomycin"
+ },
+ "29412020": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Salts, esters and hydrates of dihydrostreptomycin"
+ },
+ "29412030": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Dihydrostreptomycin, its salts, esters and hydrates"
+ },
+ "29412080": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Streptomycins and their derivatives; salts thereof (excl. dihydrostreptomycin and its salts, esters and hydrates)"
+ },
+ "29412090": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Streptomycins and their derivatives; salts thereof (excl. dihydrostreptomycin)"
+ },
+ "29413000": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Tetracyclines and their derivatives; salts thereof"
+ },
+ "29414000": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Chloramphenicol and its derivatives; salts thereof"
+ },
+ "29415000": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Erythromycin and its derivatives; salts thereof"
+ },
+ "29419000": {
+  "class": "api_antibiotic",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: other antibiotics incl. feed coccidiostats and natamycin"
+  ],
+  "label": "Antibiotics (excl. penicillins and their derivatives with a penicillanic acid structure, salts thereof, streptomycins, tetracyclines, chloramphenicol and erythromycin, their derivatives and salts thereof)"
+ },
+ "30011010": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Glands and other organs, powdered, for organo-therapeutic uses"
+ },
+ "30011090": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Dried glands and other organs for organo-therapeutic uses (excl. powdered)"
+ },
+ "30012010": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Extracts of glands or other organs or of their secretions, of human origin, for organo-therapeutic uses"
+ },
+ "30012090": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Extracts of glands or other organs or of their secretions, of animals, for organo-therapeutic uses"
+ },
+ "30019010": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Substances of human origin prepared for therapeutic or prophylactic uses, n.e.s."
+ },
+ "30019020": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Dried glands and other organs for organo-therapeutic uses, whether or not powdered, and other substances of human origin prepared for therapeutic or prophylactic uses, n.e.s."
+ },
+ "30019091": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Heparin and its salts"
+ },
+ "30019098": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Dried glands and other organs for organo-therapeutic uses, whether or not powdered, and other substances of animal origin prepared for therapeutic or prophylactic uses, n.e.s. (excl. heparin and its salts)"
+ },
+ "30019099": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Substances of animal origin prepared for therapeutic or prophylactic uses, n.e.s."
+ },
+ "30021010": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: may include diagnostic/lab immunological products"
+  ],
+  "label": "Antisera"
+ },
+ "30021091": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: may include diagnostic/lab immunological products"
+  ],
+  "label": "Haemoglobin, blood globulins and serum globulins"
+ },
+ "30021095": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: may include diagnostic/lab immunological products"
+  ],
+  "label": "Blood fractions and modified immunological products, whether or not obtained by means of biotechnological processes, of human blood (excl. antisera, haemoglobin, blood globulins and serum globulins)"
+ },
+ "30021098": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: may include diagnostic/lab immunological products"
+  ],
+  "label": "Blood fractions and immunological products, whether or not modified or obtained by means of biotechnological processes (excl. antisera, haemoglobin, blood globulins and serum globulins)"
+ },
+ "30021099": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: may include diagnostic/lab immunological products"
+  ],
+  "label": "Blood fractions and modified immunological products, whether or not obtained by means of biotechnological processes, of animal blood (excl. antisera, haemoglobin, blood globulins and serum globulins)"
+ },
+ "30021200": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: may include diagnostic/lab immunological products"
+  ],
+  "label": "Antisera and other blood fractions"
+ },
+ "30021300": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: may include diagnostic/lab immunological products"
+  ],
+  "label": "Immunological products, unmixed, not put up in measured doses or in forms or packings for retail sale"
+ },
+ "30021400": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: may include diagnostic/lab immunological products"
+  ],
+  "label": "Immunological products, mixed, not put up in measured doses or in forms or packings for retail sale"
+ },
+ "30021500": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: may include diagnostic/lab immunological products"
+  ],
+  "label": "Immunological products, put up in measured doses or in forms or packings for retail sale"
+ },
+ "30021900": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [
+   "mixed_use: may include diagnostic/lab immunological products"
+  ],
+  "label": "Immunological products, n.e.s. (code possibly empty, preceding subheadings seem exhaustive)"
+ },
+ "30022000": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Vaccines for human medicine"
+ },
+ "30022010": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Vaccines against SARS-related coronaviruses \"SARS-CoV species\", for human medicine"
+ },
+ "30022090": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Vaccines for human medicine (excl. vaccines against SARS-related coronaviruses)"
+ },
+ "30023000": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Vaccines for veterinary medicine"
+ },
+ "30023100": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Foot-and-mouth vaccines"
+ },
+ "30023900": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Vaccines for veterinary medicine (excl. foot-and-mouth vaccines)"
+ },
+ "30024110": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Vaccines against SARS-related coronaviruses \"SARS-CoV species\", for human medicine"
+ },
+ "30024190": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Vaccines for human medicine (excl. vaccines against SARS-related coronaviruses)"
+ },
+ "30024200": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Vaccines for veterinary medicine"
+ },
+ "30025100": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Cell therapy products"
+ },
+ "30029010": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Human blood"
+ },
+ "30029030": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Animal blood prepared for therapeutic, prophylactic or diagnostic uses"
+ },
+ "30029090": {
+  "class": "biologic",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Toxins and similar products, e.g. plasmodia (excl. vaccines and cultures of micro-organisms)"
+ },
+ "30031000": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing penicillins or derivatives thereof with a penicillanic acid structure, or streptomycins or derivatives thereof, not in measured doses or put up for retail sale"
+ },
+ "30032000": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing antibiotics, not in measured doses or put up for retail sale (excl. medicaments containing penicillins or derivatives thereof with a penicillanic acid structure, or streptomycins or derivatives thereof)"
+ },
+ "30033100": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing insulin, not in measured doses or put up for retail sale"
+ },
+ "30033900": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing hormones or steroids used as hormones, not containing antibiotics, not in measured doses or put up for retail sale (excl. those containing insulin)"
+ },
+ "30034000": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing alkaloids or derivatives thereof, not containing hormones, steroids used as hormones or antibiotics, not in measured doses or put up for retail sale"
+ },
+ "30034020": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing ephedrine or its salts, not containing hormones, steroids used as hormones or antibiotics, not in measured doses or put up for retail sale"
+ },
+ "30034030": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing pseudoephedrine (INN) or its salts, not containing hormones, steroids used as hormones or antibiotics, not in measured doses or put up for retail sale"
+ },
+ "30034040": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing norephedrine or its salts, not containing hormones, steroids used as hormones or antibiotics, not in measured doses or put up for retail sale"
+ },
+ "30034080": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing alkaloids or derivatives thereof, not containing hormones, steroids used as hormones or antibiotics, not in measured doses or put up for retail sale (excl. containing ephedrine, pseudoephedrine (INN), norephedrine or their salts)"
+ },
+ "30034100": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing ephedrine or its salts, not containing hormones, steroids used as hormones or antibiotics, not in measured doses or put up for retail sale"
+ },
+ "30034200": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing pseudoephedrine (INN) or its salts, not containing hormones, steroids used as hormones or antibiotics, not in measured doses or put up for retail sale"
+ },
+ "30034300": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing norephedrine or its salts, not containing hormones, steroids used as hormones or antibiotics, not in measured doses or put up for retail sale"
+ },
+ "30034900": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing alkaloids or derivatives thereof, not containing hormones, steroids used as hormones or antibiotics, not in measured doses or put up for retail sale (excl. containing ephedrine, pseudoephedrine (INN), norephedrine or their salts)"
+ },
+ "30036000": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing any of the following antimalarial active principles: artemisinin (INN) for oral ingestion combined with other pharmaceutical active ingredients, or amodiaquine (INN); artelinic acid or its salts; artenimol (INN); artemotil (INN); artemether (INN); artesunate (INN); chloroquine (INN); dihydroartemisinin (INN); lumefantrine (INN); mefloquine (INN); piperaquine (INN); pyrimethamine (INN) or sulfadoxine (INN), not containing hormones, steroids used as hormones or antibiotics, not in measured doses or put up for retail sale"
+ },
+ "30039000": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments consisting of two or more constituents mixed together for therapeutic or prophylactic uses, not in measured doses or put up for retail sale (excl. antibiotics containing hormones or steroids used as hormones, but not containing antibiotics, alkaloids or derivatives thereof, hormones, antibiotics, antimalarial active principles or goods of heading 3002, 3005 or 3006)"
+ },
+ "30039010": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing iodine or iodine compounds, not in measured doses or packaged for retail sale"
+ },
+ "30039090": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments consisting of two or more constituents mixed together for therapeutic or prophylactic uses, not in measured doses or put up for retail sale (excl. antibiotics containing hormones or steroids used as hormones, but not containing antibiotics, alkaloids or derivatives thereof, hormones or antibiotics or goods of heading 3002, 3005 or 3006)"
+ },
+ "30041000": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing penicillins or derivatives thereof with a penicillanic acid structure, or streptomycins or derivatives thereof, put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale"
+ },
+ "30041010": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing, as active substances, only penicillins or derivatives thereof with a penicillanic acid structure, put up in measured doses \"incl. those in the form of transdermal administration\" or in forms or packings for retail sale"
+ },
+ "30041090": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing streptomycins or derivatives thereof, whether or not in combination with penicillins or derivatives thereof, put up in measured doses \"incl. those in the form of transdermal administration\" or in forms or packings for retail sale (excl. medicaments containing only penicillins or derivatives thereof with a penicillanic structure)"
+ },
+ "30042000": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing antibiotics, put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale (excl. medicaments containing penicillins or derivatives thereof with a penicillanic structure, or streptomycines or derivatives thereof)"
+ },
+ "30042010": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing antibiotics, put up in forms or packings for retail sale (excl. medicaments containing penicillins or derivatives thereof with a penicillanic structure, or streptomycines or derivatives thereof)"
+ },
+ "30042090": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing antibiotics, put up in measured doses \"incl. those in the form of transdermal administration\" (excl. penicillins or derivatives thereof with a penicillanic structure, or streptomycines or derivatives thereof, and those put up for retail sale)"
+ },
+ "30043100": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing insulin but not antibiotics, put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale"
+ },
+ "30043110": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing insulin but not antibiotics, put up in forms or packings for retail sale"
+ },
+ "30043190": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing insulin but not antibiotics, put up in measured doses \"incl. those in the form of transdermal administration\" (excl. those put up for retail sale)"
+ },
+ "30043200": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing corticosteroid hormones, their derivatives or structural analogues but not antibiotics, put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale"
+ },
+ "30043210": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing corticosteroid hormones, their derivatives or structural analogues but not antibiotics, put up in forms or packings for retail sale"
+ },
+ "30043290": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing corticosteroid hormones, their derivatives or structural analogues but not antibiotics, put up in measured doses \"incl. those in the form of transdermal administration\" (excl. those put up for retail sale)"
+ },
+ "30043900": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing hormones or steroids used as hormones but not antibiotics, put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale (excl. medicaments containing insulin or corticosteroid hormones, their derivatives or structural analogues)"
+ },
+ "30043910": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing hormones or steroids used as hormones, but not antibiotics, put up in forms or packings for retail sale (excl. medicaments containing insulin or corticosteroid hormones, their derivatives or structural analogues)"
+ },
+ "30043990": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing hormones or steroids used as hormones but not antibiotics, put up in measured doses \"incl. those in the form of transdermal administration\" (excl. medicaments containing insulin or corticosteroid hormones, their derivatives or structural analogues and those put up for retail sale)"
+ },
+ "30044000": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing alkaloids or derivatives thereof, not containing hormones, steroids used as hormones or antibiotics, put up in measured doses \"incl. those in the form of transdermal administration\" or in forms or packings for retail sale"
+ },
+ "30044010": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing alkaloids or derivatives thereof, but not containing hormones, steroids used as hormones or antibiotics, put up in forms or packings for retail sale"
+ },
+ "30044020": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing ephedrine or its salts, not containing hormones, steroids used as hormones or antibiotics, put up in measured doses \"incl. those in the form of transdermal administration\" or in forms or packings for retail sale"
+ },
+ "30044030": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing pseudoephedrine (INN) or its salts, not containing hormones, steroids used as hormones or antibiotics, put up in measured doses \"incl. those in the form of transdermal administration\" or in forms or packings for retail sale"
+ },
+ "30044040": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing norephedrine or its salts, not containing hormones, steroids used as hormones or antibiotics, put up in measured doses \"incl. those in the form of transdermal administration\" or in forms or packings for retail sale"
+ },
+ "30044080": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing alkaloids or derivatives thereof, not containing hormones, steroids used as hormones or antibiotics, put up in measured doses \"incl. those in the form of transdermal administration\" or in forms or packings for retail sale (excl. containing ephedrine, pseudoephedrine (INN), norephedrine or their salts)"
+ },
+ "30044090": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments, containing alkaloids or derivatives thereof, but not containing hormones, steroids used as hormones or antibiotics, put up in measured doses \"incl. those in the form of transdermal administration\" (excl. those put up for retail sale)"
+ },
+ "30044100": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing ephedrine or its salts, not containing hormones, steroids used as hormones or antibiotics, put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale"
+ },
+ "30044200": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing pseudoephedrine (INN) or its salts, not containing hormones, steroids used as hormones or antibiotics, put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale"
+ },
+ "30044300": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing norephedrine or its salts, not containing hormones, steroids used as hormones or antibiotics, put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale"
+ },
+ "30044900": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing alkaloids or derivatives thereof, not containing hormones, steroids used as hormones or antibiotics, put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale (excl. containing ephedrine, pseudoephedrine (INN), norephedrine or their salts)"
+ },
+ "30045000": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing provitamins, vitamins, incl. natural concentrates and derivatives thereof used primarily as vitamins, put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale (excl. containing antibiotics, hormones, alkaloids, or their derivatives)"
+ },
+ "30045010": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments, containing provitamins, vitamins, incl. natural concentrates and derivatives thereof used primarily as vitamins, put up in forms or packings for retail sale"
+ },
+ "30045090": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments, containing provitamins, vitamins, incl. natural concentrates and derivatives thereof used primarily as vitamins, put up in measured doses \"incl. those in the form of transdermal administration\" (excl. those put up for retail sale)"
+ },
+ "30046000": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing any of the following antimalarial active principles: artemisinin (INN) for oral ingestion combined with other pharmaceutical active ingredients, or amodiaquine (INN); artelinic acid or its salts; artenimol (INN); artemotil (INN); artemether (INN); artesunate (INN); chloroquine (INN); dihydroartemisinin (INN); lumefantrine (INN); mefloquine (INN); piperaquine (INN); pyrimethamine (INN) or sulfadoxine (INN), put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale (excl. containing antibiotics, hormones, alkaloids, provitamins, vitamins, or their derivatives)"
+ },
+ "30049000": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments consisting of mixed or unmixed products for therapeutic or prophylactic purposes, put up in measured doses \"incl. those for transdermal administration\" or in forms or packings for retail sale (excl. containing antibiotics, hormones or steroids used as hormones, alkaloids, provitamins, vitamins, their derivatives or antimalarial active principles)"
+ },
+ "30049011": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing iodine or iodine compounds, put up in forms or packings for retail sale"
+ },
+ "30049019": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments consisting of mixed or unmixed products for therapeutic or prophylactic purposes, put up in forms or packings for retail sale (excl. medicaments containing antibiotics, medicaments containing hormones or steroids used as hormones, but not containing antibiotics, medicaments containing alkaloids or derivatives thereof but not containing hormones or antibiotics, medicaments containing  provitamins, vitamins or derivatives thereof used as vitamins and medicaments containing iodine or iodine compounds)"
+ },
+ "30049091": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments containing iodine or iodine compounds, put up in measured doses \"incl. those in the form of transdermal administration\" (excl. those put up for retail sale)"
+ },
+ "30049099": {
+  "class": "finished_medicine",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Medicaments consisting of mixed or unmixed products for therapeutic or prophylactic purposes, put up in measured doses \"incl. those in the form of transdermal administration\" (excl. medicaments containing antibiotics, medicaments containing hormones or steroids used as hormones, but not containing antibiotics, medicaments containing alkaloids or derivatives thereof but not containing hormones or antibiotics, medicaments containing  provitamins, vitamins or derivatives thereof used as vitamins, medicaments containing iodine or iodine compounds and those put up for retail sale)"
+ },
+ "30051000": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Adhesive dressings and other articles having an adhesive layer, impregnated or covered with pharmaceutical substances or put up for retail sale for medical, surgical, dental or veterinary purposes"
+ },
+ "30059010": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Wadding and articles of wadding, impregnated or coated with pharmaceutical substances or put up in forms or packings for retail sale for medical, surgical, dental or veterinary purposes"
+ },
+ "30059011": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Wadding and articles of wadding, of viscose or absorbent cotton, impregnated or covered with pharmaceutical substances or put up for retail sale for medical, surgical, dental or veterinary purposes"
+ },
+ "30059019": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Wadding and articles of wadding impregnated or covered with pharmaceutical substances or put up for retail sale for medical, surgical, dental or veterinary purposes (excl. articles made of viscose or absorbent cotton)"
+ },
+ "30059031": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Gauze and articles of gauze, impregnated or covered with pharmaceutical substances or put up for retail sale for medical, surgical, dental or veterinary purposes"
+ },
+ "30059050": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Bandages and similar articles of textile materials, impregnated or covered with pharmaceutical substances or put up for retail sale for medical, surgical, dental or veterinary purposes (excl. wadding, gauze and articles thereof, adhesive dressings and other articles having an adhesive layer)"
+ },
+ "30059051": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Bandages and similar articles of nonwoven material, impregnated or covered with pharmaceutical substances or put up for retail sale for medical, surgical, dental or veterinary purposes (excl. wadding, gauze and articles thereof, adhesive dressings and other articles having an adhesive layer)"
+ },
+ "30059055": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Bandages and similar articles of textile materials other than nonwovens, impregnated or covered with pharmaceutical substances or put up for retail sale for medical, surgical, dental or veterinary purposes (excl. wadding, gauze and articles thereof, adhesive dressings and other articles having an adhesive layer)"
+ },
+ "30059099": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Bandages and similar articles impregnated or covered with pharmaceutical substances or put up for retail sale for medical, surgical, dental or veterinary purposes (excl. those of textile materials, adhesive dressings and other articles having an adhesive layer)"
+ },
+ "30061010": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Sterile surgical catgut"
+ },
+ "30061030": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Sterile surgical or dental adhesion barriers, whether or not absorbable"
+ },
+ "30061090": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Sterile suture materials, incl. sterile absorbable surgical or dental yarns (excl. catgut); sterile tissue adhesives for surgical wound closure; sterile laminaria and sterile laminaria tents; sterile absorbable surgical or dental haemostatics"
+ },
+ "30063000": {
+  "class": "pharma_goods",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Opacifying preparations for x-ray examinations; diagnostic reagents for administration to patients"
+ },
+ "30064000": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Dental cements and other dental fillings; bone reconstruction cements"
+ },
+ "30065000": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "First-aid boxes and kits"
+ },
+ "30066000": {
+  "class": "pharma_goods",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Chemical contraceptive preparations based on hormones, prostaglandins, thromboxanes, leukotrienes, derivatives and structural analogues thereof or on spermicides"
+ },
+ "30066010": {
+  "class": "pharma_goods",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Chemical contraceptive preparations based on hormones, prostaglandins, thromboxanes, leukotrienes, derivatives and structural analogues thereof"
+ },
+ "30066011": {
+  "class": "pharma_goods",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Chemical contraceptive preparations based on hormones, prostaglandins, thromboxanes, leukotrienes, derivatives and structural analogues thereof, put up for retail sale"
+ },
+ "30066019": {
+  "class": "pharma_goods",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Chemical contraceptive preparations based on hormones, prostaglandins, thromboxanes, leukotrienes, derivatives and structural analogues thereof (excl. those put up for retail sale)"
+ },
+ "30066090": {
+  "class": "pharma_goods",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Chemical contraceptive preparations based on spermicides"
+ },
+ "30067000": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Gel preparations designed to be used  in human or veterinary medicine as a lubricant for parts of the body for surgical operations or physical examinations or as a coupling agent between the body and medical instruments"
+ },
+ "30069100": {
+  "class": "medical_device",
+  "tier": "B_device",
+  "flags": [],
+  "label": "Appliances identifiable for ostomy use"
+ },
+ "30069300": {
+  "class": "pharma_goods",
+  "tier": "A_pharma",
+  "flags": [],
+  "label": "Placebos and blinded or double-blinded clinical trial kits for a recognised clinical trial, put up in measured doses"
+ }
+}
