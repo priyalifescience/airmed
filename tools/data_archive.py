@@ -53,7 +53,7 @@ def deposit_metadata(catalog: dict, sources: dict = None) -> dict:
     meta = {
         "upload_type": "dataset",
         "title": f"Airmid Éireann open pharma data, release of {day}",
-        "creators": [{"name": "Priya Life Science"}],
+        "creators": [{"name": "Prasannan, Sreepriya", "affiliation": "Priya Life Science"}, {"name": "Priya Life Science"}],
         "description": (
             f"<p>{len(catalog['datasets'])} open datasets ({total:,} records) on medicines, clinical trials, approvals, "
             "shortages, safety, trade, spending and research for Ireland and Europe, collected from official publishers "

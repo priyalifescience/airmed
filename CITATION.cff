@@ -8,6 +8,9 @@ abstract: >-
   U.S. FDA, Health Canada, MHRA, NIH) for Ireland and Europe, and published with their source licences,
   a data dictionary and checksums.
 authors:
+  - family-names: "Prasannan"
+    given-names: "Sreepriya"
+    affiliation: "Priya Life Science"
   - name: "Priya Life Science"
     website: "https://priyalifescience.com"
     email: "info@priyalifescience.com"
