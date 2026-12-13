@@ -1,0 +1,9 @@
+# Gate environment for tools/gate.sh (ADS-1 section 10, checks G3-G6). Not needed by the airmed package, which uses
+# the standard library only. These are the versions the gate was built and checked with on 13 Dec 2026 (also listed
+# in tools/gate/run_gate.py PINNED; the gate report flags any other version).
+#   python3 -m venv ~/airmid-gate-venv && ~/airmid-gate-venv/bin/pip install -r tools/gate/requirements.txt
+frictionless==5.21.0
+mlcroissant==1.1.1
+pyshacl==0.40.2
+pyld==3.3.0
+rdflib==7.6.0

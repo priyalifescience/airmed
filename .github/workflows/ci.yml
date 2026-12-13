@@ -41,3 +41,40 @@ jobs:
         run: python -m unittest discover -s tests -t . -v
       - name: Every collector matches an approved registry entry
         run: python -m airmed check
+
+  gate:
+    # ADS-1 section 10: the release gate (tools/gate.sh: G3 frictionless, G4 mlcroissant, G5 DCAT-AP SHACL, G6 JSON-LD,
+    # the link check and the G2/G7/G8 re-check) on a tiny release built offline from tests/fixtures, with the same
+    # metadata steps as tools/weekly.sh. Only the pinned validators are downloaded (PyPI); the release uses no network.
+    name: Release gate on the fixture release
+    runs-on: ubuntu-24.04
+    needs: tests
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Gate environment (pinned validators)
+        run: |
+          python -m venv "$RUNNER_TEMP/gate-venv"
+          "$RUNNER_TEMP/gate-venv/bin/pip" install --disable-pip-version-check -r tools/gate/requirements.txt
+      - name: Fixture release and its ADS-1 metadata (weekly.sh order)
+        run: |
+          D="$RUNNER_TEMP/fixture/dist/v1"
+          python tests/make_fixture_release.py --dist "$D"
+          python tools/link_medicines.py --dist "$D"
+          python tools/croissant.py --dist "$D"
+          python tools/quality_audit.py --dist "$D" --quiet
+          python -m airmed.docs_out --dist "$D"
+          python tools/dcat.py --dist "$D"
+      - name: Release gate
+        # --g4-exclude: in the fixture sample (2-3 rows a dataset) every value of a list column of these 4 datasets is
+        # a single number, so pandas reads the column as numbers and mlcroissant 1.1.1 fails on int.split / float.split
+        # when it applies the "; " separator. The full release has multi-item cells in those columns and loads (box
+        # run 13 Dec 2026). Every other dataset, and every other check, is run in full.
+        run: >-
+          bash tools/gate.sh "$RUNNER_TEMP/fixture/dist/v1" "$RUNNER_TEMP/gate-venv" "$RUNNER_TEMP/fixture/gate_reports"
+          --jobs 4 --g4-exclude dailymed_spl_index,hc_notice_of_compliance,no_fest_medicines,sec_8k_deals

@@ -325,9 +325,10 @@ It also lists known issues per dataset. The thresholds are explained in `quality
 
 A release is published only when it passes these checks. If one fails, nothing is published and the previous release
 stays online. G1, G2 and G7 run inside the release build, and G8 right after it, in every weekly run. G3 to G6 use
-external validators (frictionless, mlcroissant, pySHACL, pyld) in a separate gate environment; until that step is part
-of the weekly run they are run by hand on release candidates, and for their first two weekly runs they will report
-without blocking.
+external validators (frictionless, mlcroissant, pySHACL, pyld) in a separate gate environment and run with
+`tools/gate.sh`, which also checks that every release URL named in `llms.txt`, `README.md`, `catalog.json` and
+`dcat.jsonld` exists; until that step is part of the weekly run it is run on release candidates, and for its first two
+weekly runs it may report without blocking.
 
 | Check | What it verifies |
 |---|---|

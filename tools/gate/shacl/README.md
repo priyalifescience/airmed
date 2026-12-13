@@ -38,9 +38,15 @@ reference and not used by the gate.
 |---|---|---|
 | core | `html_shacl_shapes.ttl` + `html_shacl_range.ttl` (mandatory properties, cardinalities, ranges) | yes, on any `sh:Violation` |
 | full | `shacl_dcat-ap-SHACL.ttl` + `shacl_ranges.ttl` (the release's combined shapes) | yes, on any `sh:Violation` |
-| vocab | `html_shacl_mdr-vocabularies.shape.ttl` (controlled vocabularies) | no: logged (the known results 2 and 3 below are expected) |
-| recommend | `html_shacl_shapes_recommended.ttl` (recommended properties) | no: warnings |
-| deprec | `html_shacl_deprecateduris.ttl` (deprecated terms) | no: logged |
+| vocab | `html_shacl_mdr-vocabularies.shape.ttl` (controlled vocabularies) | yes, on any top-level `sh:Violation` except the known spdx:algorithm results (point 2 below) |
+| recommend | `html_shacl_shapes_recommended.ttl` (recommended properties) | only on a `sh:Violation` (the file gives warnings) |
+| deprec | `html_shacl_deprecateduris.ttl` (deprecated terms) | yes, on any `sh:Violation` |
+
+`tools/gate/run_gate.py` (run by `tools/gate.sh`) implements this. It counts top-level results only (results under
+`sh:detail` explain a top-level one), never fails on `sh:Warning` or `sh:Info`, also requires `dcat.jsonld` and
+`dcat.ttl` to hold the same triples, and checks the SHA-256 of every file above against the table at the top before
+validating. On the 1.9.0 candidate the only top-level Violations are the spdx:algorithm results of point 2; the
+publisher results of point 3 are a top-level `sh:Warning` with the two Violations nested under it.
 
 ## Known problems in the 3.0.1 shapes (upstream, not in our data)
 
