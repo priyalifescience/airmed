@@ -39,6 +39,14 @@ class TestHcNoticeOfCompliance(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             m.parse(json.dumps(bad).encode())
 
+    def test_empty_side_table_refused(self):
+        # 14 Dec 2026: drugproduct and medicinalingredient came back empty; that must not save blank columns
+        for name in ("drugproduct", "medicinalingredient", "noticeofcompliancemain"):
+            bad = json.loads(self.raw)
+            bad[name] = []
+            with self.assertRaises(RuntimeError, msg=name):
+                m.parse(json.dumps(bad).encode())
+
 
 if __name__ == "__main__":
     unittest.main()

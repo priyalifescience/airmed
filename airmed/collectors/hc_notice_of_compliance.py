@@ -50,6 +50,11 @@ def _strength(i: dict) -> str:
 
 def parse(raw: bytes) -> list:
     parts = json.loads(raw)
+    # 14 Dec 2026: the drugproduct and medicinalingredient tables came back empty while the main table was full, and
+    # the dataset was saved with every brand name, DIN and ingredient blank. A partial reply is refused instead.
+    for name in ("noticeofcompliancemain", "drugproduct", "medicinalingredient"):
+        if not isinstance(parts.get(name), list) or not parts[name]:
+            raise RuntimeError(f"Health Canada NOC table {name} is empty; refusing a partial dataset")
     keep = {}
     for r in parts["noticeofcompliancemain"]:
         if r.get("noc_is_admin") == "Y" or r.get("noc_product_type") == "Veterinary":
