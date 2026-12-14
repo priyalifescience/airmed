@@ -27,8 +27,8 @@
     "title"
    ],
    "kind": "source_characters",
-   "checked": "2026-12-04",
-   "text": "A few work titles contain U+FFFD, the Unicode replacement character, exactly as the OpenAlex API delivers them (4 titles when checked against the live API on 4 December 2026): the characters were lost at the source, and the titles are kept as published."
+   "checked": "2026-12-14",
+   "text": "A few work titles can contain U+FFFD, the Unicode replacement character, exactly as the OpenAlex API delivers them: the characters were lost at the source, and the titles are kept as published. When checked against the live API on 14 December 2026 this was 1 title (W7160922006). The 4 titles found on 4 December 2026 were corrected at source by OpenAlex on 8 December 2026, after our report."
   },
   {
    "dataset": "eea_industrial_emissions_ireland",
