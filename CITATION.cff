@@ -21,6 +21,9 @@ identifiers:
     value: "10.5281/zenodo.23336432"
     description: "Concept DOI: all versions, archived on Zenodo"
   - type: doi
+    value: "10.5281/zenodo.25204370"
+    description: "Version 1.9.0 (first release under the ADS-1 data standard; EU pharma imports by CN8 code)"
+  - type: doi
     value: "10.5281/zenodo.24892561"
     description: "Version 1.8.1 (data quality fixes: FDA recall text characters, AIFA manufacturing sites merged with a sites count)"
   - type: doi
