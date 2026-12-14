@@ -204,7 +204,7 @@
    "field_docs": {
     "medicine": "Medicine affected",
     "inn": "International non-proprietary name or common name",
-    "status": "Shortage status",
+    "status": "Shortage status as EMA states it (e.g. Shortage ongoing, Shortage resolved). Empty when EMA has not set one: on 14 December 2026 EMA's own report left it blank for a shortage announced before it starts (Xenpozyme, first published 7 December 2026, expected from July 2027).",
     "therapeutic_area": "Therapeutic areas (MeSH)",
     "forms": "Pharmaceutical forms affected",
     "strengths": "Strengths affected",

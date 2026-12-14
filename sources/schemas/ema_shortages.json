@@ -17,9 +17,6 @@
   {
    "name": "status",
    "type": "string",
-   "constraints": {
-    "required": true
-   },
    "x_reviewed": true
   },
   {
