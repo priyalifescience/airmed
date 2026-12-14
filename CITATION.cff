@@ -14,7 +14,7 @@ authors:
   - name: "Priya Life Science"
     website: "https://priyalifescience.com"
     email: "info@priyalifescience.com"
-version: "1.8.1"
+version: "1.9.0"
 doi: "10.5281/zenodo.23336432"
 identifiers:
   - type: doi
@@ -59,7 +59,7 @@ identifiers:
   - type: url
     value: "https://priyalifescience.com/opendata/airmid/v1/catalog.json"
     description: "Live open data release (catalog)"
-date-released: "2026-11-14"
+date-released: "2026-12-14"
 url: "https://priyalifescience.com/airmed"
 repository-artifact: "https://priyalifescience.com/opendata/airmid/v1/catalog.json"
 license: EUPL-1.2
