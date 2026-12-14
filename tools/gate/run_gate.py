@@ -83,29 +83,71 @@ def release_base(catalog: dict) -> str:
     return url[: -len("datapackage.json")]
 
 
-def evaluate_frictionless(report: dict, resources: int) -> dict:
+CELL_ERRORS = ("constraint-error", "type-error")
+
+
+def _task_key(t: dict) -> str:
+    """Dataset key of a frictionless task: the folder of its path (<key>/<key>.csv). The task name is the resource
+    name, which uses hyphens (ch-specialities-list), so it is only the fallback."""
+    place = str(t.get("place") or "").replace("\\", "/")
+    if "/" in place:
+        return place.split("/")[-2]
+    return str(t.get("name") or "").replace("-", "_")
+
+
+def _g2_accepts(key: str, field: str, count: int, g2: dict) -> bool:
+    """True when G2 already reported at least `count` errors in this dataset's field and let the dataset through
+    (result warn: below the 0.1% limit, or pattern misses, which ADS-1 section 7.2 reports only)."""
+    s = (g2 or {}).get(key) or {}
+    if s.get("result") not in ("pass", "warn"):
+        return False
+    e = (s.get("fields_with_errors") or {}).get(field) or {}
+    return bool(field) and int(e.get("errors") or 0) >= count
+
+
+def evaluate_frictionless(report: dict, resources: int, g2: dict = None) -> dict:
     """G3 result from `frictionless validate --json` output. Fails on valid false, any error (package or task), or a
-    task count that differs from the number of resources in the root datapackage.json."""
-    problems = []
+    task count that differs from the number of resources in the root datapackage.json.
+
+    Exception (ADS-1 section 7.2 and 10): cell errors (constraint-error, type-error) that G2 already reported for the
+    same dataset and field, in no more cells than G2 counted, are listed under `accepted` and do not fail G3. G2 lets a
+    dataset through with type errors in at most 0.1% of its rows and reports pattern misses only; without this, any such
+    reported cell would also fail G3. Every other error still fails. `g2` is g2.json's "datasets" map."""
+    problems, accepted = [], []
     if not isinstance(report, dict):
         return {"result": "fail", "problems": ["no JSON report from frictionless"]}
     stats = report.get("stats") or {}
     tasks = report.get("tasks") or []
-    if report.get("valid") is not True:
-        problems.append("frictionless: valid is not true")
     for e in report.get("errors") or []:
         problems.append(f"package: {e.get('type', '?')}: {str(e.get('note') or e.get('message') or '')[:200]}")
     for t in tasks:
-        if t.get("valid") is not True or t.get("errors"):
-            errs = t.get("errors") or []
-            first = errs[0] if errs else {}
-            problems.append(f"{t.get('place') or t.get('name')}: {len(errs)} error(s), e.g. {first.get('type', '?')}: "
+        errs = t.get("errors") or []
+        if t.get("valid") is True and not errs:
+            continue
+        key = _task_key(t)
+        by_field, other = {}, []
+        for e in errs:
+            if e.get("type") in CELL_ERRORS and e.get("fieldName"):
+                by_field.setdefault(e["fieldName"], []).append(e)
+            else:
+                other.append(e)
+        for field, fe in sorted(by_field.items()):
+            if _g2_accepts(key, field, len(fe), g2):
+                accepted.append(f"{key}.{field}: {len(fe)} cell(s) already reported in g2.json, e.g. "
+                                f"{str(fe[0].get('message') or fe[0].get('note') or '')[:200]}")
+            else:
+                other.extend(fe)
+        if other or (not errs and t.get("valid") is not True):
+            first = other[0] if other else {}
+            problems.append(f"{t.get('place') or t.get('name')}: {len(other)} error(s), e.g. {first.get('type', '?')}: "
                             f"{str(first.get('message') or first.get('note') or '')[:200]}")
+    if report.get("valid") is not True and not accepted and not problems:
+        problems.append("frictionless: valid is not true")
     if len(tasks) != resources:
         problems.append(f"frictionless checked {len(tasks)} resources, the root datapackage.json has {resources}")
     return {"result": "fail" if problems else "pass", "tasks": len(tasks), "resources": resources,
             "errors": stats.get("errors"), "warnings": stats.get("warnings"), "seconds_validator": stats.get("seconds"),
-            "problems": problems}
+            "accepted": accepted, "problems": problems}
 
 
 def croissant_mapping(doc: dict, dist: Path, base: str) -> dict:
@@ -334,9 +376,12 @@ def run_g3(dist: Path, reports: Path) -> dict:
     except ValueError:
         return {"result": "fail", "problems": [f"frictionless gave no JSON (exit {p.returncode}): "
                                                f"{(p.stderr or p.stdout)[-400:]}"]}
-    r = evaluate_frictionless(report, resources)
+    g2_path = dist / "g2.json"
+    g2 = json.loads(g2_path.read_text(encoding="utf-8")).get("datasets") if g2_path.exists() else None
+    r = evaluate_frictionless(report, resources, g2)
     r["exit"] = p.returncode
-    if p.returncode != 0 and r["result"] == "pass":
+    # frictionless exits 1 whenever the package is not valid; that is judged above (accepted G2 cells may remain)
+    if p.returncode not in (0, 1) and r["result"] == "pass":
         r["result"] = "fail"
         r["problems"].append(f"frictionless exit {p.returncode}")
     return r

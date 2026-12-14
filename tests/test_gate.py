@@ -75,6 +75,39 @@ class TestG3(unittest.TestCase):
     def test_no_report(self):
         self.assertEqual(gate.evaluate_frictionless(None, 1)["result"], "fail")
 
+    # 14 Dec 2026: cells G2 reported (pattern misses; required blanks below 0.1%) also failed G3
+    @staticmethod
+    def cell_err(field, n=1, kind="constraint-error"):
+        return [{"type": kind, "fieldName": field, "rowNumber": 10 + i, "message": f"cell in {field}"} for i in range(n)]
+
+    def g2(self, field, errors, result="warn"):
+        return {"ch_list": {"result": result, "fields_with_errors": {field: {"errors": errors}}}}
+
+    def test_cells_reported_by_g2_accepted(self):
+        t = {"name": "ch-list", "place": "ch_list/ch_list.csv", "valid": False, "errors": self.cell_err("ma", 6)}
+        r = gate.evaluate_frictionless(self.report([t], valid=False), 1, self.g2("ma", 6))
+        self.assertEqual(r["result"], "pass", r["problems"])
+        self.assertEqual(len(r["accepted"]), 1)
+        self.assertIn("ch_list.ma: 6 cell(s)", r["accepted"][0])
+
+    def test_more_cells_than_g2_counted_fails(self):
+        t = {"name": "ch-list", "place": "ch_list/ch_list.csv", "valid": False, "errors": self.cell_err("ma", 7)}
+        r = gate.evaluate_frictionless(self.report([t], valid=False), 1, self.g2("ma", 6))
+        self.assertEqual(r["result"], "fail")
+
+    def test_other_field_or_error_type_fails(self):
+        t = {"name": "ch-list", "place": "ch_list/ch_list.csv", "valid": False,
+             "errors": self.cell_err("ma", 1) + self.cell_err("other", 1)}
+        self.assertEqual(gate.evaluate_frictionless(self.report([t], valid=False), 1, self.g2("ma", 6))["result"], "fail")
+        t["errors"] = self.cell_err("ma", 1) + [{"type": "blank-row", "rowNumber": 3}]
+        self.assertEqual(gate.evaluate_frictionless(self.report([t], valid=False), 1, self.g2("ma", 6))["result"], "fail")
+
+    def test_without_g2_cells_fail(self):
+        t = {"name": "ch-list", "place": "ch_list/ch_list.csv", "valid": False, "errors": self.cell_err("ma", 1)}
+        self.assertEqual(gate.evaluate_frictionless(self.report([t], valid=False), 1)["result"], "fail")
+        self.assertEqual(gate.evaluate_frictionless(self.report([t], valid=False), 1,
+                                                    self.g2("ma", 6, result="refused"))["result"], "fail")
+
 
 class TestG4(unittest.TestCase):
     def ok(self, key, got=5, want=5, warnings=0):

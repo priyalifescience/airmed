@@ -334,7 +334,7 @@ weekly runs it may report without blocking.
 |---|---|
 | G1: registry and schemas | Every published dataset has a schema whose fields match the collector's fields, in order; its primary key exists; its licence id is valid. |
 | G2: cells | Every CSV cell against its type, format, constraints and pattern; the primary key is unique and non-empty; list items do not contain the delimiter; no new placeholders. Type errors, key problems or new placeholders in more than 0.1% of a dataset's rows refuse the release; fewer are reported in `g2.json`. Pattern misses are reported only. |
-| G3: Frictionless | `frictionless validate` on the root `datapackage.json` (every resource). |
+| G3: Frictionless | `frictionless validate` on the root `datapackage.json` (every resource). Cell errors that G2 already reported for the same dataset and field (below its 0.1% limit, or pattern misses), in no more cells than G2 counted, are listed in the gate report and do not refuse; every other error refuses. |
 | G4: Croissant | The root and every dataset `croissant.json` validate with `mlcroissant`, and sample records load. |
 | G5: DCAT-AP | `dcat.jsonld` and `dcat.ttl` against the DCAT-AP 3.0.1 SHACL shapes. |
 | G6: JSON-LD | Croissant and DCAT files expand as valid JSON-LD. |
