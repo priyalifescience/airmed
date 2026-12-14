@@ -30,6 +30,14 @@ def fetch_raw() -> bytes:
     return fetch(URL, timeout=120)
 
 
+def is_veterinary(r: dict) -> bool:
+    """True for a veterinary procedure that EMA's report tags as category "Human" (seen 14 Dec 2026: Mometamax Ultra,
+    EMEA/V/C/004987, a /medicines/veterinary/ page, category "Human"). The product number and page say veterinary."""
+    number = (r.get("ema_product_number") or "").strip().upper()
+    url = (r.get("medicine_url") or "").lower()
+    return number.startswith("EMEA/V/") or "/medicines/veterinary/" in url
+
+
 def parse(raw: bytes, min_records: int = MIN_RECORDS) -> list:
     data = json.loads(raw)
     rows = data.get("data") if isinstance(data, dict) else None
@@ -40,7 +48,7 @@ def parse(raw: bytes, min_records: int = MIN_RECORDS) -> list:
         raise RuntimeError(f"EMA file says {expected} records but holds {len(rows)}")
     out = []
     for r in rows:
-        if r.get("category") != "Human":
+        if r.get("category") != "Human" or is_veterinary(r):
             continue
         if not r.get("ema_product_number") or not r.get("medicine_url") or not r.get("post_authorisation_procedure_status"):
             raise RuntimeError("EMA post-authorisation report: product number, URL or status missing; layout changed")

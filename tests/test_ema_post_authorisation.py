@@ -63,6 +63,19 @@ class TestEmaPostAuthorisation(unittest.TestCase):
         self.assertEqual((r["holder"], r["holder_status"]), ("", "withheld: holder name may be a person"))
         self.assertNotIn("Jane", json.dumps(rows))
 
+    def test_veterinary_tagged_human_left_out(self):
+        # EMA's 14 Dec 2026 report tagged a veterinary procedure (EMEA/V/C/004987) as category "Human"
+        data = json.loads(self.raw)
+        vet = next(x for x in data["data"] if x["category"] == "Veterinary")
+        vet["category"] = "Human"
+        rows = m.parse(json.dumps(data).encode(), min_records=0)
+        self.assertEqual(len(rows), 3)
+        self.assertFalse(any(r["ema_product_number"].startswith("EMEA/V/") for r in rows))
+        self.assertTrue(m.is_veterinary({"ema_product_number": "EMEA/H/C/1",
+                                         "medicine_url": "https://www.ema.europa.eu/en/medicines/veterinary/x"}))
+        self.assertFalse(m.is_veterinary({"ema_product_number": "EMEA/H/C/006017",
+                                          "medicine_url": "https://www.ema.europa.eu/en/medicines/human/variation/truqap"}))
+
     def test_bad_reply_refused(self):
         with self.assertRaises(RuntimeError):
             m.parse(b'{"meta": {}}', min_records=0)
