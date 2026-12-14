@@ -24,7 +24,10 @@ MIN_REPORTERS reporters and the latest year requested.
 """
 
 import datetime as dt
+import hashlib
 import json
+import os
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -49,6 +52,7 @@ ATTEMPTS = 3        # tries per request when Comext answers without data (it als
 PROBE = ("IE", "30049000")   # reporter and code that always have imports: used to see whether a year is published
 MIN_REPORTERS = 27
 LIST_DELIMITER = "; "
+PARTS_ENV = "AIRMED_CN8_PARTS_DIR"   # optional folder for resumable answers (see fetch_raw)
 
 
 def codes() -> dict:
@@ -87,17 +91,51 @@ def latest_year(today: dt.date = None) -> int:
     return year if js.get("value") else year - 1
 
 
-def fetch_raw(last_year: int = None) -> bytes:
-    """One request per reporter and batch of 40 codes, all years at once (27 x 6 requests)."""
+def _part_file(parts_dir: Path, rep: str, i: int, url: str) -> Path:
+    """Where one answer is kept: reporter, batch number and a hash of the full URL (years and codes), so an answer is
+    reused only for exactly the same request."""
+    return parts_dir / f"{rep}_{i:02d}_{hashlib.sha256(url.encode('utf-8')).hexdigest()[:16]}.json"
+
+
+def _cached(path: Path):
+    """A kept answer, or None when there is none or it is not a usable Comext answer with data."""
+    try:
+        js = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return js if isinstance(js, dict) and js.get("value") else None
+
+
+def fetch_raw(last_year: int = None, parts_dir=None) -> bytes:
+    """One request per reporter and batch of 40 codes, all years at once (27 x 6 requests).
+
+    Resume (1.9.0, 14 Dec 2026): Comext can be very slow, and a run that stops part way used to lose every answer.
+    With `parts_dir`, or the environment variable PARTS_ENV, each answer is written there as soon as it arrives
+    (atomically) and a later run reuses it instead of asking again. Without either, nothing is written (as before)."""
+    parts_dir = parts_dir or os.environ.get(PARTS_ENV) or None
+    if parts_dir:
+        parts_dir = Path(parts_dir)
+        parts_dir.mkdir(parents=True, exist_ok=True)
     last_year = last_year or latest_year()
     years = list(range(FIRST_YEAR, last_year + 1))
     cl = sorted(codes())
     batches = [cl[i:i + BATCH] for i in range(0, len(cl), BATCH)]
     parts = []
     for rep in REPORTERS:
-        for b in batches:
-            time.sleep(PAUSE)
-            parts.append(_get(_url(rep, b, years)))
+        for i, b in enumerate(batches):
+            url = _url(rep, b, years)
+            path = _part_file(parts_dir, rep, i, url) if parts_dir else None
+            js = _cached(path) if path else None
+            if js is None:
+                time.sleep(PAUSE)
+                js = _get(url)
+                if path:
+                    tmp = path.with_suffix(".tmp")
+                    tmp.write_text(json.dumps(js), encoding="utf-8")
+                    os.replace(tmp, path)
+                    print(f"{KEY}: {rep} batch {i + 1}/{len(batches)} fetched ({len(js['value'])} cells)",
+                          file=sys.stderr, flush=True)
+            parts.append(js)
     return json.dumps({"last_year": last_year, "parts": parts}).encode("utf-8")
 
 

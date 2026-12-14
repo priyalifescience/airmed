@@ -3,7 +3,10 @@ with 4 CN8 codes and Malta with 1, partners CN, US, WORLD and EXT_EU27_2020, yea
 
 import copy
 import datetime as dt
+import io
 import json
+import os
+import tempfile
 import unittest
 import urllib.error
 from pathlib import Path
@@ -137,6 +140,46 @@ class TestEurostatPharmaProductsCn8(unittest.TestCase):
         err = urllib.error.HTTPError("u", 404, "not found", {}, None)
         with mock.patch.object(m, "fetch", side_effect=err):
             self.assertEqual(m.latest_year(today), 2025)
+
+    def test_resume_from_parts_dir(self):
+        part = self.data["parts"][0]
+        n = len(m.REPORTERS) * -(-len(m.codes()) // m.BATCH)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(m, "PAUSE", 0), \
+                mock.patch.object(m, "_get", return_value=part) as get, \
+                mock.patch("sys.stderr", new_callable=io.StringIO):
+            raw = m.fetch_raw(last_year=2025, parts_dir=tmp)
+            self.assertEqual(get.call_count, n)
+            self.assertEqual(len(list(Path(tmp).glob("*.json"))), n)
+            self.assertEqual(list(Path(tmp).glob("*.tmp")), [])
+            # a second run asks for nothing and gives the same bytes
+            get.reset_mock()
+            self.assertEqual(m.fetch_raw(last_year=2025, parts_dir=tmp), raw)
+            self.assertEqual(get.call_count, 0)
+            # a missing and a broken answer are fetched again, the rest reused
+            files = sorted(Path(tmp).glob("*.json"))
+            files[0].unlink()
+            files[1].write_text("{truncated", encoding="utf-8")
+            self.assertEqual(m.fetch_raw(last_year=2025, parts_dir=tmp), raw)
+            self.assertEqual(get.call_count, 2)
+            # another year range is another request: nothing reused
+            get.reset_mock()
+            m.fetch_raw(last_year=2024, parts_dir=tmp)
+            self.assertEqual(get.call_count, n)
+
+    def test_resume_env_and_default(self):
+        part = self.data["parts"][0]
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(m, "PAUSE", 0), \
+                mock.patch.object(m, "_get", return_value=part), \
+                mock.patch("sys.stderr", new_callable=io.StringIO):
+            with mock.patch.dict(os.environ, {m.PARTS_ENV: str(Path(tmp) / "env")}):
+                m.fetch_raw(last_year=2025)
+            self.assertTrue(list((Path(tmp) / "env").glob("*.json")))
+            with mock.patch.dict(os.environ, {}, clear=False):
+                os.environ.pop(m.PARTS_ENV, None)
+                before = set(Path(tmp).rglob("*"))
+                d = json.loads(m.fetch_raw(last_year=2025))
+                self.assertEqual(set(Path(tmp).rglob("*")), before)   # no folder given: nothing written
+                self.assertEqual(d["last_year"], 2025)
 
     def test_url(self):
         url = m._url("IE", ["30049000", "30051000"], [2024, 2025])
